@@ -100,12 +100,12 @@ export const PendingUploads: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-helios-border-light dark:border-helios-border-dark">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-border">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-helios-text-primary-light dark:text-helios-text-primary-dark">
+          <h1 className="text-xl font-bold tracking-tight text-foreground">
             Pending Ingestion Approvals
           </h1>
-          <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-0.5">
+          <p className="text-xs text-muted-foreground mt-0.5">
             Review inferred schemas, verify column mappings, and authorize bronze data to transition to Silver Delta tables.
           </p>
         </div>
@@ -114,9 +114,9 @@ export const PendingUploads: React.FC = () => {
           type="button"
           onClick={loadUploads}
           disabled={isLoading}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-card border border-border text-foreground hover:bg-black/5 dark:hover:bg-white/5 transition-colors self-start sm:self-auto"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-helios-accent-blue' : ''}`} />
+          <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-chart-1' : ''}`} />
           <span>Refresh</span>
         </button>
       </div>
@@ -130,7 +130,7 @@ export const PendingUploads: React.FC = () => {
             placeholder="Search by Batch ID, organization, or filename..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+            className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-card border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
           />
         </div>
 
@@ -141,7 +141,7 @@ export const PendingUploads: React.FC = () => {
             <select
               value={sourceFilter}
               onChange={(e) => setSourceFilter(e.target.value)}
-              className="px-2.5 py-1.5 text-xs rounded-xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+              className="px-2.5 py-1.5 text-xs rounded-xl bg-card border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
             >
               <option value="all">All Sources</option>
               <option value="upload">File Uploads</option>
@@ -168,7 +168,7 @@ export const PendingUploads: React.FC = () => {
       )}
 
       {/* Main Table Container */}
-      <div className="rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-sm overflow-hidden">
+      <div className="rounded-xl bg-card border border-border shadow-sm overflow-hidden">
         {isLoading ? (
           <div className="p-8 space-y-4 animate-pulse">
             <div className="h-5 w-48 bg-slate-200 dark:bg-slate-800 rounded" />
@@ -181,10 +181,10 @@ export const PendingUploads: React.FC = () => {
             <div className="w-12 h-12 mx-auto rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
               <CheckCircle2 className="w-6 h-6" />
             </div>
-            <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+            <h3 className="text-sm font-bold text-foreground">
               No Pending Batches
             </h3>
-            <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark max-w-sm mx-auto">
+            <p className="text-xs text-muted-foreground max-w-sm mx-auto">
               All incoming ingestion batches have been processed, confirmed, or routed to Silver/Gold Delta tables.
             </p>
           </div>
@@ -193,7 +193,7 @@ export const PendingUploads: React.FC = () => {
             <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-helios-border-light dark:border-helios-border-dark text-slate-400 bg-black/[0.02] dark:bg-white/[0.02]">
+                <tr className="border-b border-border text-slate-400 bg-black/[0.02] dark:bg-white/[0.02]">
                   <th className="py-3 px-4 font-semibold">Batch ID</th>
                   <th className="py-3 px-4 font-semibold">Organization</th>
                   <th className="py-3 px-4 font-semibold">Source Type</th>
@@ -204,7 +204,7 @@ export const PendingUploads: React.FC = () => {
                   <th className="py-3 px-4 font-semibold text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-helios-border-light dark:divide-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark">
+              <tbody className="divide-y divide-border text-foreground">
                 {filteredUploads.map((upl: PendingUpload) => {
                     const isPreparing = upl.status === 'ingesting';
                     return (
@@ -221,7 +221,7 @@ export const PendingUploads: React.FC = () => {
                           }
                         }}
                       >
-                        <td className="py-3.5 px-4 font-mono text-helios-accent-blue font-bold">
+                        <td className="py-3.5 px-4 font-mono text-chart-1 font-bold">
                           {upl.batch_id}
                         </td>
                         <td className="py-3.5 px-4 font-medium">
@@ -277,7 +277,7 @@ export const PendingUploads: React.FC = () => {
                             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                               isPreparing
                                 ? 'opacity-40 cursor-not-allowed bg-slate-500/20 text-slate-400'
-                                : 'bg-helios-accent-blue hover:bg-blue-600 text-white shadow-sm'
+                                : 'bg-accent hover:opacity-90 text-accent-foreground shadow-sm'
                             }`}
                             title={isPreparing ? 'Preparing batch: Bronze ingestion and schema inference running' : 'Review & Confirm'}
                           >

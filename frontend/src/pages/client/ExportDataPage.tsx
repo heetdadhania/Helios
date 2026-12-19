@@ -19,25 +19,25 @@ export const ExportDataPage: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-4xl">
-      <div>
-        <h2 className="text-lg font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+      <div className="pb-4 border-b border-border">
+        <h2 className="text-2xl font-semibold tracking-tight text-foreground">
           Export Datasets
         </h2>
-        <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-0.5">
+        <p className="text-xs sm:text-sm text-muted-foreground mt-1">
           Extract sanitized tabular data from your Unity Catalog namespace in multiple industry standard formats.
         </p>
       </div>
 
-      <div className="p-6 rounded-card bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark space-y-5">
+      <div className="p-5 rounded-lg bg-card border border-border space-y-5">
         {/* Source Table */}
         <div>
-          <label className="block text-xs font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark mb-1">
+          <label className="block text-xs font-medium text-foreground mb-1.5">
             Source Delta Table
           </label>
           <select
             value={selectedTable}
             onChange={(e) => setSelectedTable(e.target.value)}
-            className="w-full sm:w-80 px-3 py-2 text-xs rounded-control bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+            className="w-full sm:w-80 h-9 px-3 text-xs rounded-md bg-input border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-ring/20 focus:border-accent"
           >
             <option value="orders_stream_v2">orders_stream_v2 (14,280 rows)</option>
             <option value="customer_events_raw">customer_events_raw (98,400 rows)</option>
@@ -47,7 +47,7 @@ export const ExportDataPage: React.FC = () => {
 
         {/* Export Format Selector */}
         <div>
-          <label className="block text-xs font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark mb-2">
+          <label className="block text-xs font-semibold text-foreground mb-2">
             Output File Format
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -58,17 +58,17 @@ export const ExportDataPage: React.FC = () => {
             ].map((fmt) => (
               <div
                 key={fmt.id}
-                onClick={() => setSelectedFormat(fmt.id as any)}
-                className={`cursor-pointer p-3.5 rounded-control border text-left transition-all ${
+                onClick={() => setSelectedFormat(fmt.id as 'csv' | 'parquet' | 'json')}
+                className={`cursor-pointer p-3.5 rounded-md border text-left transition-colors ${
                   selectedFormat === fmt.id
-                    ? 'border-helios-accent-blue bg-helios-accent-blue/10'
-                    : 'border-helios-border-light dark:border-helios-border-dark hover:bg-black/5 dark:hover:bg-white/5'
+                    ? 'border-accent bg-accent/10'
+                    : 'border-border hover:bg-secondary'
                 }`}
               >
-                <div className="text-xs font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark uppercase">
+                <div className="text-xs font-bold text-foreground uppercase">
                   {fmt.id}
                 </div>
-                <div className="text-[11px] text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-1">
+                <div className="text-[11px] text-muted-foreground mt-1">
                   {fmt.desc}
                 </div>
               </div>
@@ -79,23 +79,23 @@ export const ExportDataPage: React.FC = () => {
         {/* Date Filter Range */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark mb-1">
+            <label className="block text-xs font-semibold text-foreground mb-1">
               Start Date
             </label>
             <input
               type="date"
               defaultValue="2026-09-01"
-              className="w-full px-3 py-2 text-xs rounded-control bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+              className="w-full px-3 py-2 text-xs rounded-lg bg-background border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark mb-1">
+            <label className="block text-xs font-semibold text-foreground mb-1">
               End Date
             </label>
             <input
               type="date"
               defaultValue="2026-09-22"
-              className="w-full px-3 py-2 text-xs rounded-control bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+              className="w-full px-3 py-2 text-xs rounded-lg bg-background border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
             />
           </div>
         </div>
@@ -106,13 +106,13 @@ export const ExportDataPage: React.FC = () => {
             type="button"
             onClick={handleTriggerExport}
             disabled={isExporting}
-            className="px-5 py-2.5 text-xs font-semibold rounded-control bg-helios-accent-blue hover:bg-blue-600 text-white transition-colors flex items-center gap-2 shadow-sm disabled:opacity-50"
+            className="px-5 py-2.5 text-xs font-semibold rounded-lg bg-accent hover:opacity-90 text-accent-foreground transition-colors flex items-center gap-2 shadow-sm disabled:opacity-50"
           >
             <Download className="w-4 h-4" />
             <span>{isExporting ? 'Generating Bundle...' : `Export ${selectedTable}.${selectedFormat}`}</span>
           </button>
           {downloadSuccess && (
-            <span className="text-xs text-helios-accent-teal font-medium flex items-center gap-1.5 animate-fade-in">
+            <span className="text-xs text-accent font-medium flex items-center gap-1.5 animate-fade-in">
               <Check className="w-4 h-4" /> Download started
             </span>
           )}

@@ -25,14 +25,14 @@ const ToastContext = createContext<ToastContextType | undefined>(undefined);
 function ToastIcon({ type }: { type: ToastType }) {
   switch (type) {
     case 'success':
-      return <CheckCircle2 className="w-5 h-5 text-emerald-500 flex-shrink-0" />;
+      return <CheckCircle2 className="w-4 h-4 text-success flex-shrink-0 mt-0.5" />;
     case 'error':
-      return <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0" />;
+      return <AlertCircle className="w-4 h-4 text-destructive flex-shrink-0 mt-0.5" />;
     case 'warning':
-      return <AlertTriangle className="w-5 h-5 text-amber-500 flex-shrink-0" />;
+      return <AlertTriangle className="w-4 h-4 text-warning flex-shrink-0 mt-0.5" />;
     case 'info':
     default:
-      return <Info className="w-5 h-5 text-helios-accent-blue flex-shrink-0" />;
+      return <Info className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />;
   }
 }
 
@@ -54,26 +54,26 @@ const ToastCard: React.FC<{ toast: ToastItem; onDismiss: (id: string) => void }>
   return (
     <div
       role="alert"
-      className="flex items-start gap-3 p-4 w-80 sm:w-96 rounded-card bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-soft text-helios-text-primary-light dark:text-helios-text-primary-dark transition-all duration-300 animate-in fade-in slide-in-from-bottom-5"
+      className="flex items-start gap-2.5 p-3.5 w-80 sm:w-96 rounded-lg bg-popover border border-border text-popover-foreground shadow-lg"
     >
       <ToastIcon type={toast.type} />
       <div className="flex-1 min-w-0">
         {toast.title && (
-          <h4 className="text-xs font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark mb-0.5">
+          <h4 className="text-xs font-semibold text-foreground mb-0.5">
             {toast.title}
           </h4>
         )}
-        <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark leading-relaxed">
+        <p className="text-xs text-muted-foreground leading-relaxed">
           {toast.message}
         </p>
       </div>
       <button
         type="button"
         onClick={() => onDismiss(toast.id)}
-        className="p-1 -mr-1 text-helios-text-secondary-light dark:text-helios-text-secondary-dark hover:text-helios-text-primary-light dark:hover:text-helios-text-primary-dark rounded transition-colors"
+        className="p-0.5 text-muted-foreground hover:text-foreground rounded transition-colors"
         aria-label="Dismiss toast"
       >
-        <X className="w-4 h-4" />
+        <X className="w-3.5 h-3.5" />
       </button>
     </div>
   );
@@ -122,7 +122,6 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   return (
     <ToastContext.Provider value={{ showToast, success, error, warning, info, removeToast }}>
       {children}
-      {/* Toast Floating Container */}
       <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none">
         {toasts.map((toast) => (
           <div key={toast.id} className="pointer-events-auto">

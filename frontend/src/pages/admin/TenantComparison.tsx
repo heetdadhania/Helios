@@ -27,14 +27,11 @@ import {
   TenantCompareResponse,
   TenantHealthItem,
 } from '@/types/oversight';
-import { useTheme } from '@/hooks/useTheme';
 import { formatDateAsOf } from '@/utils/formatters';
 import { formatINR, formatINRCompact, formatCountIN, formatDateTimeIN } from '@/utils/currency';
+import { CHART_AXIS_TICK, CHART_COLORS, CHART_GRID_PROPS, CHART_SERIES_PALETTE, CHART_TOOLTIP_STYLE } from '@/components/dashboard/chartTheme';
 
 export const TenantComparison: React.FC = () => {
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
-
   const [availableTenants, setAvailableTenants] = useState<TenantHealthItem[]>([]);
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
   const [selectedDays, setSelectedDays] = useState<number>(30);
@@ -111,37 +108,23 @@ export const TenantComparison: React.FC = () => {
     setSelectedIds([]);
   };
 
-  const gridColor = isDark ? '#262626' : '#E5E7EB';
-  const textColor = isDark ? '#A3A3A3' : '#6B7280';
-  const tooltipBg = isDark ? '#161616' : '#FFFFFF';
-  const tooltipBorder = isDark ? '#262626' : '#E5E7EB';
-
-  const chartColors = [
-    '#3B82F6', // Blue
-    '#10B981', // Emerald
-    '#F59E0B', // Amber
-    '#8B5CF6', // Purple
-    '#EC4899', // Pink
-    '#06B6D4', // Cyan
-  ];
-
   return (
     <div className="space-y-6">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark flex items-center gap-2">
-            <BarChart3 className="w-6 h-6 text-helios-accent-blue" />
+          <h2 className="text-xl font-bold text-foreground flex items-center gap-2">
+            <BarChart3 className="w-6 h-6 text-chart-1" />
             <span>Cross-Organization Performance Comparison</span>
           </h2>
-          <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-1">
+          <p className="text-xs text-muted-foreground mt-1">
             Benchmark revenue, order sizes, SLA compliance, and fulfillment transit duration across 2 or more organizations.
           </p>
         </div>
 
         {/* Lookback Filter */}
         <div className="flex items-center gap-2">
-          <div className="flex items-center bg-helios-card-light dark:bg-helios-card-dark rounded-xl border border-helios-border-light dark:border-helios-border-dark p-1">
+          <div className="flex items-center bg-card rounded-xl border border-border p-1">
             {[
               { label: '30d', val: 30 },
               { label: '90d', val: 90 },
@@ -153,8 +136,8 @@ export const TenantComparison: React.FC = () => {
                 onClick={() => setSelectedDays(d.val)}
                 className={`px-3 py-1 text-xs font-semibold rounded-lg transition-all ${
                   selectedDays === d.val
-                    ? 'bg-helios-accent-blue text-white shadow-sm'
-                    : 'text-slate-500 hover:text-helios-text-primary-light dark:hover:text-helios-text-primary-dark'
+                    ? 'bg-accent text-accent-foreground shadow-sm'
+                    : 'text-slate-500 hover:text-foreground'
                 }`}
               >
                 {d.label}
@@ -165,10 +148,10 @@ export const TenantComparison: React.FC = () => {
           <button
             onClick={() => runComparison(selectedIds, selectedDays)}
             disabled={isComparing || selectedIds.length < 2}
-            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-card border border-border text-foreground hover:bg-black/5 dark:hover:bg-white/5 transition-colors disabled:opacity-50"
           >
             <RefreshCw
-              className={`w-3.5 h-3.5 ${isComparing ? 'animate-spin text-helios-accent-blue' : ''}`}
+              className={`w-3.5 h-3.5 ${isComparing ? 'animate-spin text-chart-1' : ''}`}
             />
             <span>Refresh</span>
           </button>
@@ -176,10 +159,10 @@ export const TenantComparison: React.FC = () => {
       </div>
 
       {/* Tenant Multi-Selector */}
-      <div className="p-4 rounded-card bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-sm space-y-3">
+      <div className="p-4 rounded-xl bg-card border border-border shadow-sm space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-xs font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
-            <Users className="w-4 h-4 text-helios-accent-blue" />
+          <div className="flex items-center gap-2 text-xs font-bold text-foreground">
+            <Users className="w-4 h-4 text-chart-1" />
             <span>Select Organizations to Compare ({selectedIds.length} chosen)</span>
             <span className="text-[11px] font-normal text-slate-400">— minimum 2 required</span>
           </div>
@@ -188,7 +171,7 @@ export const TenantComparison: React.FC = () => {
             <button
               type="button"
               onClick={selectAll}
-              className="text-helios-accent-blue hover:underline font-semibold"
+              className="text-chart-1 hover:underline font-semibold"
             >
               Select All
             </button>
@@ -219,8 +202,8 @@ export const TenantComparison: React.FC = () => {
                   onClick={() => toggleTenant(t.tenant_id)}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all border ${
                     isSelected
-                      ? 'bg-helios-accent-blue text-white border-helios-accent-blue shadow-sm'
-                      : 'bg-black/5 dark:bg-white/5 text-slate-600 dark:text-slate-300 border-helios-border-light dark:border-helios-border-dark hover:border-helios-accent-blue/40'
+                      ? 'bg-accent text-accent-foreground border-accent shadow-sm'
+                      : 'bg-black/5 dark:bg-white/5 text-slate-600 dark:text-slate-300 border-border hover:border-accent/40'
                   }`}
                 >
                   <Building2 className={`w-3.5 h-3.5 ${isSelected ? 'text-white' : 'text-slate-400'}`} />
@@ -257,9 +240,9 @@ export const TenantComparison: React.FC = () => {
 
       {/* Content depending on selection count and query state */}
       {selectedIds.length < 2 ? (
-        <div className="p-16 rounded-card bg-helios-card-light dark:bg-helios-card-dark border border-dashed border-helios-border-light dark:border-helios-border-dark text-center space-y-3">
+        <div className="p-16 rounded-xl bg-card border border-dashed border-border text-center space-y-3">
           <BarChart3 className="w-12 h-12 mx-auto text-slate-400 opacity-50" />
-          <h3 className="text-base font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+          <h3 className="text-base font-bold text-foreground">
             Select At Least 2 Organizations
           </h3>
           <p className="text-xs text-slate-500 max-w-md mx-auto">
@@ -268,13 +251,13 @@ export const TenantComparison: React.FC = () => {
         </div>
       ) : isComparing ? (
         <div className="p-16 text-center">
-          <RefreshCw className="w-8 h-8 animate-spin mx-auto text-helios-accent-blue mb-3" />
+          <RefreshCw className="w-8 h-8 animate-spin mx-auto text-chart-1 mb-3" />
           <p className="text-xs text-slate-500 font-medium">Aggregating comparative telemetry...</p>
         </div>
       ) : error && !comparisonData ? (
-        <div className="p-16 rounded-card bg-helios-card-light dark:bg-helios-card-dark border border-rose-500/20 text-center space-y-3">
+        <div className="p-16 rounded-xl bg-card border border-rose-500/20 text-center space-y-3">
           <AlertCircle className="w-12 h-12 mx-auto text-rose-500 opacity-80" />
-          <h3 className="text-base font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+          <h3 className="text-base font-bold text-foreground">
             Comparison Request Failed
           </h3>
           <p className="text-xs text-slate-500 max-w-md mx-auto">
@@ -286,7 +269,7 @@ export const TenantComparison: React.FC = () => {
           <div className="pt-2">
             <button
               onClick={() => runComparison(selectedIds, selectedDays)}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-xl bg-helios-accent-blue text-white shadow-sm hover:opacity-90 transition-opacity"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-xl bg-accent text-accent-foreground shadow-sm hover:opacity-90 transition-opacity"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Retry Comparison</span>
@@ -299,10 +282,10 @@ export const TenantComparison: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Revenue Comparison Bar Chart */}
             <ErrorBoundary sectionName="Gross Revenue Comparison Chart">
-              <div className="p-6 rounded-card bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-sm">
+              <div className="p-6 rounded-xl bg-card border border-border shadow-sm">
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark flex items-center gap-2">
+                    <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
                       <IndianRupee className="w-4 h-4 text-emerald-500" />
                       <span>Gross Revenue by Organization (INR)</span>
                     </h3>
@@ -315,39 +298,29 @@ export const TenantComparison: React.FC = () => {
                       data={comparisonTenants}
                       margin={{ top: 10, right: 10, left: 10, bottom: 20 }}
                     >
-                      <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
+                      <CartesianGrid {...CHART_GRID_PROPS} />
                       <XAxis
                         dataKey="tenant_name"
-                        stroke={textColor}
-                        fontSize={11}
+                        tick={CHART_AXIS_TICK}
                         tickLine={false}
+                        axisLine={false}
                         interval={0}
-                        tick={{ fill: textColor }}
                       />
                       <YAxis
-                        stroke={textColor}
-                        fontSize={11}
+                        tick={CHART_AXIS_TICK}
                         tickLine={false}
+                        axisLine={false}
                         tickFormatter={(val) => formatINRCompact(val)}
                       />
                       <Tooltip
-                        contentStyle={{
-                          backgroundColor: tooltipBg,
-                          borderColor: tooltipBorder,
-                          color: isDark ? '#F5F5F5' : '#111827',
-                          borderRadius: '0.75rem',
-                          fontSize: '12px',
-                          boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
-                        }}
-                        itemStyle={{ color: isDark ? '#F5F5F5' : '#111827' }}
-                        labelStyle={{ color: isDark ? '#A3A3A3' : '#6B7280' }}
+                        contentStyle={CHART_TOOLTIP_STYLE}
                         formatter={(val: number) => [formatINR(val), 'Total Revenue']}
                       />
-                      <Bar dataKey="total_revenue" radius={[6, 6, 0, 0]}>
+                      <Bar dataKey="total_revenue" radius={[4, 4, 0, 0]}>
                         {comparisonTenants.map((_entry, index) => (
                           <Cell
                             key={`cell-${index}`}
-                            fill={chartColors[index % chartColors.length]}
+                            fill={CHART_SERIES_PALETTE[index % CHART_SERIES_PALETTE.length]}
                           />
                         ))}
                       </Bar>
@@ -359,10 +332,10 @@ export const TenantComparison: React.FC = () => {
 
             {/* Late Delivery Rate Comparison Bar Chart */}
             <ErrorBoundary sectionName="Late Delivery Comparison Chart">
-              <div className="p-6 rounded-card bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-sm">
+              <div className="p-6 rounded-xl bg-card border border-border shadow-sm">
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark flex items-center gap-2">
+                    <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
                       <Percent className="w-4 h-4 text-amber-500" />
                       <span>Late Delivery Breach Rate (%)</span>
                     </h3>
@@ -375,44 +348,34 @@ export const TenantComparison: React.FC = () => {
                       data={comparisonTenants}
                       margin={{ top: 10, right: 10, left: 10, bottom: 20 }}
                     >
-                      <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
+                      <CartesianGrid {...CHART_GRID_PROPS} />
                       <XAxis
                         dataKey="tenant_name"
-                        stroke={textColor}
-                        fontSize={11}
+                        tick={CHART_AXIS_TICK}
                         tickLine={false}
+                        axisLine={false}
                         interval={0}
-                        tick={{ fill: textColor }}
                       />
                       <YAxis
-                        stroke={textColor}
-                        fontSize={11}
+                        tick={CHART_AXIS_TICK}
                         tickLine={false}
+                        axisLine={false}
                         tickFormatter={(val) => `${val}%`}
                       />
                       <Tooltip
-                        contentStyle={{
-                          backgroundColor: tooltipBg,
-                          borderColor: tooltipBorder,
-                          color: isDark ? '#F5F5F5' : '#111827',
-                          borderRadius: '0.75rem',
-                          fontSize: '12px',
-                          boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
-                        }}
-                        itemStyle={{ color: isDark ? '#F5F5F5' : '#111827' }}
-                        labelStyle={{ color: isDark ? '#A3A3A3' : '#6B7280' }}
+                        contentStyle={CHART_TOOLTIP_STYLE}
                         formatter={(val: number) => [`${val.toFixed(1)}%`, 'Late Delivery Rate']}
                       />
-                      <Bar dataKey="late_delivery_pct" radius={[6, 6, 0, 0]}>
+                      <Bar dataKey="late_delivery_pct" radius={[4, 4, 0, 0]}>
                         {comparisonTenants.map((entry, index) => (
                           <Cell
                             key={`cell-late-${index}`}
                             fill={
                               entry.late_delivery_pct >= 25
-                                ? '#EF4444'
+                                ? CHART_COLORS.destructive
                                 : entry.late_delivery_pct >= 10
-                                ? '#F59E0B'
-                                : '#10B981'
+                                ? CHART_COLORS.warning
+                                : CHART_COLORS.success
                             }
                           />
                         ))}
@@ -426,10 +389,10 @@ export const TenantComparison: React.FC = () => {
 
           {/* Detailed Side-by-Side Comparison Metrics Table */}
           <ErrorBoundary sectionName="Side-by-Side Metrics Matrix">
-            <div className="rounded-card bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-sm overflow-hidden">
-              <div className="p-4 border-b border-helios-border-light dark:border-helios-border-dark flex items-center justify-between">
-                <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-helios-accent-blue" />
+            <div className="rounded-xl bg-card border border-border shadow-sm overflow-hidden">
+              <div className="p-4 border-b border-border flex items-center justify-between">
+                <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
+                  <Layers className="w-4 h-4 text-chart-1" />
                   <span>Side-by-Side Metrics Matrix</span>
                 </h3>
                 <span className="text-[11px] text-slate-400 font-mono">
@@ -440,12 +403,12 @@ export const TenantComparison: React.FC = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="border-b border-helios-border-light dark:border-helios-border-light dark:border-helios-border-dark bg-black/[0.02] dark:bg-white/[0.02] text-slate-400 uppercase font-semibold text-[11px] tracking-wider">
+                    <tr className="border-b border-border dark:border-border bg-black/[0.02] dark:bg-white/[0.02] text-slate-400 uppercase font-semibold text-[11px] tracking-wider">
                       <th className="py-3 px-4">Metric</th>
                       {comparisonTenants.map((t) => {
                         const asOfStr = formatDateAsOf(t.data_as_of);
                         return (
-                          <th key={t.tenant_id} className="py-3 px-4 font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                          <th key={t.tenant_id} className="py-3 px-4 font-bold text-foreground">
                             <div className="flex items-center gap-1.5 flex-wrap">
                               <span>{t.tenant_name}</span>
                               {asOfStr ? (
@@ -466,7 +429,7 @@ export const TenantComparison: React.FC = () => {
                       })}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-helios-border-light dark:divide-helios-border-dark">
+                  <tbody className="divide-y divide-border">
                     <tr>
                       <td className="py-3 px-4 font-semibold text-slate-500">Gross Revenue</td>
                       {comparisonTenants.map((t) => (
@@ -478,7 +441,7 @@ export const TenantComparison: React.FC = () => {
                     <tr>
                       <td className="py-3 px-4 font-semibold text-slate-500">Total Order Volume</td>
                       {comparisonTenants.map((t) => (
-                        <td key={t.tenant_id} className="py-3 px-4 font-mono text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                        <td key={t.tenant_id} className="py-3 px-4 font-mono text-foreground">
                           {formatCountIN(t.total_orders ?? 0)}
                         </td>
                       ))}
@@ -486,7 +449,7 @@ export const TenantComparison: React.FC = () => {
                     <tr>
                       <td className="py-3 px-4 font-semibold text-slate-500">Average Order Value (AOV)</td>
                       {comparisonTenants.map((t) => (
-                        <td key={t.tenant_id} className="py-3 px-4 font-mono font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                        <td key={t.tenant_id} className="py-3 px-4 font-mono font-semibold text-foreground">
                           {formatINR(t.avg_order_value ?? 0)}
                         </td>
                       ))}
@@ -494,7 +457,7 @@ export const TenantComparison: React.FC = () => {
                     <tr>
                       <td className="py-3 px-4 font-semibold text-slate-500">Shipment Volume</td>
                       {comparisonTenants.map((t) => (
-                        <td key={t.tenant_id} className="py-3 px-4 font-mono text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                        <td key={t.tenant_id} className="py-3 px-4 font-mono text-foreground">
                           {formatCountIN(t.total_shipments ?? 0)}
                         </td>
                       ))}
@@ -523,7 +486,7 @@ export const TenantComparison: React.FC = () => {
                     <tr>
                       <td className="py-3 px-4 font-semibold text-slate-500">Avg Shipping Transit Time</td>
                       {comparisonTenants.map((t) => (
-                        <td key={t.tenant_id} className="py-3 px-4 font-mono text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                        <td key={t.tenant_id} className="py-3 px-4 font-mono text-foreground">
                           {Number(t.avg_shipping_days ?? 0).toFixed(1)} days
                         </td>
                       ))}

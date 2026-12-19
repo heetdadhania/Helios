@@ -225,11 +225,11 @@ export const IngestUpload: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark flex items-center gap-2.5">
-            <UploadCloud className="w-6 h-6 text-helios-accent-blue" />
+          <h2 className="text-xl font-bold text-foreground flex items-center gap-2.5">
+            <UploadCloud className="w-6 h-6 text-chart-1" />
             Ingest Data File on Behalf of Organization
           </h2>
-          <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-1">
+          <p className="text-xs text-muted-foreground mt-1">
             Bulk Entry Mode: Upload CSV or Excel spreadsheets across multiple organizations in succession.
             Each submission registers to the pipeline without leaving this page.
           </p>
@@ -241,7 +241,7 @@ export const IngestUpload: React.FC = () => {
               type="button"
               id="top-done-for-now-btn"
               onClick={handleDoneForNow}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-control text-xs font-bold bg-helios-accent-blue hover:bg-blue-600 text-white shadow-sm transition-all"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-accent hover:opacity-90 text-accent-foreground shadow-sm transition-all"
             >
               <span>Done for now</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -252,7 +252,7 @@ export const IngestUpload: React.FC = () => {
 
       {/* Inline Confirmation ("Submitted for [Tenant Name] ✓") */}
       {inlineConfirmation && (
-        <div className="p-4 rounded-control bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-between text-xs animate-in fade-in duration-200">
+        <div className="p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-between text-xs animate-in fade-in duration-200">
           <div className="flex items-center gap-2.5">
             <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
             <div>
@@ -267,7 +267,7 @@ export const IngestUpload: React.FC = () => {
             <button
               type="button"
               onClick={handleDoneForNow}
-              className="hidden sm:inline-flex items-center gap-1 text-xs font-bold text-helios-accent-blue hover:underline"
+              className="hidden sm:inline-flex items-center gap-1 text-xs font-bold text-chart-1 hover:underline"
             >
               <span>Done for now</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -286,7 +286,7 @@ export const IngestUpload: React.FC = () => {
       {/* Error / Warning Feedback Banner */}
       {feedbackMessage && (
         <div
-          className={`p-4 rounded-control text-xs flex items-center justify-between border ${
+          className={`p-4 rounded-lg text-xs flex items-center justify-between border ${
             feedbackMessage.type === 'error'
               ? 'bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400'
               : 'bg-blue-500/10 border-blue-500/30 text-blue-600 dark:text-blue-400'
@@ -312,20 +312,20 @@ export const IngestUpload: React.FC = () => {
       )}
 
       {/* Tenant Selector Card */}
-      <div className="p-5 rounded-card bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-sm space-y-3">
+      <div className="p-5 rounded-xl bg-card border border-border shadow-sm space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-lg bg-helios-accent-blue/10 flex items-center justify-center text-helios-accent-blue">
+            <div className="w-9 h-9 rounded-lg bg-chart-1/10 flex items-center justify-center text-chart-1">
               <Building2 className="w-5 h-5" />
             </div>
             <div>
               <label
                 htmlFor="tenant-selector"
-                className="block text-xs font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark uppercase tracking-wider"
+                className="block text-xs font-bold text-foreground uppercase tracking-wider"
               >
                 Target Organization *
               </label>
-              <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+              <p className="text-xs text-muted-foreground">
                 {isAdmin
                   ? 'Administrator Mode: You can upload on behalf of any active organization in the platform.'
                   : 'Team Member Mode: Showing organizations currently assigned to your account.'}
@@ -361,7 +361,7 @@ export const IngestUpload: React.FC = () => {
                   setFeedbackMessage(null);
                   setInlineConfirmation(null);
                 }}
-                className="w-full text-xs font-semibold px-3.5 py-2.5 rounded-control border border-helios-border-light dark:border-helios-border-dark bg-white dark:bg-neutral-900 text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-2 focus:ring-helios-accent-blue"
+                className="w-full text-xs font-semibold px-3.5 py-2.5 rounded-lg border border-border bg-white dark:bg-neutral-900 text-foreground focus:outline-none focus:ring-2 focus:ring-ring/20"
               >
                 {tenants.map((t) => (
                   <option key={t.tenant_id} value={t.tenant_id}>
@@ -374,7 +374,7 @@ export const IngestUpload: React.FC = () => {
         </div>
 
         {selectedTenant && (
-          <div className="mt-2 pt-3 border-t border-helios-border-light dark:border-helios-border-dark flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+          <div className="mt-2 pt-3 border-t border-border flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
             <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold">
               ● Active Organization
             </span>
@@ -388,10 +388,10 @@ export const IngestUpload: React.FC = () => {
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         onClick={() => fileInputRef.current?.click()}
-        className={`cursor-pointer border-2 border-dashed rounded-card p-8 text-center transition-all duration-200 bg-helios-card-light dark:bg-helios-card-dark ${
+        className={`cursor-pointer border-2 border-dashed rounded-xl p-8 text-center transition-all duration-200 bg-card ${
           isDragging
-            ? 'border-helios-accent-blue bg-blue-500/5 ring-4 ring-blue-500/10'
-            : 'border-helios-border-light dark:border-helios-border-dark hover:border-helios-accent-blue'
+            ? 'border-accent bg-blue-500/5 ring-4 ring-blue-500/10'
+            : 'border-border hover:border-accent'
         }`}
       >
         <input
@@ -402,21 +402,21 @@ export const IngestUpload: React.FC = () => {
           className="hidden"
         />
 
-        <div className="w-14 h-14 mx-auto rounded-full bg-helios-accent-blue/10 flex items-center justify-center text-helios-accent-blue mb-3.5 transition-transform hover:scale-105">
+        <div className="w-14 h-14 mx-auto rounded-full bg-chart-1/10 flex items-center justify-center text-chart-1 mb-3.5 transition-transform hover:scale-105">
           <UploadCloud className="w-7 h-7" />
         </div>
 
-        <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+        <h3 className="text-sm font-bold text-foreground">
           Drag and drop file here, or click to browse
         </h3>
-        <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-1">
+        <p className="text-xs text-muted-foreground mt-1">
           Accepts standard tabular <strong>.csv</strong> or <strong>.xlsx</strong> files (up to 10MB)
         </p>
 
         <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
           <button
             type="button"
-            className="px-4 py-2 text-xs font-semibold rounded-control bg-helios-accent-blue text-white hover:bg-blue-600 transition-colors shadow-sm"
+            className="px-4 py-2 text-xs font-semibold rounded-lg bg-accent text-accent-foreground hover:opacity-90 transition-colors shadow-sm"
           >
             Select Local File
           </button>
@@ -425,19 +425,19 @@ export const IngestUpload: React.FC = () => {
 
       {/* Selected File Details */}
       {selectedFile && (
-        <div className="p-6 rounded-card bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark space-y-5 shadow-sm">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-helios-border-light dark:border-helios-border-dark pb-4">
+        <div className="p-6 rounded-xl bg-card border border-border space-y-5 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-500">
                 <FileText className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark font-mono">
+                <h4 className="text-sm font-bold text-foreground font-mono">
                   {selectedFile.name}
                 </h4>
-                <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                <p className="text-xs text-muted-foreground">
                   Target Organization:{' '}
-                  <strong className="text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                  <strong className="text-foreground">
                     {selectedTenant?.name || `Organization #${selectedTenantId}`}
                   </strong>{' '}
                   · {(selectedFile.size / 1024).toFixed(1)} KB
@@ -447,7 +447,7 @@ export const IngestUpload: React.FC = () => {
 
             <div className="flex items-center gap-2">
               {uploadStatus === 'ready' && (
-                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-helios-accent-teal border border-emerald-500/20 flex items-center gap-1.5">
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-accent border border-emerald-500/20 flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4" />
                   Ready to Ingest
                 </span>
@@ -458,31 +458,31 @@ export const IngestUpload: React.FC = () => {
           {/* Real Inferred Schema Preview if returned from API */}
           {realPreview && realPreview.column_mappings && (
             <div className="overflow-x-auto">
-              <div className="mb-2 text-xs font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+              <div className="mb-2 text-xs font-bold text-foreground">
                 Inferred Schema Preview ({realPreview.inferred_template})
               </div>
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-helios-border-light dark:border-helios-border-dark text-helios-text-secondary-light dark:text-helios-text-secondary-dark uppercase tracking-wider text-[11px]">
+                  <tr className="border-b border-border text-muted-foreground uppercase tracking-wider text-[11px]">
                     <th className="pb-2.5 font-semibold">Source Column</th>
                     <th className="pb-2.5 font-semibold">Target Column</th>
                     <th className="pb-2.5 font-semibold">Inferred Type</th>
                     <th className="pb-2.5 font-semibold">Confidence</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-helios-border-light dark:divide-helios-border-dark font-mono">
+                <tbody className="divide-y divide-border font-mono">
                   {realPreview.column_mappings.map((col, idx) => (
                     <tr key={idx}>
-                      <td className="py-2 text-helios-text-primary-light dark:text-helios-text-primary-dark font-semibold">
+                      <td className="py-2 text-foreground font-semibold">
                         {col.source_column}
                       </td>
-                      <td className="py-2 text-helios-accent-blue font-semibold">
+                      <td className="py-2 text-chart-1 font-semibold">
                         {col.target_column}
                       </td>
                       <td className="py-2 text-slate-500 font-sans">
                         {col.inferred_type}
                       </td>
-                      <td className="py-2 text-helios-accent-teal font-sans">
+                      <td className="py-2 text-accent font-sans">
                         {Math.round(col.confidence_score * 100)}%
                       </td>
                     </tr>
@@ -493,9 +493,9 @@ export const IngestUpload: React.FC = () => {
           )}
 
           {/* Action Row */}
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-helios-border-light dark:border-helios-border-dark">
+          <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-border">
             <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4 text-helios-accent-blue shrink-0" />
+              <Sparkles className="w-4 h-4 text-chart-1 shrink-0" />
               <span>
                 Submitting will land the file into{' '}
                 <code className="px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/5 font-mono text-[11px]">
@@ -509,7 +509,7 @@ export const IngestUpload: React.FC = () => {
               id="submit-ingest-btn"
               onClick={() => handleSubmitUpload()}
               disabled={isSubmitting || !selectedTenantId}
-              className="w-full sm:w-auto px-5 py-2.5 text-xs font-bold rounded-control bg-helios-accent-teal text-white hover:bg-emerald-600 disabled:opacity-50 transition-all flex items-center justify-center gap-2 shadow-sm"
+              className="w-full sm:w-auto px-5 py-2.5 text-xs font-bold rounded-lg bg-accent text-white hover:bg-emerald-600 disabled:opacity-50 transition-all flex items-center justify-center gap-2 shadow-sm"
             >
               {isSubmitting ? (
                 <>

@@ -63,40 +63,40 @@ function NotificationIcon({ type }: { type: string }) {
     case 'dashboard_ready':
     case 'pipeline_success':
       return (
-        <div className="p-1.5 rounded-full bg-emerald-500/10 text-emerald-500 flex-shrink-0">
-          <CheckCircle2 className="w-4 h-4" />
+        <div className="p-1.5 rounded-full bg-success/10 text-success flex-shrink-0">
+          <CheckCircle2 className="w-3.5 h-3.5" />
         </div>
       );
     case 'pipeline_failed':
     case 'error':
       return (
-        <div className="p-1.5 rounded-full bg-red-500/10 text-red-500 flex-shrink-0">
-          <AlertCircle className="w-4 h-4" />
+        <div className="p-1.5 rounded-full bg-destructive/10 text-destructive flex-shrink-0">
+          <AlertCircle className="w-3.5 h-3.5" />
         </div>
       );
     case 'restart_required':
       return (
-        <div className="p-1.5 rounded-full bg-amber-500/10 text-amber-500 flex-shrink-0">
-          <RotateCcw className="w-4 h-4" />
+        <div className="p-1.5 rounded-full bg-warning/10 text-warning flex-shrink-0">
+          <RotateCcw className="w-3.5 h-3.5" />
         </div>
       );
     case 'warning':
     case 'approval_required':
       return (
-        <div className="p-1.5 rounded-full bg-amber-500/10 text-amber-500 flex-shrink-0">
-          <AlertTriangle className="w-4 h-4" />
+        <div className="p-1.5 rounded-full bg-warning/10 text-warning flex-shrink-0">
+          <AlertTriangle className="w-3.5 h-3.5" />
         </div>
       );
     case 'upload_received':
       return (
-        <div className="p-1.5 rounded-full bg-blue-500/10 text-blue-500 flex-shrink-0">
-          <UploadCloud className="w-4 h-4" />
+        <div className="p-1.5 rounded-full bg-accent/10 text-accent flex-shrink-0">
+          <UploadCloud className="w-3.5 h-3.5" />
         </div>
       );
     default:
       return (
-        <div className="p-1.5 rounded-full bg-helios-accent-blue/10 text-helios-accent-blue flex-shrink-0">
-          <Info className="w-4 h-4" />
+        <div className="p-1.5 rounded-full bg-chart-1/10 text-chart-1 flex-shrink-0">
+          <Info className="w-3.5 h-3.5" />
         </div>
       );
   }
@@ -209,13 +209,13 @@ export const NotificationBell: React.FC = () => {
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="relative p-2 rounded-control text-helios-text-secondary-light dark:text-helios-text-secondary-dark hover:text-helios-text-primary-light dark:hover:text-helios-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+        className="relative w-8 h-8 flex items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary border border-transparent hover:border-border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         aria-label="Notifications"
         aria-expanded={isOpen}
       >
-        <Bell className="w-5 h-5" />
+        <Bell className="w-4 h-4" />
         {unreadCount > 0 && (
-          <span className="absolute top-1 right-1 flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold text-white bg-helios-accent-blue rounded-full ring-2 ring-helios-sidebar-light dark:ring-helios-sidebar-dark transition-transform animate-in fade-in zoom-in">
+          <span className="absolute -top-0.5 -right-0.5 flex items-center justify-center min-w-[16px] h-[16px] px-1 text-[10px] font-semibold text-accent-foreground bg-accent rounded-full ring-2 ring-background">
             {unreadCount > 99 ? '99+' : unreadCount}
           </span>
         )}
@@ -226,16 +226,16 @@ export const NotificationBell: React.FC = () => {
         <div
           role="region"
           aria-label="Notification list"
-          className="absolute right-0 mt-2 w-80 sm:w-96 rounded-card bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-soft z-50 overflow-hidden flex flex-col transition-colors duration-200"
+          className="absolute right-0 mt-1.5 w-80 sm:w-96 rounded-lg bg-popover text-popover-foreground border border-border shadow-xl z-50 overflow-hidden flex flex-col"
         >
           {/* Header */}
-          <div className="p-3.5 border-b border-helios-border-light dark:border-helios-border-dark flex items-center justify-between bg-helios-sidebar-light/50 dark:bg-helios-sidebar-dark/50">
+          <div className="p-3.5 border-b border-border flex items-center justify-between bg-secondary/40">
             <div className="flex items-center gap-2">
-              <h2 className="text-sm font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+              <h2 className="text-sm font-semibold text-foreground">
                 Notifications
               </h2>
               {unreadCount > 0 && (
-                <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-helios-accent-blue/15 text-helios-accent-blue">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-accent/15 text-accent">
                   {unreadCount} unread
                 </span>
               )}
@@ -247,7 +247,7 @@ export const NotificationBell: React.FC = () => {
                   type="button"
                   onClick={handleMarkAllAsRead}
                   disabled={isLoading}
-                  className="flex items-center gap-1 text-[11px] font-medium text-helios-accent-blue hover:text-blue-600 dark:hover:text-blue-400 p-1 rounded hover:bg-helios-accent-blue/10 transition-colors disabled:opacity-50"
+                  className="flex items-center gap-1 text-[11px] font-medium text-accent hover:text-accent/80 p-1 rounded hover:bg-accent/10 transition-colors disabled:opacity-50"
                   title="Mark all as read"
                 >
                   <CheckCheck className="w-3.5 h-3.5" />
@@ -258,7 +258,7 @@ export const NotificationBell: React.FC = () => {
               <button
                 type="button"
                 onClick={() => fetchNotifications()}
-                className="p-1 rounded text-helios-text-secondary-light dark:text-helios-text-secondary-dark hover:text-helios-text-primary-light dark:hover:text-helios-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+                className="p-1 rounded text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
                 title="Refresh notifications"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
@@ -267,14 +267,14 @@ export const NotificationBell: React.FC = () => {
           </div>
 
           {/* Filter Tabs */}
-          <div className="flex border-b border-helios-border-light dark:border-helios-border-dark text-xs px-3 py-1.5 bg-black/[0.02] dark:bg-white/[0.02] gap-2">
+          <div className="flex border-b border-border text-xs px-3 py-1.5 bg-black/[0.02] dark:bg-white/[0.02] gap-2">
             <button
               type="button"
               onClick={() => setFilterUnreadOnly(false)}
-              className={`px-2.5 py-1 rounded-control transition-colors ${
+              className={`px-2.5 py-1 rounded-lg transition-colors ${
                 !filterUnreadOnly
-                  ? 'bg-helios-accent-blue text-white font-medium'
-                  : 'text-helios-text-secondary-light dark:text-helios-text-secondary-dark hover:text-helios-text-primary-light dark:hover:text-helios-text-primary-dark'
+                  ? 'bg-accent text-accent-foreground font-medium'
+                  : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               All ({notifications.length})
@@ -282,10 +282,10 @@ export const NotificationBell: React.FC = () => {
             <button
               type="button"
               onClick={() => setFilterUnreadOnly(true)}
-              className={`px-2.5 py-1 rounded-control transition-colors ${
+              className={`px-2.5 py-1 rounded-lg transition-colors ${
                 filterUnreadOnly
-                  ? 'bg-helios-accent-blue text-white font-medium'
-                  : 'text-helios-text-secondary-light dark:text-helios-text-secondary-dark hover:text-helios-text-primary-light dark:hover:text-helios-text-primary-dark'
+                  ? 'bg-accent text-accent-foreground font-medium'
+                  : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               Unread ({unreadCount})
@@ -293,14 +293,14 @@ export const NotificationBell: React.FC = () => {
           </div>
 
           {/* Notifications List */}
-          <div className="max-h-96 overflow-y-auto divide-y divide-helios-border-light dark:divide-helios-border-dark">
+          <div className="max-h-96 overflow-y-auto divide-y divide-border">
             {displayedNotifications.length === 0 ? (
               <div className="py-10 px-4 text-center">
-                <Bell className="w-8 h-8 mx-auto text-helios-text-secondary-light/40 dark:text-helios-text-secondary-dark/40 mb-2 stroke-1" />
-                <p className="text-xs font-medium text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                <Bell className="w-8 h-8 mx-auto text-muted-foreground/40 mb-2 stroke-1" />
+                <p className="text-xs font-medium text-foreground">
                   {filterUnreadOnly ? 'No unread notifications' : 'No notifications yet'}
                 </p>
-                <p className="text-[11px] text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-1">
+                <p className="text-[11px] text-muted-foreground mt-1">
                   {filterUnreadOnly
                     ? "You've caught up on everything!"
                     : "Operational and pipeline updates will appear here."}
@@ -320,8 +320,8 @@ export const NotificationBell: React.FC = () => {
                   }}
                   className={`w-full text-left p-3.5 flex items-start gap-3 transition-colors cursor-pointer select-none ${
                     !notification.is_read
-                      ? 'bg-helios-accent-blue/[0.04] dark:bg-helios-accent-blue/[0.08] hover:bg-helios-accent-blue/[0.08] dark:hover:bg-helios-accent-blue/[0.12]'
-                      : 'hover:bg-black/[0.03] dark:hover:bg-white/[0.03]'
+                      ? 'bg-accent/[0.05] hover:bg-accent/[0.1]'
+                      : 'hover:bg-secondary/50'
                   }`}
                 >
                   <NotificationIcon type={notification.type} />
@@ -330,19 +330,19 @@ export const NotificationBell: React.FC = () => {
                     <p
                       className={`text-xs leading-snug line-clamp-2 ${
                         !notification.is_read
-                          ? 'font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark'
-                          : 'font-normal text-helios-text-secondary-light dark:text-helios-text-secondary-dark'
+                          ? 'font-bold text-foreground'
+                          : 'font-normal text-muted-foreground'
                       }`}
                     >
                       {notification.message}
                     </p>
 
                     <div className="flex items-center gap-2 mt-1">
-                      <span className="text-[10px] text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                      <span className="text-[10px] text-muted-foreground">
                         {formatRelativeTime(notification.created_at)}
                       </span>
                       {notification.type && (
-                        <span className="text-[9px] uppercase tracking-wider font-semibold text-helios-text-secondary-light/80 dark:text-helios-text-secondary-dark/80">
+                        <span className="text-[9px] uppercase tracking-wider font-semibold text-muted-foreground/80">
                           • {notification.type.replace(/_/g, ' ')}
                         </span>
                       )}
@@ -351,7 +351,7 @@ export const NotificationBell: React.FC = () => {
 
                   {!notification.is_read && (
                     <span
-                      className="w-2 h-2 mt-1.5 rounded-full bg-helios-accent-blue flex-shrink-0"
+                      className="w-2 h-2 mt-1.5 rounded-full bg-accent flex-shrink-0"
                       title="Unread"
                     />
                   )}

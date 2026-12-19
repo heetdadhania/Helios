@@ -394,7 +394,7 @@ export const IngestDatabaseConnection: React.FC = () => {
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`pointer-events-auto flex items-start justify-between p-4 rounded-card border shadow-lg backdrop-blur-md transition-all duration-300 ${
+            className={`pointer-events-auto flex items-start justify-between p-4 rounded-xl border shadow-lg backdrop-blur-md transition-all duration-300 ${
               toast.type === 'success'
                 ? 'bg-emerald-950/90 border-emerald-500/30 text-emerald-100'
                 : toast.type === 'error'
@@ -428,11 +428,11 @@ export const IngestDatabaseConnection: React.FC = () => {
       {/* Header Section */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark flex items-center gap-2.5">
-            <Database className="w-6 h-6 text-helios-accent-blue" />
+          <h2 className="text-xl font-bold text-foreground flex items-center gap-2.5">
+            <Database className="w-6 h-6 text-chart-1" />
             Managed Remote Database Ingestion
           </h2>
-          <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-1">
+          <p className="text-xs text-muted-foreground mt-1">
             Bulk Entry Mode: Configure external MySQL, PostgreSQL, or SQL Server connections across customer organizations in succession.
             Credentials are securely stored in Databricks Secrets and synchronized to Medallion Bronze.
           </p>
@@ -444,7 +444,7 @@ export const IngestDatabaseConnection: React.FC = () => {
               type="button"
               id="top-db-done-for-now-btn"
               onClick={handleDoneForNow}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-control text-xs font-bold bg-helios-accent-blue hover:bg-blue-600 text-white shadow-sm transition-all"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-accent hover:opacity-90 text-accent-foreground shadow-sm transition-all"
             >
               <span>Done for now</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -455,7 +455,7 @@ export const IngestDatabaseConnection: React.FC = () => {
 
       {/* Inline Confirmation ("Submitted for [Tenant Name] ✓") */}
       {inlineConfirmation && (
-        <div className="p-4 rounded-control bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-between text-xs animate-in fade-in duration-200">
+        <div className="p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-between text-xs animate-in fade-in duration-200">
           <div className="flex items-center gap-2.5">
             <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
             <div>
@@ -470,7 +470,7 @@ export const IngestDatabaseConnection: React.FC = () => {
             <button
               type="button"
               onClick={handleDoneForNow}
-              className="hidden sm:inline-flex items-center gap-1 text-xs font-bold text-helios-accent-blue hover:underline"
+              className="hidden sm:inline-flex items-center gap-1 text-xs font-bold text-chart-1 hover:underline"
             >
               <span>Done for now</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -487,20 +487,20 @@ export const IngestDatabaseConnection: React.FC = () => {
       )}
 
       {/* Tenant Selector Card */}
-      <div className="p-5 rounded-card bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-sm space-y-3">
+      <div className="p-5 rounded-xl bg-card border border-border shadow-sm space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-lg bg-helios-accent-blue/10 flex items-center justify-center text-helios-accent-blue">
+            <div className="w-9 h-9 rounded-lg bg-chart-1/10 flex items-center justify-center text-chart-1">
               <Building2 className="w-5 h-5" />
             </div>
             <div>
               <label
                 htmlFor="db-tenant-selector"
-                className="block text-xs font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark uppercase tracking-wider"
+                className="block text-xs font-bold text-foreground uppercase tracking-wider"
               >
                 Target Organization *
               </label>
-              <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+              <p className="text-xs text-muted-foreground">
                 {isAdmin
                   ? 'Administrator Mode: You can manage database connectors for any organization.'
                   : 'Team Member Mode: Showing organizations currently assigned to your account.'}
@@ -540,7 +540,7 @@ export const IngestDatabaseConnection: React.FC = () => {
                   setTestResultMessage(null);
                   setInlineConfirmation(null);
                 }}
-                className="w-full text-xs font-semibold px-3.5 py-2.5 rounded-control border border-helios-border-light dark:border-helios-border-dark bg-white dark:bg-neutral-900 text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-2 focus:ring-helios-accent-blue"
+                className="w-full text-xs font-semibold px-3.5 py-2.5 rounded-lg border border-border bg-white dark:bg-neutral-900 text-foreground focus:outline-none focus:ring-2 focus:ring-ring/20"
               >
                 {tenants.map((t) => (
                   <option key={t.tenant_id} value={t.tenant_id}>
@@ -553,7 +553,7 @@ export const IngestDatabaseConnection: React.FC = () => {
         </div>
 
         {selectedTenant && (
-          <div className="mt-2 pt-3 border-t border-helios-border-light dark:border-helios-border-dark flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+          <div className="mt-2 pt-3 border-t border-border flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
             <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold">
               ● Active Organization
             </span>
@@ -562,13 +562,13 @@ export const IngestDatabaseConnection: React.FC = () => {
       </div>
 
       {/* Security Callout */}
-      <div className="p-4 rounded-card bg-helios-accent-blue/5 border border-helios-accent-blue/20 flex items-start gap-3">
-        <Lock className="w-5 h-5 text-helios-accent-blue shrink-0 mt-0.5" />
+      <div className="p-4 rounded-xl bg-chart-1/5 border border-accent/20 flex items-start gap-3">
+        <Lock className="w-5 h-5 text-chart-1 shrink-0 mt-0.5" />
         <div className="text-xs space-y-1">
-          <p className="font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+          <p className="font-semibold text-foreground">
             Zero-Knowledge Credential Management
           </p>
-          <p className="text-helios-text-secondary-light dark:text-helios-text-secondary-dark leading-relaxed">
+          <p className="text-muted-foreground leading-relaxed">
             Passwords configured on behalf of tenants are routed directly to Databricks Secrets scope{' '}
             <code className="px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/5 font-mono text-[11px]">
               helios_tenant_{selectedTenantId || 'id'}
@@ -579,14 +579,14 @@ export const IngestDatabaseConnection: React.FC = () => {
       </div>
 
       {/* Connection Form Card */}
-      <div className="p-6 rounded-card bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-sm space-y-6">
-        <div className="border-b border-helios-border-light dark:border-helios-border-dark pb-4">
-          <h3 className="text-sm font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+      <div className="p-6 rounded-xl bg-card border border-border shadow-sm space-y-6">
+        <div className="border-b border-border pb-4">
+          <h3 className="text-sm font-semibold text-foreground">
             Configure Remote Database Connector
           </h3>
-          <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-0.5">
+          <p className="text-xs text-muted-foreground mt-0.5">
             Operating on behalf of{' '}
-            <strong className="text-helios-text-primary-light dark:text-helios-text-primary-dark">
+            <strong className="text-foreground">
               {selectedTenant?.name || `Organization #${selectedTenantId || '...'}`}
             </strong>
             . Test the connection before saving.
@@ -605,7 +605,7 @@ export const IngestDatabaseConnection: React.FC = () => {
             <div className="sm:col-span-2">
               <label
                 htmlFor="db_type_select"
-                className="block text-xs font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark mb-1.5"
+                className="block text-xs font-semibold text-foreground mb-1.5"
               >
                 Database Engine Type *
               </label>
@@ -613,7 +613,7 @@ export const IngestDatabaseConnection: React.FC = () => {
                 id="db_type_select"
                 value={dbType}
                 onChange={(e) => handleDbTypeChange(e.target.value as SupportedDbType)}
-                className="w-full text-xs px-3.5 py-2.5 rounded-control border border-helios-border-light dark:border-helios-border-dark bg-white dark:bg-neutral-900 text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-2 focus:ring-helios-accent-blue"
+                className="w-full text-xs px-3.5 py-2.5 rounded-lg border border-border bg-white dark:bg-neutral-900 text-foreground focus:outline-none focus:ring-2 focus:ring-ring/20"
               >
                 {DB_TYPE_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -626,7 +626,7 @@ export const IngestDatabaseConnection: React.FC = () => {
             <div>
               <label
                 htmlFor="port_input"
-                className="block text-xs font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark mb-1.5"
+                className="block text-xs font-semibold text-foreground mb-1.5"
               >
                 Port *
               </label>
@@ -638,7 +638,7 @@ export const IngestDatabaseConnection: React.FC = () => {
                 value={port}
                 onChange={(e) => handleFieldChange(setPort, parseInt(e.target.value) || 0)}
                 placeholder="5432"
-                className="w-full text-xs px-3.5 py-2.5 rounded-control border border-helios-border-light dark:border-helios-border-dark bg-white dark:bg-neutral-900 text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-2 focus:ring-helios-accent-blue"
+                className="w-full text-xs px-3.5 py-2.5 rounded-lg border border-border bg-white dark:bg-neutral-900 text-foreground focus:outline-none focus:ring-2 focus:ring-ring/20"
                 required
               />
             </div>
@@ -649,7 +649,7 @@ export const IngestDatabaseConnection: React.FC = () => {
             <div>
               <label
                 htmlFor="host_input"
-                className="block text-xs font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark mb-1.5"
+                className="block text-xs font-semibold text-foreground mb-1.5"
               >
                 Host / Server Address *
               </label>
@@ -659,7 +659,7 @@ export const IngestDatabaseConnection: React.FC = () => {
                 value={host}
                 onChange={(e) => handleFieldChange(setHost, e.target.value)}
                 placeholder="db.yourdomain.com or 192.168.1.100"
-                className="w-full text-xs px-3.5 py-2.5 rounded-control border border-helios-border-light dark:border-helios-border-dark bg-white dark:bg-neutral-900 text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-2 focus:ring-helios-accent-blue font-mono"
+                className="w-full text-xs px-3.5 py-2.5 rounded-lg border border-border bg-white dark:bg-neutral-900 text-foreground focus:outline-none focus:ring-2 focus:ring-ring/20 font-mono"
                 required
               />
             </div>
@@ -667,7 +667,7 @@ export const IngestDatabaseConnection: React.FC = () => {
             <div>
               <label
                 htmlFor="database_name_input"
-                className="block text-xs font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark mb-1.5"
+                className="block text-xs font-semibold text-foreground mb-1.5"
               >
                 Database Name *
               </label>
@@ -677,7 +677,7 @@ export const IngestDatabaseConnection: React.FC = () => {
                 value={databaseName}
                 onChange={(e) => handleFieldChange(setDatabaseName, e.target.value)}
                 placeholder="production_db"
-                className="w-full text-xs px-3.5 py-2.5 rounded-control border border-helios-border-light dark:border-helios-border-dark bg-white dark:bg-neutral-900 text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-2 focus:ring-helios-accent-blue"
+                className="w-full text-xs px-3.5 py-2.5 rounded-lg border border-border bg-white dark:bg-neutral-900 text-foreground focus:outline-none focus:ring-2 focus:ring-ring/20"
                 required
               />
             </div>
@@ -688,7 +688,7 @@ export const IngestDatabaseConnection: React.FC = () => {
             <div>
               <label
                 htmlFor="username_input"
-                className="block text-xs font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark mb-1.5"
+                className="block text-xs font-semibold text-foreground mb-1.5"
               >
                 Username *
               </label>
@@ -698,7 +698,7 @@ export const IngestDatabaseConnection: React.FC = () => {
                 value={username}
                 onChange={(e) => handleFieldChange(setUsername, e.target.value)}
                 placeholder="helios_reader"
-                className="w-full text-xs px-3.5 py-2.5 rounded-control border border-helios-border-light dark:border-helios-border-dark bg-white dark:bg-neutral-900 text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-2 focus:ring-helios-accent-blue"
+                className="w-full text-xs px-3.5 py-2.5 rounded-lg border border-border bg-white dark:bg-neutral-900 text-foreground focus:outline-none focus:ring-2 focus:ring-ring/20"
                 required
               />
             </div>
@@ -706,7 +706,7 @@ export const IngestDatabaseConnection: React.FC = () => {
             <div>
               <label
                 htmlFor="password_input"
-                className="block text-xs font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark mb-1.5"
+                className="block text-xs font-semibold text-foreground mb-1.5"
               >
                 Password * (Masked & Encrypted in Secrets)
               </label>
@@ -718,13 +718,13 @@ export const IngestDatabaseConnection: React.FC = () => {
                   onChange={(e) => handleFieldChange(setPassword, e.target.value)}
                   placeholder="••••••••••••••••"
                   autoComplete="new-password"
-                  className="w-full text-xs px-3.5 py-2.5 pr-10 rounded-control border border-helios-border-light dark:border-helios-border-dark bg-white dark:bg-neutral-900 text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-2 focus:ring-helios-accent-blue"
+                  className="w-full text-xs px-3.5 py-2.5 pr-10 rounded-lg border border-border bg-white dark:bg-neutral-900 text-foreground focus:outline-none focus:ring-2 focus:ring-ring/20"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-helios-text-secondary-light dark:text-helios-text-secondary-dark hover:text-helios-text-primary-light dark:hover:text-helios-text-primary-dark"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -737,7 +737,7 @@ export const IngestDatabaseConnection: React.FC = () => {
           <div>
             <label
               htmlFor="table_or_query_input"
-              className="block text-xs font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark mb-1.5"
+              className="block text-xs font-semibold text-foreground mb-1.5"
             >
               Table Name or Custom SELECT Query *
             </label>
@@ -747,10 +747,10 @@ export const IngestDatabaseConnection: React.FC = () => {
               value={tableOrQuery}
               onChange={(e) => handleFieldChange(setTableOrQuery, e.target.value)}
               placeholder="e.g. orders, or SELECT id, customer_id, total, created_at FROM sales WHERE is_valid = 1"
-              className="w-full text-xs px-3.5 py-2.5 rounded-control border border-helios-border-light dark:border-helios-border-dark bg-white dark:bg-neutral-900 text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-2 focus:ring-helios-accent-blue font-mono"
+              className="w-full text-xs px-3.5 py-2.5 rounded-lg border border-border bg-white dark:bg-neutral-900 text-foreground focus:outline-none focus:ring-2 focus:ring-ring/20 font-mono"
               required
             />
-            <p className="text-[11px] text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-1 flex items-center gap-1">
+            <p className="text-[11px] text-muted-foreground mt-1 flex items-center gap-1">
               <Terminal className="w-3.5 h-3.5" />
               Specify either a single table name or an extraction query.
             </p>
@@ -759,7 +759,7 @@ export const IngestDatabaseConnection: React.FC = () => {
           {/* Test Status Banner */}
           {testResultMessage && (
             <div
-              className={`p-3.5 rounded-control text-xs flex items-center justify-between border ${
+              className={`p-3.5 rounded-lg text-xs flex items-center justify-between border ${
                 isTested
                   ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
                   : 'bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400'
@@ -778,8 +778,8 @@ export const IngestDatabaseConnection: React.FC = () => {
           )}
 
           {/* Action Buttons */}
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-helios-border-light dark:border-helios-border-dark">
-            <div className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+          <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-border">
+            <div className="text-xs text-muted-foreground">
               {isTested ? (
                 <span className="text-emerald-500 font-medium flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5" /> Connection tested successfully on behalf of organization.
@@ -795,7 +795,7 @@ export const IngestDatabaseConnection: React.FC = () => {
                 id="test-connection-btn"
                 onClick={handleTestConnection}
                 disabled={isTesting || !isFormComplete}
-                className="flex-1 sm:flex-initial px-4 py-2.5 text-xs font-semibold rounded-control border border-helios-accent-blue text-helios-accent-blue hover:bg-helios-accent-blue/10 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+                className="flex-1 sm:flex-initial px-4 py-2.5 text-xs font-semibold rounded-lg border border-accent text-chart-1 hover:bg-chart-1/10 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
               >
                 {isTesting ? (
                   <>
@@ -814,7 +814,7 @@ export const IngestDatabaseConnection: React.FC = () => {
                 type="submit"
                 id="save-sync-btn"
                 disabled={!isTested || isSaving}
-                className="flex-1 sm:flex-initial px-5 py-2.5 text-xs font-bold rounded-control bg-helios-accent-teal text-white hover:bg-emerald-600 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm flex items-center justify-center gap-2"
+                className="flex-1 sm:flex-initial px-5 py-2.5 text-xs font-bold rounded-lg bg-accent text-white hover:bg-emerald-600 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm flex items-center justify-center gap-2"
               >
                 {isSaving ? (
                   <>
@@ -847,11 +847,11 @@ export const IngestDatabaseConnection: React.FC = () => {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-sm font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark flex items-center gap-2">
-              <Layers className="w-4 h-4 text-helios-accent-blue" />
+            <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
+              <Layers className="w-4 h-4 text-chart-1" />
               Connected Databases for {selectedTenant?.name || `Organization #${selectedTenantId || '...'}`} ({connections.length})
             </h3>
-            <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-0.5">
+            <p className="text-xs text-muted-foreground mt-0.5">
               Live managed databases feeding into this organization's Medallion Bronze tables.
             </p>
           </div>
@@ -859,7 +859,7 @@ export const IngestDatabaseConnection: React.FC = () => {
             type="button"
             onClick={() => loadConnections(selectedTenantId)}
             disabled={isLoadingList || !selectedTenantId}
-            className="p-1.5 rounded-control text-helios-text-secondary-light dark:text-helios-text-secondary-dark hover:text-helios-text-primary-light dark:hover:text-helios-text-primary-dark hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-colors"
+            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-colors"
             title="Refresh connection list"
           >
             <RefreshCw className={`w-4 h-4 ${isLoadingList ? 'animate-spin' : ''}`} />
@@ -867,28 +867,28 @@ export const IngestDatabaseConnection: React.FC = () => {
         </div>
 
         {isLoadingList ? (
-          <div className="p-8 text-center rounded-card bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark">
-            <RefreshCw className="w-6 h-6 animate-spin mx-auto text-helios-accent-blue mb-2" />
-            <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+          <div className="p-8 text-center rounded-xl bg-card border border-border">
+            <RefreshCw className="w-6 h-6 animate-spin mx-auto text-chart-1 mb-2" />
+            <p className="text-xs text-muted-foreground">
               Loading registered connectors for {selectedTenant?.name || 'organization'}...
             </p>
           </div>
         ) : connections.length === 0 ? (
-          <div className="p-8 text-center rounded-card bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark space-y-2">
-            <Database className="w-8 h-8 mx-auto text-helios-text-secondary-light dark:text-helios-text-secondary-dark opacity-50 mb-1" />
-            <h4 className="text-xs font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+          <div className="p-8 text-center rounded-xl bg-card border border-border space-y-2">
+            <Database className="w-8 h-8 mx-auto text-muted-foreground opacity-50 mb-1" />
+            <h4 className="text-xs font-semibold text-foreground">
               No connectors configured for this organization yet
             </h4>
-            <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark max-w-sm mx-auto">
+            <p className="text-xs text-muted-foreground max-w-sm mx-auto">
               Use the form above to establish a remote connection on behalf of {selectedTenant?.name || 'this organization'}.
             </p>
           </div>
         ) : (
-          <div className="rounded-card bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark overflow-hidden shadow-sm">
+          <div className="rounded-xl bg-card border border-border overflow-hidden shadow-sm">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-helios-border-light dark:border-helios-border-dark bg-neutral-50 dark:bg-neutral-900/50 text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                  <tr className="border-b border-border bg-neutral-50 dark:bg-neutral-900/50 text-muted-foreground">
                     <th className="py-3 px-4 font-semibold">Engine</th>
                     <th className="py-3 px-4 font-semibold">Host & Port</th>
                     <th className="py-3 px-4 font-semibold">Database / User</th>
@@ -897,7 +897,7 @@ export const IngestDatabaseConnection: React.FC = () => {
                     <th className="py-3 px-4 font-semibold text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-helios-border-light dark:divide-helios-border-dark">
+                <tbody className="divide-y divide-border">
                   {connections.map((conn) => (
                     <tr
                       key={conn.connection_id}
@@ -906,27 +906,27 @@ export const IngestDatabaseConnection: React.FC = () => {
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         {renderDbBadge(conn.db_type)}
                       </td>
-                      <td className="py-3.5 px-4 font-mono font-medium text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                      <td className="py-3.5 px-4 font-mono font-medium text-foreground">
                         <div>{conn.host}</div>
-                        <div className="text-[11px] text-helios-text-secondary-light dark:text-helios-text-secondary-dark font-normal">
+                        <div className="text-[11px] text-muted-foreground font-normal">
                           Port {conn.port}
                         </div>
                       </td>
-                      <td className="py-3.5 px-4 text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                      <td className="py-3.5 px-4 text-foreground">
                         <div className="font-semibold">{conn.database_name}</div>
-                        <div className="text-[11px] text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                        <div className="text-[11px] text-muted-foreground">
                           User: {conn.username}
                         </div>
                       </td>
                       <td
-                        className="py-3.5 px-4 font-mono text-[11px] text-helios-text-secondary-light dark:text-helios-text-secondary-dark max-w-xs truncate"
+                        className="py-3.5 px-4 font-mono text-[11px] text-muted-foreground max-w-xs truncate"
                         title={conn.table_or_query}
                       >
                         {conn.table_or_query}
                       </td>
-                      <td className="py-3.5 px-4 whitespace-nowrap text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                      <td className="py-3.5 px-4 whitespace-nowrap text-muted-foreground">
                         <div className="flex items-center gap-1.5">
-                          <Clock className="w-3.5 h-3.5 text-helios-text-secondary-light dark:text-helios-text-secondary-dark" />
+                          <Clock className="w-3.5 h-3.5 text-muted-foreground" />
                           <span>{formatTimestamp(conn.last_synced_at)}</span>
                         </div>
                       </td>
@@ -936,7 +936,7 @@ export const IngestDatabaseConnection: React.FC = () => {
                           id={`sync-btn-${conn.connection_id}`}
                           onClick={() => handleRowSync(conn.connection_id)}
                           disabled={syncingConnectionId === conn.connection_id}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control bg-helios-accent-blue/10 text-helios-accent-blue hover:bg-helios-accent-blue hover:text-white disabled:opacity-50 transition-colors text-xs font-semibold"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-chart-1/10 text-chart-1 hover:bg-accent hover:text-white disabled:opacity-50 transition-colors text-xs font-semibold"
                         >
                           <RefreshCw
                             className={`w-3.5 h-3.5 ${

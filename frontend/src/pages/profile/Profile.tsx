@@ -424,19 +424,19 @@ export const Profile: React.FC = () => {
   return (
     <div className="space-y-6 max-w-6xl mx-auto pb-12">
       {/* Header Banner */}
-      <div className="p-6 rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors">
+      <div className="p-6 rounded-xl bg-card border border-border shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors">
         <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-helios-accent-blue/10 dark:bg-helios-accent-blue/20 flex items-center justify-center text-helios-accent-blue border border-helios-accent-blue/20">
+          <div className="w-14 h-14 rounded-xl bg-chart-1/10 flex items-center justify-center text-chart-1 border border-accent/20">
             <User className="w-7 h-7" />
           </div>
           <div>
             <div className="flex items-center gap-2.5 mb-1">
-              <h1 className="text-xl font-bold tracking-tight text-helios-text-primary-light dark:text-helios-text-primary-dark">
+              <h1 className="text-xl font-bold tracking-tight text-foreground">
                 {profile ? profile.me.name : 'User Profile'}
               </h1>
               {profile && getRoleBadge(profile.role)}
             </div>
-            <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark flex items-center gap-2">
+            <p className="text-xs text-muted-foreground flex items-center gap-2">
               <Mail className="w-3.5 h-3.5 text-gray-400" />
               <span>{profile?.me.email || 'Account Credentials & Boundaries'}</span>
             </p>
@@ -448,7 +448,7 @@ export const Profile: React.FC = () => {
             type="button"
             onClick={fetchProfile}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl border border-helios-border-light dark:border-helios-border-dark bg-helios-card-light dark:bg-helios-card-dark text-helios-text-primary-light dark:text-helios-text-primary-dark hover:bg-helios-bg-light dark:hover:bg-helios-bg-dark transition shadow-xs disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl border border-border bg-card text-foreground hover:bg-secondary/50 transition shadow-xs disabled:opacity-50"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -456,7 +456,7 @@ export const Profile: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/change-password')}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl bg-helios-accent-blue text-white hover:bg-blue-600 transition shadow-sm"
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl bg-accent text-accent-foreground hover:opacity-90 transition shadow-sm"
           >
             <KeyRound className="w-4 h-4" />
             <span>Change Password</span>
@@ -467,13 +467,13 @@ export const Profile: React.FC = () => {
       {/* Loading Skeleton State */}
       {loading && (
         <div className="space-y-6">
-          <div className="p-6 rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark space-y-4">
+          <div className="p-6 rounded-xl bg-card border border-border space-y-4">
             <LoadingSkeleton variant="text" width="20%" height="20px" />
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
               <LoadingSkeleton variant="card" count={4} />
             </div>
           </div>
-          <div className="p-6 rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark space-y-4">
+          <div className="p-6 rounded-xl bg-card border border-border space-y-4">
             <LoadingSkeleton variant="text" width="25%" height="20px" />
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
               <LoadingSkeleton variant="card" count={3} />
@@ -484,7 +484,7 @@ export const Profile: React.FC = () => {
 
       {/* Error State with Retry Button */}
       {!loading && error && (
-        <div className="p-6 rounded-2xl bg-rose-50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900 text-rose-800 dark:text-rose-300 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="p-6 rounded-xl bg-rose-50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900 text-rose-800 dark:text-rose-300 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <AlertTriangle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
             <div>
@@ -506,11 +506,11 @@ export const Profile: React.FC = () => {
       {!loading && profile && (
         <>
           {/* SECTION 1: My Details (Common to all roles) */}
-          <div className="p-6 rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-xs space-y-4 transition-colors">
-            <div className="flex items-center justify-between border-b border-helios-border-light dark:border-helios-border-dark pb-3">
+          <div className="p-6 rounded-xl bg-card border border-border shadow-xs space-y-4 transition-colors">
+            <div className="flex items-center justify-between border-b border-border pb-3">
               <div className="flex items-center gap-2">
-                <IdCard className="w-4 h-4 text-helios-accent-blue" />
-                <h2 className="text-sm font-bold uppercase tracking-wider text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                <IdCard className="w-4 h-4 text-chart-1" />
+                <h2 className="text-sm font-bold uppercase tracking-wider text-foreground">
                   My Details
                 </h2>
               </div>
@@ -520,7 +520,7 @@ export const Profile: React.FC = () => {
                   type="button"
                   id="edit-my-details-btn"
                   onClick={() => setIsEditingDetails(true)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl bg-helios-accent-blue/10 text-helios-accent-blue hover:bg-helios-accent-blue/20 transition"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl bg-chart-1/10 text-chart-1 hover:bg-chart-1/20 transition"
                 >
                   <Edit3 className="w-3.5 h-3.5" />
                   <span>Edit Details</span>
@@ -531,7 +531,7 @@ export const Profile: React.FC = () => {
                     type="button"
                     onClick={handleCancelDetails}
                     disabled={savingDetails}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border border-helios-border-light dark:border-helios-border-dark hover:bg-black/5 dark:hover:bg-white/5 transition"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border border-border hover:bg-black/5 dark:hover:bg-white/5 transition"
                   >
                     <X className="w-3.5 h-3.5" />
                     <span>Cancel</span>
@@ -541,7 +541,7 @@ export const Profile: React.FC = () => {
                     id="save-my-details-btn"
                     onClick={handleSaveDetails}
                     disabled={savingDetails}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold rounded-xl bg-helios-accent-blue text-white hover:bg-blue-600 transition shadow-xs disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold rounded-xl bg-accent text-accent-foreground hover:opacity-90 transition shadow-xs disabled:opacity-50"
                   >
                     <Save className="w-3.5 h-3.5" />
                     <span>{savingDetails ? 'Saving...' : 'Save'}</span>
@@ -552,12 +552,12 @@ export const Profile: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
               {/* Full Name */}
-              <div className="p-4 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark">
-                <label className="text-[11px] font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark block mb-1">
+              <div className="p-4 rounded-xl bg-background border border-border">
+                <label className="text-[11px] font-semibold text-muted-foreground block mb-1">
                   Full Name
                 </label>
                 {!isEditingDetails ? (
-                  <span className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                  <span className="text-sm font-bold text-foreground">
                     {profile.me.name || 'Not provided'}
                   </span>
                 ) : (
@@ -567,7 +567,7 @@ export const Profile: React.FC = () => {
                       id="profile-name-input"
                       value={detailsForm.name}
                       onChange={(e) => setDetailsForm({ ...detailsForm, name: e.target.value })}
-                      className="w-full px-3 py-1.5 text-xs font-medium rounded-lg bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+                      className="w-full px-3 py-1.5 text-xs font-medium rounded-lg bg-card border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
                       placeholder="Your full name"
                     />
                     {detailsErrors.name && (
@@ -578,32 +578,32 @@ export const Profile: React.FC = () => {
               </div>
 
               {/* Email Address with Change Email Button */}
-              <div className="p-4 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark">
+              <div className="p-4 rounded-xl bg-background border border-border">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-[11px] font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                  <span className="text-[11px] font-semibold text-muted-foreground">
                     Email Address
                   </span>
                   <button
                     type="button"
                     id="open-change-email-btn"
                     onClick={handleOpenEmailModal}
-                    className="text-[11px] font-semibold text-helios-accent-blue hover:underline"
+                    className="text-[11px] font-semibold text-chart-1 hover:underline"
                   >
                     Change email
                   </button>
                 </div>
-                <span className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark break-all">
+                <span className="text-sm font-bold text-foreground break-all">
                   {profile.me.email || 'Not provided'}
                 </span>
               </div>
 
               {/* Phone Number */}
-              <div className="p-4 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark">
-                <label className="text-[11px] font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark block mb-1">
+              <div className="p-4 rounded-xl bg-background border border-border">
+                <label className="text-[11px] font-semibold text-muted-foreground block mb-1">
                   Phone Number
                 </label>
                 {!isEditingDetails ? (
-                  <span className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                  <span className="text-sm font-bold text-foreground">
                     {profile.me.phone || 'Not provided'}
                   </span>
                 ) : (
@@ -613,7 +613,7 @@ export const Profile: React.FC = () => {
                       id="profile-phone-input"
                       value={detailsForm.phone}
                       onChange={(e) => setDetailsForm({ ...detailsForm, phone: e.target.value })}
-                      className="w-full px-3 py-1.5 text-xs font-medium rounded-lg bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+                      className="w-full px-3 py-1.5 text-xs font-medium rounded-lg bg-card border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
                       placeholder="+91 9876543210"
                     />
                     {detailsErrors.phone && (
@@ -624,11 +624,11 @@ export const Profile: React.FC = () => {
               </div>
 
               {/* Last Login */}
-              <div className="p-4 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark">
-                <span className="text-[11px] font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark block mb-1">
+              <div className="p-4 rounded-xl bg-background border border-border">
+                <span className="text-[11px] font-semibold text-muted-foreground block mb-1">
                   Last Login
                 </span>
-                <span className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                <span className="text-sm font-bold text-foreground">
                   {profile.me.last_login ? formatDateTimeIN(profile.me.last_login) : 'Not provided'}
                 </span>
               </div>
@@ -636,26 +636,26 @@ export const Profile: React.FC = () => {
               {/* Staff ID & Designation (Read-only, Managed by your admin) */}
               {profile.role === 'team_member' && (
                 <>
-                  <div className="p-4 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark">
+                  <div className="p-4 rounded-xl bg-background border border-border">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[11px] font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                      <span className="text-[11px] font-semibold text-muted-foreground">
                         Staff ID
                       </span>
                       <span className="text-[10px] text-gray-400 italic">Managed by your admin</span>
                     </div>
-                    <span className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                    <span className="text-sm font-bold text-foreground">
                       {(profile as TeamMemberProfileData).me.staff_id || 'Not provided'}
                     </span>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark">
+                  <div className="p-4 rounded-xl bg-background border border-border">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[11px] font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                      <span className="text-[11px] font-semibold text-muted-foreground">
                         Designation
                       </span>
                       <span className="text-[10px] text-gray-400 italic">Managed by your admin</span>
                     </div>
-                    <span className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                    <span className="text-sm font-bold text-foreground">
                       {(profile as TeamMemberProfileData).me.designation || 'Not provided'}
                     </span>
                   </div>
@@ -668,11 +668,11 @@ export const Profile: React.FC = () => {
           {profile.role === 'smb_owner' && (
             <>
               {/* My Organization */}
-              <div className="p-6 rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-xs space-y-4 transition-colors">
-                <div className="flex items-center justify-between border-b border-helios-border-light dark:border-helios-border-dark pb-3">
+              <div className="p-6 rounded-xl bg-card border border-border shadow-xs space-y-4 transition-colors">
+                <div className="flex items-center justify-between border-b border-border pb-3">
                   <div className="flex items-center gap-2">
-                    <Building2 className="w-4 h-4 text-helios-accent-blue" />
-                    <h2 className="text-sm font-bold uppercase tracking-wider text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                    <Building2 className="w-4 h-4 text-chart-1" />
+                    <h2 className="text-sm font-bold uppercase tracking-wider text-foreground">
                       My Organization
                     </h2>
                   </div>
@@ -683,7 +683,7 @@ export const Profile: React.FC = () => {
                         type="button"
                         id="edit-my-org-btn"
                         onClick={() => setIsEditingOrg(true)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl bg-helios-accent-blue/10 text-helios-accent-blue hover:bg-helios-accent-blue/20 transition"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl bg-chart-1/10 text-chart-1 hover:bg-chart-1/20 transition"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
                         <span>Edit Organization</span>
@@ -694,7 +694,7 @@ export const Profile: React.FC = () => {
                           type="button"
                           onClick={handleCancelOrg}
                           disabled={savingOrg}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border border-helios-border-light dark:border-helios-border-dark hover:bg-black/5 dark:hover:bg-white/5 transition"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border border-border hover:bg-black/5 dark:hover:bg-white/5 transition"
                         >
                           <X className="w-3.5 h-3.5" />
                           <span>Cancel</span>
@@ -704,7 +704,7 @@ export const Profile: React.FC = () => {
                           id="save-my-org-btn"
                           onClick={handleSaveOrg}
                           disabled={savingOrg}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold rounded-xl bg-helios-accent-blue text-white hover:bg-blue-600 transition shadow-xs disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold rounded-xl bg-accent text-accent-foreground hover:opacity-90 transition shadow-xs disabled:opacity-50"
                         >
                           <Save className="w-3.5 h-3.5" />
                           <span>{savingOrg ? 'Saving...' : 'Save'}</span>
@@ -717,51 +717,51 @@ export const Profile: React.FC = () => {
                 {(profile as OwnerProfileData).organization ? (
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                     {/* Business Name (Read-only, Managed by admin) */}
-                    <div className="p-4 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark">
+                    <div className="p-4 rounded-xl bg-background border border-border">
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-[11px] font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                        <span className="text-[11px] font-semibold text-muted-foreground">
                           Organization Name
                         </span>
                         <span className="text-[10px] text-gray-400 italic">Managed by your admin</span>
                       </div>
-                      <span className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                      <span className="text-sm font-bold text-foreground">
                         {(profile as OwnerProfileData).organization?.business_name || 'Not provided'}
                       </span>
                     </div>
 
                     {/* Industry (Read-only, Managed by admin) */}
-                    <div className="p-4 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark">
+                    <div className="p-4 rounded-xl bg-background border border-border">
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-[11px] font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                        <span className="text-[11px] font-semibold text-muted-foreground">
                           Industry
                         </span>
                         <span className="text-[10px] text-gray-400 italic">Managed by your admin</span>
                       </div>
-                      <span className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                      <span className="text-sm font-bold text-foreground">
                         {(profile as OwnerProfileData).organization?.industry || 'Not provided'}
                       </span>
                     </div>
 
                     {/* Contact Email (Read-only, Managed by admin) */}
-                    <div className="p-4 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark">
+                    <div className="p-4 rounded-xl bg-background border border-border">
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-[11px] font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                        <span className="text-[11px] font-semibold text-muted-foreground">
                           Contact Email
                         </span>
                         <span className="text-[10px] text-gray-400 italic">Managed by your admin</span>
                       </div>
-                      <span className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark break-all">
+                      <span className="text-sm font-bold text-foreground break-all">
                         {(profile as OwnerProfileData).organization?.contact_email || 'Not provided'}
                       </span>
                     </div>
 
                     {/* Contact Person Name (Editable) */}
-                    <div className="p-4 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark">
-                      <label className="text-[11px] font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark block mb-1">
+                    <div className="p-4 rounded-xl bg-background border border-border">
+                      <label className="text-[11px] font-semibold text-muted-foreground block mb-1">
                         Contact Person
                       </label>
                       {!isEditingOrg ? (
-                        <span className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                        <span className="text-sm font-bold text-foreground">
                           {(profile as OwnerProfileData).organization?.contact_person || 'Not provided'}
                         </span>
                       ) : (
@@ -771,7 +771,7 @@ export const Profile: React.FC = () => {
                             id="org-contact-person-input"
                             value={orgForm.contact_person_name}
                             onChange={(e) => setOrgForm({ ...orgForm, contact_person_name: e.target.value })}
-                            className="w-full px-3 py-1.5 text-xs font-medium rounded-lg bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+                            className="w-full px-3 py-1.5 text-xs font-medium rounded-lg bg-card border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
                             placeholder="Primary contact name"
                           />
                           {orgErrors.contact_person_name && (
@@ -782,12 +782,12 @@ export const Profile: React.FC = () => {
                     </div>
 
                     {/* Contact Phone (Editable) */}
-                    <div className="p-4 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark">
-                      <label className="text-[11px] font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark block mb-1">
+                    <div className="p-4 rounded-xl bg-background border border-border">
+                      <label className="text-[11px] font-semibold text-muted-foreground block mb-1">
                         Organization Phone
                       </label>
                       {!isEditingOrg ? (
-                        <span className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                        <span className="text-sm font-bold text-foreground">
                           {(profile as OwnerProfileData).organization?.phone || 'Not provided'}
                         </span>
                       ) : (
@@ -797,7 +797,7 @@ export const Profile: React.FC = () => {
                             id="org-phone-input"
                             value={orgForm.phone_number}
                             onChange={(e) => setOrgForm({ ...orgForm, phone_number: e.target.value })}
-                            className="w-full px-3 py-1.5 text-xs font-medium rounded-lg bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+                            className="w-full px-3 py-1.5 text-xs font-medium rounded-lg bg-card border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
                             placeholder="+91 9876543210"
                           />
                           {orgErrors.phone_number && (
@@ -808,12 +808,12 @@ export const Profile: React.FC = () => {
                     </div>
 
                     {/* PIN Code (Editable) */}
-                    <div className="p-4 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark">
-                      <label className="text-[11px] font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark block mb-1">
+                    <div className="p-4 rounded-xl bg-background border border-border">
+                      <label className="text-[11px] font-semibold text-muted-foreground block mb-1">
                         PIN Code
                       </label>
                       {!isEditingOrg ? (
-                        <span className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                        <span className="text-sm font-bold text-foreground">
                           {(profile as OwnerProfileData).organization?.pin_code || 'Not provided'}
                         </span>
                       ) : (
@@ -824,7 +824,7 @@ export const Profile: React.FC = () => {
                             value={orgForm.postal_code}
                             maxLength={6}
                             onChange={(e) => setOrgForm({ ...orgForm, postal_code: e.target.value })}
-                            className="w-full px-3 py-1.5 text-xs font-medium rounded-lg bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+                            className="w-full px-3 py-1.5 text-xs font-medium rounded-lg bg-card border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
                             placeholder="6-digit PIN code"
                           />
                           {orgErrors.postal_code && (
@@ -836,8 +836,8 @@ export const Profile: React.FC = () => {
 
                     {/* Address Line 1 (Editable) */}
                     {isEditingOrg && (
-                      <div className="p-4 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark sm:col-span-2">
-                        <label className="text-[11px] font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark block mb-1">
+                      <div className="p-4 rounded-xl bg-background border border-border sm:col-span-2">
+                        <label className="text-[11px] font-semibold text-muted-foreground block mb-1">
                           Address Line 1
                         </label>
                         <input
@@ -845,7 +845,7 @@ export const Profile: React.FC = () => {
                           id="org-address1-input"
                           value={orgForm.address_line1}
                           onChange={(e) => setOrgForm({ ...orgForm, address_line1: e.target.value })}
-                          className="w-full px-3 py-1.5 text-xs font-medium rounded-lg bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+                          className="w-full px-3 py-1.5 text-xs font-medium rounded-lg bg-card border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
                           placeholder="Street address line 1"
                         />
                         {orgErrors.address_line1 && (
@@ -856,8 +856,8 @@ export const Profile: React.FC = () => {
 
                     {/* Address Line 2 (Editable) */}
                     {isEditingOrg && (
-                      <div className="p-4 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark">
-                        <label className="text-[11px] font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark block mb-1">
+                      <div className="p-4 rounded-xl bg-background border border-border">
+                        <label className="text-[11px] font-semibold text-muted-foreground block mb-1">
                           Address Line 2 (Optional)
                         </label>
                         <input
@@ -865,7 +865,7 @@ export const Profile: React.FC = () => {
                           id="org-address2-input"
                           value={orgForm.address_line2}
                           onChange={(e) => setOrgForm({ ...orgForm, address_line2: e.target.value })}
-                          className="w-full px-3 py-1.5 text-xs font-medium rounded-lg bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+                          className="w-full px-3 py-1.5 text-xs font-medium rounded-lg bg-card border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
                           placeholder="Suite, unit, floor"
                         />
                         {orgErrors.address_line2 && (
@@ -876,8 +876,8 @@ export const Profile: React.FC = () => {
 
                     {/* City (Editable) */}
                     {isEditingOrg && (
-                      <div className="p-4 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark">
-                        <label className="text-[11px] font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark block mb-1">
+                      <div className="p-4 rounded-xl bg-background border border-border">
+                        <label className="text-[11px] font-semibold text-muted-foreground block mb-1">
                           City
                         </label>
                         <input
@@ -885,7 +885,7 @@ export const Profile: React.FC = () => {
                           id="org-city-input"
                           value={orgForm.city}
                           onChange={(e) => setOrgForm({ ...orgForm, city: e.target.value })}
-                          className="w-full px-3 py-1.5 text-xs font-medium rounded-lg bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+                          className="w-full px-3 py-1.5 text-xs font-medium rounded-lg bg-card border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
                           placeholder="City"
                         />
                         {orgErrors.city && (
@@ -896,15 +896,15 @@ export const Profile: React.FC = () => {
 
                     {/* State (Editable) */}
                     {isEditingOrg && (
-                      <div className="p-4 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark">
-                        <label className="text-[11px] font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark block mb-1">
+                      <div className="p-4 rounded-xl bg-background border border-border">
+                        <label className="text-[11px] font-semibold text-muted-foreground block mb-1">
                           State / Union Territory
                         </label>
                         <select
                           id="org-state-select"
                           value={orgForm.state}
                           onChange={(e) => setOrgForm({ ...orgForm, state: e.target.value })}
-                          className="w-full px-3 py-1.5 text-xs font-medium rounded-lg bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+                          className="w-full px-3 py-1.5 text-xs font-medium rounded-lg bg-card border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
                         >
                           <option value="">Select State or UT</option>
                           {INDIAN_STATES_AND_UTS.map((st) => (
@@ -921,11 +921,11 @@ export const Profile: React.FC = () => {
 
                     {/* Read-only Full Address (when not editing) */}
                     {!isEditingOrg && (
-                      <div className="p-4 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark sm:col-span-2">
-                        <span className="text-[11px] font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark block mb-1">
+                      <div className="p-4 rounded-xl bg-background border border-border sm:col-span-2">
+                        <span className="text-[11px] font-semibold text-muted-foreground block mb-1">
                           Full Address
                         </span>
-                        <span className="text-sm font-medium text-helios-text-primary-light dark:text-helios-text-primary-dark flex items-start gap-1.5">
+                        <span className="text-sm font-medium text-foreground flex items-start gap-1.5">
                           <MapPin className="w-4 h-4 text-gray-400 shrink-0 mt-0.5" />
                           <span>{(profile as OwnerProfileData).organization?.full_address || 'Not provided'}</span>
                         </span>
@@ -933,12 +933,12 @@ export const Profile: React.FC = () => {
                     )}
 
                     {/* GSTIN / Tax ID (Editable) */}
-                    <div className="p-4 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark">
-                      <label className="text-[11px] font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark block mb-1">
+                    <div className="p-4 rounded-xl bg-background border border-border">
+                      <label className="text-[11px] font-semibold text-muted-foreground block mb-1">
                         GSTIN / Tax ID
                       </label>
                       {!isEditingOrg ? (
-                        <span className="text-sm font-bold font-mono text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                        <span className="text-sm font-bold font-mono text-foreground">
                           {(profile as OwnerProfileData).organization?.gstin || 'Not provided'}
                         </span>
                       ) : (
@@ -949,7 +949,7 @@ export const Profile: React.FC = () => {
                             value={orgForm.tax_id}
                             maxLength={15}
                             onChange={(e) => setOrgForm({ ...orgForm, tax_id: e.target.value.toUpperCase() })}
-                            className="w-full px-3 py-1.5 text-xs font-mono font-medium rounded-lg bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue uppercase"
+                            className="w-full px-3 py-1.5 text-xs font-mono font-medium rounded-lg bg-card border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20 uppercase"
                             placeholder="29ABCDE1234F1Z5"
                           />
                           {orgErrors.tax_id && (
@@ -960,8 +960,8 @@ export const Profile: React.FC = () => {
                     </div>
 
                     {/* Website (Editable) */}
-                    <div className="p-4 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark">
-                      <label className="text-[11px] font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark block mb-1">
+                    <div className="p-4 rounded-xl bg-background border border-border">
+                      <label className="text-[11px] font-semibold text-muted-foreground block mb-1">
                         Website
                       </label>
                       {!isEditingOrg ? (
@@ -970,13 +970,13 @@ export const Profile: React.FC = () => {
                             href={(profile as OwnerProfileData).organization!.website!}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-sm font-bold text-helios-accent-blue hover:underline flex items-center gap-1.5"
+                            className="text-sm font-bold text-chart-1 hover:underline flex items-center gap-1.5"
                           >
                             <Globe className="w-3.5 h-3.5" />
                             <span>{(profile as OwnerProfileData).organization!.website}</span>
                           </a>
                         ) : (
-                          <span className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                          <span className="text-sm font-bold text-foreground">
                             Not provided
                           </span>
                         )
@@ -987,7 +987,7 @@ export const Profile: React.FC = () => {
                             id="org-website-input"
                             value={orgForm.website_url}
                             onChange={(e) => setOrgForm({ ...orgForm, website_url: e.target.value })}
-                            className="w-full px-3 py-1.5 text-xs font-medium rounded-lg bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+                            className="w-full px-3 py-1.5 text-xs font-medium rounded-lg bg-card border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
                             placeholder="https://example.com"
                           />
                           {orgErrors.website_url && (
@@ -998,11 +998,11 @@ export const Profile: React.FC = () => {
                     </div>
 
                     {/* Registration Date (Read-only) */}
-                    <div className="p-4 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark">
-                      <span className="text-[11px] font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark block mb-1">
+                    <div className="p-4 rounded-xl bg-background border border-border">
+                      <span className="text-[11px] font-semibold text-muted-foreground block mb-1">
                         Registration Date
                       </span>
-                      <span className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark flex items-center gap-1.5">
+                      <span className="text-sm font-bold text-foreground flex items-center gap-1.5">
                         <Calendar className="w-3.5 h-3.5 text-gray-400" />
                         <span>
                           {(profile as OwnerProfileData).organization?.created_date
@@ -1013,7 +1013,7 @@ export const Profile: React.FC = () => {
                     </div>
                   </div>
                 ) : (
-                  <div className="p-8 text-center text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                  <div className="p-8 text-center text-muted-foreground">
                     <Building className="w-8 h-8 mx-auto text-gray-400 mb-2" />
                     <p className="text-sm font-medium">Organization details not provided.</p>
                   </div>
@@ -1021,17 +1021,17 @@ export const Profile: React.FC = () => {
               </div>
 
               {/* My Helios Team */}
-              <div className="p-6 rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-xs space-y-4 transition-colors">
-                <div className="flex items-center gap-2 border-b border-helios-border-light dark:border-helios-border-dark pb-3">
-                  <Users className="w-4 h-4 text-helios-accent-blue" />
-                  <h2 className="text-sm font-bold uppercase tracking-wider text-helios-text-primary-light dark:text-helios-text-primary-dark">
+              <div className="p-6 rounded-xl bg-card border border-border shadow-xs space-y-4 transition-colors">
+                <div className="flex items-center gap-2 border-b border-border pb-3">
+                  <Users className="w-4 h-4 text-chart-1" />
+                  <h2 className="text-sm font-bold uppercase tracking-wider text-foreground">
                     My Helios Team
                   </h2>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Assigned Team Member Card */}
-                  <div className="p-5 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark space-y-3">
+                  <div className="p-5 rounded-xl bg-background border border-border space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
                         Assigned Operations Specialist
@@ -1042,10 +1042,10 @@ export const Profile: React.FC = () => {
                     {(profile as OwnerProfileData).assigned_team_member ? (
                       <div className="space-y-2">
                         <div>
-                          <p className="text-base font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                          <p className="text-base font-bold text-foreground">
                             {(profile as OwnerProfileData).assigned_team_member!.name}
                           </p>
-                          <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark flex items-center gap-1.5 mt-0.5">
+                          <p className="text-xs text-muted-foreground flex items-center gap-1.5 mt-0.5">
                             <Briefcase className="w-3.5 h-3.5 text-gray-400" />
                             <span>
                               {(profile as OwnerProfileData).assigned_team_member!.designation ||
@@ -1054,10 +1054,10 @@ export const Profile: React.FC = () => {
                           </p>
                         </div>
 
-                        <div className="pt-2 border-t border-helios-border-light dark:border-helios-border-dark space-y-1.5 text-xs">
+                        <div className="pt-2 border-t border-border space-y-1.5 text-xs">
                           <a
                             href={`mailto:${(profile as OwnerProfileData).assigned_team_member!.email}`}
-                            className="inline-flex items-center gap-2 text-helios-accent-blue hover:underline font-medium"
+                            className="inline-flex items-center gap-2 text-chart-1 hover:underline font-medium"
                           >
                             <Mail className="w-3.5 h-3.5" />
                             <span>{(profile as OwnerProfileData).assigned_team_member!.email}</span>
@@ -1066,13 +1066,13 @@ export const Profile: React.FC = () => {
                             {(profile as OwnerProfileData).assigned_team_member!.phone ? (
                               <a
                                 href={`tel:${(profile as OwnerProfileData).assigned_team_member!.phone}`}
-                                className="inline-flex items-center gap-2 text-helios-text-primary-light dark:text-helios-text-primary-dark hover:text-helios-accent-blue font-medium"
+                                className="inline-flex items-center gap-2 text-foreground hover:text-accent font-medium"
                               >
                                 <Phone className="w-3.5 h-3.5 text-gray-400" />
                                 <span>{(profile as OwnerProfileData).assigned_team_member!.phone}</span>
                               </a>
                             ) : (
-                              <span className="inline-flex items-center gap-2 text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                              <span className="inline-flex items-center gap-2 text-muted-foreground">
                                 <Phone className="w-3.5 h-3.5 text-gray-400" />
                                 <span>Phone: Not provided</span>
                               </span>
@@ -1081,7 +1081,7 @@ export const Profile: React.FC = () => {
                         </div>
                       </div>
                     ) : (
-                      <div className="py-4 text-center text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                      <div className="py-4 text-center text-xs text-muted-foreground">
                         <p className="font-medium">No dedicated team member currently assigned.</p>
                         <p className="text-[11px] text-gray-400 mt-1">Not provided</p>
                       </div>
@@ -1089,7 +1089,7 @@ export const Profile: React.FC = () => {
                   </div>
 
                   {/* Admin Contact Card */}
-                  <div className="p-5 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark space-y-3">
+                  <div className="p-5 rounded-xl bg-background border border-border space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">
                         Helios Administrator
@@ -1100,19 +1100,19 @@ export const Profile: React.FC = () => {
                     {(profile as OwnerProfileData).admin_contact ? (
                       <div className="space-y-2">
                         <div>
-                          <p className="text-base font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                          <p className="text-base font-bold text-foreground">
                             {(profile as OwnerProfileData).admin_contact!.name}
                           </p>
-                          <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark flex items-center gap-1.5 mt-0.5">
+                          <p className="text-xs text-muted-foreground flex items-center gap-1.5 mt-0.5">
                             <Shield className="w-3.5 h-3.5 text-gray-400" />
                             <span>Platform Escalations & Administration</span>
                           </p>
                         </div>
 
-                        <div className="pt-2 border-t border-helios-border-light dark:border-helios-border-dark space-y-1.5 text-xs">
+                        <div className="pt-2 border-t border-border space-y-1.5 text-xs">
                           <a
                             href={`mailto:${(profile as OwnerProfileData).admin_contact!.email}`}
-                            className="inline-flex items-center gap-2 text-helios-accent-blue hover:underline font-medium"
+                            className="inline-flex items-center gap-2 text-chart-1 hover:underline font-medium"
                           >
                             <Mail className="w-3.5 h-3.5" />
                             <span>{(profile as OwnerProfileData).admin_contact!.email}</span>
@@ -1121,13 +1121,13 @@ export const Profile: React.FC = () => {
                             {(profile as OwnerProfileData).admin_contact!.phone ? (
                               <a
                                 href={`tel:${(profile as OwnerProfileData).admin_contact!.phone}`}
-                                className="inline-flex items-center gap-2 text-helios-text-primary-light dark:text-helios-text-primary-dark hover:text-helios-accent-blue font-medium"
+                                className="inline-flex items-center gap-2 text-foreground hover:text-accent font-medium"
                               >
                                 <Phone className="w-3.5 h-3.5 text-gray-400" />
                                 <span>{(profile as OwnerProfileData).admin_contact!.phone}</span>
                               </a>
                             ) : (
-                              <span className="inline-flex items-center gap-2 text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                              <span className="inline-flex items-center gap-2 text-muted-foreground">
                                 <Phone className="w-3.5 h-3.5 text-gray-400" />
                                 <span>Phone: Not provided</span>
                               </span>
@@ -1136,7 +1136,7 @@ export const Profile: React.FC = () => {
                         </div>
                       </div>
                     ) : (
-                      <div className="py-4 text-center text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                      <div className="py-4 text-center text-xs text-muted-foreground">
                         <p className="font-medium">Admin contact not provided.</p>
                       </div>
                     )}
@@ -1150,11 +1150,11 @@ export const Profile: React.FC = () => {
           {profile.role === 'team_member' && (
             <>
               {/* My Organizations */}
-              <div className="p-6 rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-xs space-y-4 transition-colors">
-                <div className="flex items-center justify-between border-b border-helios-border-light dark:border-helios-border-light pb-3">
+              <div className="p-6 rounded-xl bg-card border border-border shadow-xs space-y-4 transition-colors">
+                <div className="flex items-center justify-between border-b border-border border-border pb-3">
                   <div className="flex items-center gap-2">
-                    <Building2 className="w-4 h-4 text-helios-accent-blue" />
-                    <h2 className="text-sm font-bold uppercase tracking-wider text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                    <Building2 className="w-4 h-4 text-chart-1" />
+                    <h2 className="text-sm font-bold uppercase tracking-wider text-foreground">
                       My Organizations
                     </h2>
                   </div>
@@ -1168,14 +1168,14 @@ export const Profile: React.FC = () => {
                     {teamMemberOrgs.map((org) => (
                       <div
                         key={org.tenant_id}
-                        className="p-5 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark space-y-3"
+                        className="p-5 rounded-xl bg-background border border-border space-y-3"
                       >
                         <div className="flex items-start justify-between">
                           <div>
-                            <h3 className="text-base font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                            <h3 className="text-base font-bold text-foreground">
                               {org.business_name}
                             </h3>
-                            <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-0.5">
+                            <p className="text-xs text-muted-foreground mt-0.5">
                               {org.industry || 'Not provided'} ·{' '}
                               {[org.city, org.state].filter(Boolean).join(', ') || 'Not provided'}
                             </p>
@@ -1185,12 +1185,12 @@ export const Profile: React.FC = () => {
                           </span>
                         </div>
 
-                        <div className="pt-2 border-t border-helios-border-light dark:border-helios-border-dark grid grid-cols-2 gap-2 text-xs">
+                        <div className="pt-2 border-t border-border grid grid-cols-2 gap-2 text-xs">
                           <div>
                             <span className="text-[10px] uppercase font-semibold text-gray-400 block">
                               Organization Owner
                             </span>
-                            <span className="font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                            <span className="font-semibold text-foreground">
                               {org.owner_name || org.contact_person || 'Not provided'}
                             </span>
                           </div>
@@ -1199,7 +1199,7 @@ export const Profile: React.FC = () => {
                             <span className="text-[10px] uppercase font-semibold text-gray-400 block">
                               Last Data Date
                             </span>
-                            <span className="font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark flex items-center gap-1">
+                            <span className="font-semibold text-foreground flex items-center gap-1">
                               <Clock className="w-3 h-3 text-gray-400" />
                               <span>{org.last_data_date ? formatDateIN(org.last_data_date) : 'Not provided'}</span>
                             </span>
@@ -1209,7 +1209,7 @@ export const Profile: React.FC = () => {
                             {org.owner_email ? (
                               <a
                                 href={`mailto:${org.owner_email}`}
-                                className="inline-flex items-center gap-1.5 text-helios-accent-blue hover:underline"
+                                className="inline-flex items-center gap-1.5 text-chart-1 hover:underline"
                               >
                                 <Mail className="w-3 h-3" />
                                 <span>{org.owner_email}</span>
@@ -1221,7 +1221,7 @@ export const Profile: React.FC = () => {
                             {org.owner_phone ? (
                               <a
                                 href={`tel:${org.owner_phone}`}
-                                className="inline-flex items-center gap-1.5 text-helios-text-primary-light dark:text-helios-text-primary-dark hover:text-helios-accent-blue"
+                                className="inline-flex items-center gap-1.5 text-foreground hover:text-accent"
                               >
                                 <Phone className="w-3 h-3 text-gray-400" />
                                 <span>{org.owner_phone}</span>
@@ -1235,7 +1235,7 @@ export const Profile: React.FC = () => {
                     ))}
                   </div>
                 ) : (
-                  <div className="p-8 text-center text-helios-text-secondary-light dark:text-helios-text-secondary-dark rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark">
+                  <div className="p-8 text-center text-muted-foreground rounded-xl bg-background border border-border">
                     <Building2 className="w-8 h-8 mx-auto text-gray-400 mb-2" />
                     <p className="text-sm font-medium">No organizations assigned to your profile yet.</p>
                     <p className="text-xs text-gray-400 mt-1">Not provided</p>
@@ -1244,24 +1244,24 @@ export const Profile: React.FC = () => {
               </div>
 
               {/* Admin Contact for Team Member */}
-              <div className="p-6 rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-xs space-y-4 transition-colors">
-                <div className="flex items-center gap-2 border-b border-helios-border-light dark:border-helios-border-dark pb-3">
+              <div className="p-6 rounded-xl bg-card border border-border shadow-xs space-y-4 transition-colors">
+                <div className="flex items-center gap-2 border-b border-border pb-3">
                   <Shield className="w-4 h-4 text-purple-500" />
-                  <h2 className="text-sm font-bold uppercase tracking-wider text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                  <h2 className="text-sm font-bold uppercase tracking-wider text-foreground">
                     Admin Contact
                   </h2>
                 </div>
 
                 {(profile as TeamMemberProfileData).admin_contact ? (
-                  <div className="p-5 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark max-w-md space-y-2">
-                    <p className="text-base font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                  <div className="p-5 rounded-xl bg-background border border-border max-w-md space-y-2">
+                    <p className="text-base font-bold text-foreground">
                       {(profile as TeamMemberProfileData).admin_contact!.name}
                     </p>
                     <div className="space-y-1.5 text-xs">
                       <div>
                         <a
                           href={`mailto:${(profile as TeamMemberProfileData).admin_contact!.email}`}
-                          className="inline-flex items-center gap-2 text-helios-accent-blue hover:underline font-medium"
+                          className="inline-flex items-center gap-2 text-chart-1 hover:underline font-medium"
                         >
                           <Mail className="w-3.5 h-3.5" />
                           <span>{(profile as TeamMemberProfileData).admin_contact!.email}</span>
@@ -1271,13 +1271,13 @@ export const Profile: React.FC = () => {
                         {(profile as TeamMemberProfileData).admin_contact!.phone ? (
                           <a
                             href={`tel:${(profile as TeamMemberProfileData).admin_contact!.phone}`}
-                            className="inline-flex items-center gap-2 text-helios-text-primary-light dark:text-helios-text-primary-dark hover:text-helios-accent-blue font-medium"
+                            className="inline-flex items-center gap-2 text-foreground hover:text-accent font-medium"
                           >
                             <Phone className="w-3.5 h-3.5 text-gray-400" />
                             <span>{(profile as TeamMemberProfileData).admin_contact!.phone}</span>
                           </a>
                         ) : (
-                          <span className="text-helios-text-secondary-light dark:text-helios-text-secondary-dark flex items-center gap-1.5">
+                          <span className="text-muted-foreground flex items-center gap-1.5">
                             <Phone className="w-3.5 h-3.5 text-gray-400" />
                             <span>Phone: Not provided</span>
                           </span>
@@ -1286,7 +1286,7 @@ export const Profile: React.FC = () => {
                     </div>
                   </div>
                 ) : (
-                  <div className="p-4 text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                  <div className="p-4 text-xs text-muted-foreground">
                     Not provided
                   </div>
                 )}
@@ -1298,52 +1298,52 @@ export const Profile: React.FC = () => {
           {profile.role === 'admin' && (
             <>
               {/* Platform Summary */}
-              <div className="p-6 rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-xs space-y-4 transition-colors">
-                <div className="flex items-center gap-2 border-b border-helios-border-light dark:border-helios-border-dark pb-3">
-                  <Activity className="w-4 h-4 text-helios-accent-blue" />
-                  <h2 className="text-sm font-bold uppercase tracking-wider text-helios-text-primary-light dark:text-helios-text-primary-dark">
+              <div className="p-6 rounded-xl bg-card border border-border shadow-xs space-y-4 transition-colors">
+                <div className="flex items-center gap-2 border-b border-border pb-3">
+                  <Activity className="w-4 h-4 text-chart-1" />
+                  <h2 className="text-sm font-bold uppercase tracking-wider text-foreground">
                     Platform Summary
                   </h2>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="p-5 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-helios-accent-blue">
+                  <div className="p-5 rounded-xl bg-background border border-border flex items-center gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-chart-1">
                       <Building2 className="w-6 h-6" />
                     </div>
                     <div>
-                      <span className="text-xs font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark block">
+                      <span className="text-xs font-semibold text-muted-foreground block">
                         Active Organizations
                       </span>
-                      <span className="text-2xl font-black text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                      <span className="text-2xl font-black text-foreground">
                         {formatCountIN((profile as AdminProfileData).platform_summary.active_organizations)}
                       </span>
                     </div>
                   </div>
 
-                  <div className="p-5 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark flex items-center gap-4">
+                  <div className="p-5 rounded-xl bg-background border border-border flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
                       <UserCheck className="w-6 h-6" />
                     </div>
                     <div>
-                      <span className="text-xs font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark block">
+                      <span className="text-xs font-semibold text-muted-foreground block">
                         Active Organization Owners
                       </span>
-                      <span className="text-2xl font-black text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                      <span className="text-2xl font-black text-foreground">
                         {formatCountIN((profile as AdminProfileData).platform_summary.active_owners)}
                       </span>
                     </div>
                   </div>
 
-                  <div className="p-5 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark flex items-center gap-4">
+                  <div className="p-5 rounded-xl bg-background border border-border flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-600 dark:text-purple-400">
                       <Users className="w-6 h-6" />
                     </div>
                     <div>
-                      <span className="text-xs font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark block">
+                      <span className="text-xs font-semibold text-muted-foreground block">
                         Active Team Members
                       </span>
-                      <span className="text-2xl font-black text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                      <span className="text-2xl font-black text-foreground">
                         {formatCountIN((profile as AdminProfileData).platform_summary.active_team_members)}
                       </span>
                     </div>
@@ -1352,11 +1352,11 @@ export const Profile: React.FC = () => {
               </div>
 
               {/* Team Members List */}
-              <div className="p-6 rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-xs space-y-4 transition-colors">
-                <div className="flex items-center justify-between border-b border-helios-border-light dark:border-helios-border-dark pb-3">
+              <div className="p-6 rounded-xl bg-card border border-border shadow-xs space-y-4 transition-colors">
+                <div className="flex items-center justify-between border-b border-border pb-3">
                   <div className="flex items-center gap-2">
-                    <Users className="w-4 h-4 text-helios-accent-blue" />
-                    <h2 className="text-sm font-bold uppercase tracking-wider text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                    <Users className="w-4 h-4 text-chart-1" />
+                    <h2 className="text-sm font-bold uppercase tracking-wider text-foreground">
                       Team Members List
                     </h2>
                   </div>
@@ -1369,7 +1369,7 @@ export const Profile: React.FC = () => {
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs border-collapse">
                       <thead>
-                        <tr className="border-b border-helios-border-light dark:border-helios-border-light text-helios-text-secondary-light dark:text-helios-text-secondary-dark font-semibold">
+                        <tr className="border-b border-border border-border text-muted-foreground font-semibold">
                           <th className="py-3 px-4">Name</th>
                           <th className="py-3 px-4">Designation</th>
                           <th className="py-3 px-4">Email</th>
@@ -1377,31 +1377,31 @@ export const Profile: React.FC = () => {
                           <th className="py-3 px-4 text-right">Assigned Organizations</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-helios-border-light dark:divide-helios-border-dark">
+                      <tbody className="divide-y divide-border">
                         {adminTeamMembers.map((tm) => (
                           <tr
                             key={tm.user_id}
                             className="hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
                           >
-                            <td className="py-3 px-4 font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                            <td className="py-3 px-4 font-bold text-foreground">
                               {tm.name}
                             </td>
-                            <td className="py-3 px-4 text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                            <td className="py-3 px-4 text-muted-foreground">
                               {tm.designation || 'Not provided'}
                             </td>
                             <td className="py-3 px-4">
                               <a
                                 href={`mailto:${tm.email}`}
-                                className="text-helios-accent-blue hover:underline font-medium"
+                                className="text-chart-1 hover:underline font-medium"
                               >
                                 {tm.email}
                               </a>
                             </td>
-                            <td className="py-3 px-4 text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                            <td className="py-3 px-4 text-muted-foreground">
                               {tm.phone ? (
                                 <a
                                   href={`tel:${tm.phone}`}
-                                  className="text-helios-text-primary-light dark:text-helios-text-primary-dark hover:underline"
+                                  className="text-foreground hover:underline"
                                 >
                                   {tm.phone}
                                 </a>
@@ -1410,7 +1410,7 @@ export const Profile: React.FC = () => {
                               )}
                             </td>
                             <td className="py-3 px-4 text-right">
-                              <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/10 text-helios-accent-blue">
+                              <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/10 text-chart-1">
                                 {formatCountIN(tm.assigned_organizations_count)}
                               </span>
                             </td>
@@ -1420,7 +1420,7 @@ export const Profile: React.FC = () => {
                     </table>
                   </div>
                 ) : (
-                  <div className="p-8 text-center text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                  <div className="p-8 text-center text-muted-foreground">
                     <Users className="w-8 h-8 mx-auto text-gray-400 mb-2" />
                     <p className="text-sm font-medium">No team members registered.</p>
                     <p className="text-xs text-gray-400 mt-1">Not provided</p>
@@ -1435,13 +1435,13 @@ export const Profile: React.FC = () => {
       {/* Change Email Dialog Modal */}
       {showEmailModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-          <div className="w-full max-w-md p-6 rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-2xl space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-helios-border-light dark:border-helios-border-dark">
+          <div className="w-full max-w-md p-6 rounded-xl bg-card border border-border shadow-2xl space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-border">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-helios-accent-blue/15 flex items-center justify-center text-helios-accent-blue">
+                <div className="w-8 h-8 rounded-xl bg-chart-1/15 flex items-center justify-center text-chart-1">
                   <Mail className="w-4 h-4" />
                 </div>
-                <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                <h3 className="text-sm font-bold text-foreground">
                   Change Email Address
                 </h3>
               </div>
@@ -1449,7 +1449,7 @@ export const Profile: React.FC = () => {
                 type="button"
                 onClick={handleCloseEmailModal}
                 disabled={savingEmail}
-                className="text-helios-text-secondary-light dark:text-helios-text-secondary-dark hover:text-helios-text-primary-light dark:hover:text-helios-text-primary-dark p-1 rounded-lg transition-colors"
+                className="text-muted-foreground hover:text-foreground p-1 rounded-lg transition-colors"
                 aria-label="Close dialog"
               >
                 <X className="w-4 h-4" />
@@ -1465,7 +1465,7 @@ export const Profile: React.FC = () => {
 
             <form onSubmit={handleSaveEmail} className="space-y-4 text-xs" noValidate>
               <div>
-                <label className="block font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark mb-1">
+                <label className="block font-semibold text-muted-foreground mb-1">
                   New Email Address
                 </label>
                 <input
@@ -1473,7 +1473,7 @@ export const Profile: React.FC = () => {
                   id="new-email-input"
                   value={emailForm.new_email}
                   onChange={(e) => setEmailForm({ ...emailForm, new_email: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl text-xs bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+                  className="w-full px-3 py-2 rounded-xl text-xs bg-background border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
                   placeholder="name@company.com"
                   autoComplete="email"
                 />
@@ -1486,7 +1486,7 @@ export const Profile: React.FC = () => {
               </div>
 
               <div>
-                <label className="block font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark mb-1">
+                <label className="block font-semibold text-muted-foreground mb-1">
                   Current Password
                 </label>
                 <div className="relative">
@@ -1495,7 +1495,7 @@ export const Profile: React.FC = () => {
                     id="current-password-input"
                     value={emailForm.current_password}
                     onChange={(e) => setEmailForm({ ...emailForm, current_password: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl text-xs bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+                    className="w-full px-3 py-2 rounded-xl text-xs bg-background border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
                     placeholder="Enter your current password"
                     autoComplete="current-password"
                   />
@@ -1509,12 +1509,12 @@ export const Profile: React.FC = () => {
                 )}
               </div>
 
-              <div className="pt-2 flex items-center justify-end gap-2 border-t border-helios-border-light dark:border-helios-border-dark">
+              <div className="pt-2 flex items-center justify-end gap-2 border-t border-border">
                 <button
                   type="button"
                   onClick={handleCloseEmailModal}
                   disabled={savingEmail}
-                  className="px-3.5 py-1.5 rounded-xl border border-helios-border-light dark:border-helios-border-dark text-helios-text-secondary-light dark:text-helios-text-secondary-dark hover:bg-black/5 dark:hover:bg-white/5 transition font-semibold"
+                  className="px-3.5 py-1.5 rounded-xl border border-border text-muted-foreground hover:bg-black/5 dark:hover:bg-white/5 transition font-semibold"
                 >
                   Cancel
                 </button>
@@ -1522,7 +1522,7 @@ export const Profile: React.FC = () => {
                   type="submit"
                   id="confirm-change-email-btn"
                   disabled={savingEmail}
-                  className="px-4 py-1.5 rounded-xl bg-helios-accent-blue text-white font-bold hover:bg-blue-600 transition shadow-xs disabled:opacity-50 flex items-center gap-1.5"
+                  className="px-4 py-1.5 rounded-xl bg-accent text-accent-foreground font-bold hover:bg-blue-600 transition shadow-xs disabled:opacity-50 flex items-center gap-1.5"
                 >
                   {savingEmail ? (
                     <>

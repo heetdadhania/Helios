@@ -28,7 +28,7 @@ const CustomerSegmentWidget = React.lazy(() => import('@/components/dashboard/Cu
 const MonthlyRevenueWidget = React.lazy(() => import('@/components/dashboard/MonthlyRevenueWidget'));
 
 const ChartCardSkeleton: React.FC = () => (
-  <div className="p-6 rounded-card bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark animate-pulse">
+  <div className="p-6 rounded-xl bg-card border border-border animate-pulse">
     <div className="h-5 w-48 bg-slate-200 dark:bg-slate-800 rounded mb-2" />
     <div className="h-3 w-64 bg-slate-200 dark:bg-slate-800 rounded mb-6" />
     <div className="h-64 w-full bg-slate-100 dark:bg-slate-900 rounded" />
@@ -192,18 +192,18 @@ export const TenantDashboardView: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Top Banner / Breadcrumb & Controls */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-4 border-b border-helios-border-light dark:border-helios-border-dark">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-4 border-b border-border">
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate('/admin/tenants')}
-            className="p-2 rounded-xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-slate-500 hover:text-helios-text-primary-light dark:hover:text-helios-text-primary-dark transition-colors"
+            className="p-2 rounded-xl bg-card border border-border text-slate-500 hover:text-foreground transition-colors"
             title="Back to Organizations List"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-helios-accent-blue/10 text-helios-accent-blue border border-helios-accent-blue/20">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-chart-1/10 text-chart-1 border border-accent/20">
                 <Eye className="w-3.5 h-3.5" />
                 <span>Admin View-As Mode</span>
               </span>
@@ -213,14 +213,14 @@ export const TenantDashboardView: React.FC = () => {
               {formattedDataAsOf && (
                 <>
                   <span className="text-slate-400 dark:text-slate-600 text-xs">•</span>
-                  <span className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark font-medium">
+                  <span className="text-xs text-muted-foreground font-medium">
                     Data as of {formattedDataAsOf}
                   </span>
                 </>
               )}
             </div>
-            <h1 className="text-xl font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark mt-1 flex items-center gap-2">
-              <Building2 className="w-5 h-5 text-helios-accent-blue" />
+            <h1 className="text-xl font-bold text-foreground mt-1 flex items-center gap-2">
+              <Building2 className="w-5 h-5 text-chart-1" />
               <span>{data?.tenant_name || `Organization #${tenantId}`}</span>
             </h1>
           </div>
@@ -229,7 +229,7 @@ export const TenantDashboardView: React.FC = () => {
         {/* Global Controls */}
         <div className="flex flex-wrap items-center gap-2">
           {/* Day range selectors */}
-          <div className="flex items-center bg-helios-card-light dark:bg-helios-card-dark rounded-xl border border-helios-border-light dark:border-helios-border-dark p-1">
+          <div className="flex items-center bg-card rounded-xl border border-border p-1">
             {[
               { val: 7, label: '7d' },
               { val: 30, label: '30d' },
@@ -241,8 +241,8 @@ export const TenantDashboardView: React.FC = () => {
                 disabled={isLoading}
                 className={`px-3 py-1 text-xs font-semibold rounded-lg transition-all ${
                   selectedDays === d.val
-                    ? 'bg-helios-accent-blue text-white shadow-sm'
-                    : 'text-slate-500 hover:text-helios-text-primary-light dark:hover:text-helios-text-primary-dark'
+                    ? 'bg-accent text-accent-foreground shadow-sm'
+                    : 'text-slate-500 hover:text-foreground'
                 }`}
               >
                 {d.label}
@@ -253,19 +253,19 @@ export const TenantDashboardView: React.FC = () => {
           <button
             onClick={() => fetchDashboard(selectedDays, true)}
             disabled={isLoading || isRefreshing}
-            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-card border border-border text-foreground hover:bg-black/5 dark:hover:bg-white/5 transition-colors disabled:opacity-50"
           >
             <RefreshCw
-              className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-helios-accent-blue' : ''}`}
+              className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-chart-1' : ''}`}
             />
             <span>{isRefreshing ? 'Refreshing...' : 'Refresh'}</span>
           </button>
 
           <Link
             to="/admin/oversight/health"
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-slate-600 dark:text-slate-300 hover:border-helios-accent-blue/50 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-card border border-border text-slate-600 dark:text-slate-300 hover:border-accent/50 transition-colors"
           >
-            <Layers className="w-3.5 h-3.5 text-helios-accent-blue" />
+            <Layers className="w-3.5 h-3.5 text-chart-1" />
             <span>Organization Health</span>
           </Link>
         </div>
@@ -273,7 +273,7 @@ export const TenantDashboardView: React.FC = () => {
 
       {/* DISTINCT ERROR STATE */}
       {error ? (
-        <div className="p-6 rounded-2xl bg-rose-500/5 dark:bg-rose-500/10 border border-rose-500/30 space-y-4 shadow-sm animate-fadeIn">
+        <div className="p-6 rounded-xl bg-rose-500/5 dark:bg-rose-500/10 border border-rose-500/30 space-y-4 shadow-sm animate-fadeIn">
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div className="flex items-start gap-3">
               <div className="p-2.5 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 shrink-0 mt-0.5">
@@ -290,7 +290,7 @@ export const TenantDashboardView: React.FC = () => {
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-1">
+                <p className="text-xs text-muted-foreground mt-1">
                   {error.message}
                 </p>
                 {error.endpoint && (
@@ -305,7 +305,7 @@ export const TenantDashboardView: React.FC = () => {
               <button
                 type="button"
                 onClick={copyErrorDetails}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-black/5 dark:bg-white/5 border border-helios-border-light dark:border-helios-border-dark text-slate-600 dark:text-slate-300 hover:bg-black/10 dark:hover:bg-white/10 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-black/5 dark:bg-white/5 border border-border text-slate-600 dark:text-slate-300 hover:bg-black/10 dark:hover:bg-white/10 transition-colors"
                 title="Copy error details for diagnostics"
               >
                 {copiedError ? (
@@ -349,14 +349,14 @@ export const TenantDashboardView: React.FC = () => {
           <div className="flex items-center gap-3 pt-2 text-xs">
             <button
               onClick={() => navigate('/admin/tenants')}
-              className="text-helios-accent-blue hover:underline font-semibold"
+              className="text-chart-1 hover:underline font-semibold"
             >
               ← Return to Organizations Directory
             </button>
             <span className="text-slate-400">•</span>
             <Link
               to="/admin/oversight/health"
-              className="text-helios-accent-blue hover:underline font-semibold"
+              className="text-chart-1 hover:underline font-semibold"
             >
               Inspect System Pipeline Health
             </Link>
@@ -365,7 +365,7 @@ export const TenantDashboardView: React.FC = () => {
       ) : (
         <>
           {/* Notice Banner */}
-          <div className="p-3.5 rounded-xl bg-helios-accent-blue/5 border border-helios-accent-blue/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-helios-accent-blue">
+          <div className="p-3.5 rounded-xl bg-chart-1/5 border border-accent/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-chart-1">
             <div className="flex items-center gap-2">
               <Eye className="w-4 h-4 flex-shrink-0" />
               <span>
@@ -377,15 +377,15 @@ export const TenantDashboardView: React.FC = () => {
 
           {/* Empty State Banner (if data_as_of is null or tenant genuinely has no Gold data yet) */}
           {!isLoading && (dataAsOf === null || !hasAnyData) && (
-            <div className="p-8 rounded-2xl border-2 border-dashed border-helios-border-light dark:border-helios-border-dark bg-helios-card-light dark:bg-helios-card-dark text-center space-y-3 shadow-sm animate-fadeIn">
-              <div className="w-12 h-12 mx-auto rounded-xl bg-helios-accent-blue/10 flex items-center justify-center text-helios-accent-blue">
+            <div className="p-8 rounded-xl border-2 border-dashed border-border bg-card text-center space-y-3 shadow-sm animate-fadeIn">
+              <div className="w-12 h-12 mx-auto rounded-xl bg-chart-1/10 flex items-center justify-center text-chart-1">
                 <Database className="w-6 h-6" />
               </div>
               <div className="max-w-md mx-auto">
-                <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                <h3 className="text-sm font-bold text-foreground">
                   No data yet for this business.
                 </h3>
-                <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-1 leading-relaxed">
+                <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
                   Organization #{parsedTenantId ?? tenantId} has no completed orders or shipments recorded in the Gold layer. Charts are showing zeroed baseline states.
                 </p>
               </div>

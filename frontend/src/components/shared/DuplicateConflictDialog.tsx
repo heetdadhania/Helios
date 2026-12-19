@@ -64,15 +64,15 @@ export const DuplicateConflictDialog: React.FC<DuplicateConflictDialogProps> = (
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="w-full max-w-lg bg-white dark:bg-neutral-900 rounded-2xl shadow-2xl border border-amber-500/40 overflow-hidden animate-in zoom-in-95 duration-150">
+      <div className="w-full max-w-lg bg-card rounded-xl border border-warning/40 overflow-hidden animate-in fade-in duration-200">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-helios-border-light dark:border-helios-border-dark flex items-center justify-between bg-amber-500/10">
+        <div className="px-6 py-4 border-b border-border flex items-center justify-between bg-amber-500/10">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-lg bg-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400">
               <AlertTriangle className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+              <h3 className="text-sm font-bold text-foreground">
                 Duplicate Submission Detected (409 Conflict)
               </h3>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -93,12 +93,12 @@ export const DuplicateConflictDialog: React.FC<DuplicateConflictDialogProps> = (
 
         {/* Conflict Details Grid */}
         <div className="p-6 space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 dark:bg-neutral-800/60 p-4 rounded-xl border border-helios-border-light dark:border-helios-border-dark">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 dark:bg-neutral-800/60 p-4 rounded-xl border border-border">
             <div className="flex items-start gap-2">
               <FileSearch className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
               <div>
                 <span className="text-slate-400 block text-[11px]">Match Type</span>
-                <span className="font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                <span className="font-semibold text-foreground">
                   {conflictData.matched}
                 </span>
               </div>
@@ -118,7 +118,7 @@ export const DuplicateConflictDialog: React.FC<DuplicateConflictDialogProps> = (
               <User className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
               <div>
                 <span className="text-slate-400 block text-[11px]">Prior Submitter</span>
-                <span className="font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                <span className="font-semibold text-foreground">
                   {conflictData.submitted_by}
                 </span>
               </div>
@@ -128,15 +128,15 @@ export const DuplicateConflictDialog: React.FC<DuplicateConflictDialogProps> = (
               <Clock className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
               <div>
                 <span className="text-slate-400 block text-[11px]">Submitted At</span>
-                <span className="font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                <span className="font-semibold text-foreground">
                   {conflictData.submitted_at}
                 </span>
               </div>
             </div>
 
-            <div className="sm:col-span-2 pt-1 border-t border-helios-border-light dark:border-helios-border-dark">
+            <div className="sm:col-span-2 pt-1 border-t border-border">
               <span className="text-slate-400 block text-[11px]">Prior Batch ID</span>
-              <code className="text-[11px] font-mono text-helios-accent-blue break-all">
+              <code className="text-[11px] font-mono text-chart-1 break-all">
                 {conflictData.batch_id}
               </code>
             </div>
@@ -147,7 +147,7 @@ export const DuplicateConflictDialog: React.FC<DuplicateConflictDialogProps> = (
             <div>
               <label
                 htmlFor="duplicate-override-reason"
-                className="block text-xs font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark mb-1"
+                className="block text-xs font-semibold text-foreground mb-1"
               >
                 Override Reason * (Minimum 5 characters)
               </label>
@@ -162,7 +162,7 @@ export const DuplicateConflictDialog: React.FC<DuplicateConflictDialogProps> = (
                   }
                 }}
                 placeholder="Explain why this duplicate submission should be accepted and re-processed..."
-                className="w-full text-xs p-3 rounded-xl border border-helios-border-light dark:border-helios-border-dark bg-white dark:bg-neutral-800 text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-2 focus:ring-amber-500 resize-none font-sans"
+                className="w-full text-xs p-3 rounded-xl border border-border bg-white dark:bg-neutral-800 text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500 resize-none font-sans"
                 required
                 autoFocus
               />
@@ -185,7 +185,7 @@ export const DuplicateConflictDialog: React.FC<DuplicateConflictDialogProps> = (
                 type="button"
                 onClick={handleClose}
                 disabled={isOverriding}
-                className="px-4 py-2 text-xs font-semibold rounded-lg border border-helios-border-light dark:border-helios-border-dark text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 transition"
+                className="px-4 py-2 text-xs font-semibold rounded-lg border border-border text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 transition"
               >
                 Cancel
               </button>
@@ -193,7 +193,7 @@ export const DuplicateConflictDialog: React.FC<DuplicateConflictDialogProps> = (
                 type="submit"
                 id="confirm-duplicate-override-btn"
                 disabled={isOverriding || reason.trim().length < 5}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-lg text-white bg-amber-600 hover:bg-amber-700 disabled:opacity-50 transition shadow-sm"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-lg text-background bg-warning hover:bg-warning/90 disabled:opacity-50 transition-colors duration-200"
               >
                 {isOverriding ? (
                   <>

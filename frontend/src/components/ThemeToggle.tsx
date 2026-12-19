@@ -7,21 +7,42 @@ interface ThemeToggleProps {
 }
 
 export const ThemeToggle: React.FC<ThemeToggleProps> = ({ className = '' }) => {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
 
   return (
-    <button
-      type="button"
-      onClick={toggleTheme}
-      className={`p-2 rounded-control text-helios-text-secondary-light dark:text-helios-text-secondary-dark hover:text-helios-text-primary-light dark:hover:text-helios-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-helios-accent-blue ${className}`}
-      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-      title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+    <div
+      role="group"
+      aria-label="Theme selection"
+      className={`inline-flex items-center p-0.5 rounded-md bg-secondary border border-border ${className}`}
     >
-      {theme === 'dark' ? (
-        <Sun className="w-5 h-5 text-amber-400 transition-transform hover:rotate-45 duration-200" />
-      ) : (
-        <Moon className="w-5 h-5 text-indigo-600 transition-transform hover:-rotate-12 duration-200" />
-      )}
-    </button>
+      <button
+        type="button"
+        onClick={() => setTheme('light')}
+        aria-label="Light mode"
+        aria-pressed={theme === 'light'}
+        title="Light mode"
+        className={`w-7 h-7 flex items-center justify-center rounded-[4px] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+          theme === 'light'
+            ? 'bg-card text-foreground shadow-sm'
+            : 'text-muted-foreground hover:text-foreground'
+        }`}
+      >
+        <Sun className="w-3.5 h-3.5" />
+      </button>
+      <button
+        type="button"
+        onClick={() => setTheme('dark')}
+        aria-label="Dark mode"
+        aria-pressed={theme === 'dark'}
+        title="Dark mode"
+        className={`w-7 h-7 flex items-center justify-center rounded-[4px] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+          theme === 'dark'
+            ? 'bg-card text-foreground shadow-sm'
+            : 'text-muted-foreground hover:text-foreground'
+        }`}
+      >
+        <Moon className="w-3.5 h-3.5" />
+      </button>
+    </div>
   );
 };

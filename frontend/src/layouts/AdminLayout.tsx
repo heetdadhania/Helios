@@ -82,17 +82,25 @@ export const AdminLayout: React.FC = () => {
     return items;
   }, [basePath, user?.role]);
 
-  const portalTitle = user?.role === 'admin' ? 'Admin Portal' : 'Operations Portal';
+  const portalTitle = user?.role === 'admin' ? 'Admin' : 'Operations';
+  const [mobileNavOpen, setMobileNavOpen] = React.useState(false);
 
   return (
-    <div className="flex min-h-screen bg-helios-bg-light dark:bg-helios-bg-dark transition-colors duration-200">
-      <Sidebar portalTitle={portalTitle} items={navItems} />
+    <div className="flex min-h-screen bg-background text-foreground">
+      <Sidebar
+        portalTitle={portalTitle}
+        items={navItems}
+        mobileOpen={mobileNavOpen}
+        onCloseMobile={() => setMobileNavOpen(false)}
+      />
       <div className="flex-1 flex flex-col min-w-0">
-        <TopBar title={currentTitle} />
-        <main className="flex-1 p-6 overflow-y-auto">
-          <ErrorBoundary sectionName="Page Content">
-            <Outlet />
-          </ErrorBoundary>
+        <TopBar title={currentTitle} onMenuClick={() => setMobileNavOpen(true)} />
+        <main className="flex-1 p-4 sm:p-6 overflow-y-auto">
+          <div className="max-w-[1600px] mx-auto w-full">
+            <ErrorBoundary sectionName="Page Content">
+              <Outlet />
+            </ErrorBoundary>
+          </div>
         </main>
       </div>
     </div>

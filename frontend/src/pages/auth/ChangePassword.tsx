@@ -99,14 +99,14 @@ export const ChangePassword: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-helios-bg-light dark:bg-helios-bg-dark transition-colors duration-200 relative">
+    <div className="min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-background transition-colors duration-200 relative">
       {/* Top right theme toggle */}
       <div className="absolute top-5 right-5">
         <ThemeToggle />
       </div>
 
       {/* Main Split-Screen Floating Card */}
-      <div className="w-full max-w-4xl min-h-[560px] rounded-card overflow-hidden shadow-soft border border-helios-border-light dark:border-helios-border-dark flex flex-col md:flex-row bg-helios-card-light dark:bg-helios-card-dark transition-colors">
+      <div className="w-full max-w-4xl min-h-[560px] rounded-xl overflow-hidden border border-border flex flex-col md:flex-row bg-card transition-colors">
         
         {/* Left Branding Panel */}
         <div className="relative md:w-1/2 p-8 lg:p-10 flex flex-col justify-between overflow-hidden bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-900 text-white rounded-t-card md:rounded-tr-none md:rounded-l-card">
@@ -144,18 +144,18 @@ export const ChangePassword: React.FC = () => {
         </div>
 
         {/* Right Form Panel */}
-        <div className="md:w-1/2 p-8 lg:p-10 flex flex-col justify-center bg-helios-card-light dark:bg-helios-card-dark transition-colors">
+        <div className="md:w-1/2 p-8 lg:p-10 flex flex-col justify-center bg-card transition-colors">
           <div className="space-y-6">
             <div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 mb-3">
                 <KeyRound className="w-3.5 h-3.5" />
                 <span>{isForced ? 'Password Change Required' : 'Change Password'}</span>
               </div>
-              <h1 className="text-xl font-bold tracking-tight text-helios-text-primary-light dark:text-helios-text-primary-dark">
+              <h1 className="text-xl font-bold tracking-tight text-foreground">
                 {isForced ? 'Set Permanent Password' : 'Change Your Password'}
               </h1>
-              <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-1">
-                Authenticated as <span className="font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark">{user?.email}</span>
+              <p className="text-xs text-muted-foreground mt-1">
+                Authenticated as <span className="font-semibold text-foreground">{user?.email}</span>
               </p>
             </div>
 
@@ -178,7 +178,7 @@ export const ChangePassword: React.FC = () => {
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               {/* Current Password Field */}
               <div className="space-y-1">
-                <label className="block text-xs font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                <label className="block text-xs font-semibold text-muted-foreground">
                   Current / Temporary Password <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
@@ -187,17 +187,17 @@ export const ChangePassword: React.FC = () => {
                     placeholder="Enter current password"
                     {...register('current_password')}
                     disabled={isSubmitting || isSuccess}
-                    className={`w-full px-3.5 py-2.5 pr-10 text-xs rounded-xl bg-black/5 dark:bg-white/5 border text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue transition-all ${
+                    className={`w-full px-3.5 py-2.5 pr-10 text-xs rounded-xl bg-black/5 dark:bg-white/5 border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20 transition-all ${
                       errors.current_password
                         ? 'border-rose-500 focus:ring-rose-500'
-                        : 'border-helios-border-light dark:border-helios-border-dark'
+                        : 'border-border'
                     }`}
                   />
                   <button
                     type="button"
                     onClick={() => setShowCurrent(!showCurrent)}
                     aria-label={showCurrent ? 'Hide current password' : 'Show current password'}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 focus:outline-none focus:ring-2 focus:ring-helios-accent-blue rounded transition-colors"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 focus:outline-none focus:ring-2 focus:ring-ring/20 rounded transition-colors"
                   >
                     {showCurrent ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -211,7 +211,7 @@ export const ChangePassword: React.FC = () => {
 
               {/* New Password Field */}
               <div className="space-y-1">
-                <label className="block text-xs font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                <label className="block text-xs font-semibold text-muted-foreground">
                   New Password <span className="text-rose-500">*</span> (min 10 characters)
                 </label>
                 <div className="relative">
@@ -220,17 +220,17 @@ export const ChangePassword: React.FC = () => {
                     placeholder="Create a strong password"
                     {...register('new_password')}
                     disabled={isSubmitting || isSuccess}
-                    className={`w-full px-3.5 py-2.5 pr-10 text-xs rounded-xl bg-black/5 dark:bg-white/5 border text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue transition-all ${
+                    className={`w-full px-3.5 py-2.5 pr-10 text-xs rounded-xl bg-black/5 dark:bg-white/5 border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20 transition-all ${
                       errors.new_password
                         ? 'border-rose-500 focus:ring-rose-500'
-                        : 'border-helios-border-light dark:border-helios-border-dark'
+                        : 'border-border'
                     }`}
                   />
                   <button
                     type="button"
                     onClick={() => setShowNew(!showNew)}
                     aria-label={showNew ? 'Hide new password' : 'Show new password'}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 focus:outline-none focus:ring-2 focus:ring-helios-accent-blue rounded transition-colors"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 focus:outline-none focus:ring-2 focus:ring-ring/20 rounded transition-colors"
                   >
                     {showNew ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -244,7 +244,7 @@ export const ChangePassword: React.FC = () => {
 
               {/* Confirm New Password Field */}
               <div className="space-y-1">
-                <label className="block text-xs font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                <label className="block text-xs font-semibold text-muted-foreground">
                   Confirm New Password <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
@@ -253,17 +253,17 @@ export const ChangePassword: React.FC = () => {
                     placeholder="Repeat new password"
                     {...register('confirm_password')}
                     disabled={isSubmitting || isSuccess}
-                    className={`w-full px-3.5 py-2.5 pr-10 text-xs rounded-xl bg-black/5 dark:bg-white/5 border text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue transition-all ${
+                    className={`w-full px-3.5 py-2.5 pr-10 text-xs rounded-xl bg-black/5 dark:bg-white/5 border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20 transition-all ${
                       errors.confirm_password
                         ? 'border-rose-500 focus:ring-rose-500'
-                        : 'border-helios-border-light dark:border-helios-border-dark'
+                        : 'border-border'
                     }`}
                   />
                   <button
                     type="button"
                     onClick={() => setShowConfirm(!showConfirm)}
                     aria-label={showConfirm ? 'Hide confirm new password' : 'Show confirm new password'}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 focus:outline-none focus:ring-2 focus:ring-helios-accent-blue rounded transition-colors"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 focus:outline-none focus:ring-2 focus:ring-ring/20 rounded transition-colors"
                   >
                     {showConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -279,7 +279,7 @@ export const ChangePassword: React.FC = () => {
               <button
                 type="submit"
                 disabled={isSubmitting || isSuccess}
-                className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold bg-helios-accent-blue hover:bg-blue-600 text-white transition-all shadow-sm disabled:opacity-50 mt-2"
+                className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold bg-accent hover:opacity-90 text-accent-foreground transition-all shadow-sm disabled:opacity-50 mt-2"
               >
                 {isSubmitting ? (
                   <span>Updating Password...</span>
@@ -293,24 +293,24 @@ export const ChangePassword: React.FC = () => {
             </form>
 
             {/* Footer navigation */}
-            <div className="pt-2 border-t border-helios-border-light dark:border-helios-border-dark flex justify-between items-center text-xs">
+            <div className="pt-2 border-t border-border flex justify-between items-center text-xs">
               {!isForced ? (
                 <button
                   type="button"
                   onClick={handleBack}
-                  className="inline-flex items-center gap-1 font-semibold text-helios-accent-blue hover:underline transition-colors"
+                  className="inline-flex items-center gap-1 font-semibold text-chart-1 hover:underline transition-colors"
                 >
                   ← Back to Profile
                 </button>
               ) : (
-                <span className="text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                <span className="text-muted-foreground">
                   Need to use another account?
                 </span>
               )}
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="inline-flex items-center gap-1 font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark hover:text-rose-500 transition-colors"
+                className="inline-flex items-center gap-1 font-semibold text-muted-foreground hover:text-rose-500 transition-colors"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span>Sign Out</span>

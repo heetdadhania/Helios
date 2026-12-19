@@ -54,15 +54,15 @@ export const ClientNotifications: React.FC = () => {
   const renderIcon = (type: string) => {
     const t = type.toLowerCase();
     if (t.includes('fail') || t.includes('restart') || t.includes('error')) {
-      return <AlertTriangle className="w-4 h-4 text-rose-500" />;
+      return <AlertTriangle className="w-4 h-4 text-destructive" />;
     }
     if (t.includes('success') || t.includes('ready')) {
-      return <CheckCircle2 className="w-4 h-4 text-emerald-500" />;
+      return <CheckCircle2 className="w-4 h-4 text-success" />;
     }
     if (t.includes('confirm') || t.includes('pending')) {
-      return <Clock className="w-4 h-4 text-amber-500" />;
+      return <Clock className="w-4 h-4 text-warning" />;
     }
-    return <Info className="w-4 h-4 text-blue-500" />;
+    return <Info className="w-4 h-4 text-accent" />;
   };
 
   const unreadCount = notifications.filter((n) => !n.is_read).length;
@@ -70,27 +70,27 @@ export const ClientNotifications: React.FC = () => {
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
       {/* Header */}
-      <div className="p-6 rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="pb-4 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-helios-accent-blue/10 text-helios-accent-blue">
-            <Bell className="w-5 h-5" />
+          <div className="p-2 rounded-md bg-accent/10 text-accent">
+            <Bell className="w-4 h-4" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
-              Notifications & Pipeline Alerts
-            </h1>
-            <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-0.5">
+            <h2 className="text-2xl font-semibold tracking-tight text-foreground">
+              Notifications &amp; Pipeline Alerts
+            </h2>
+            <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
               System alerts, batch processing statuses, and operational notifications.
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           {unreadCount > 0 && (
             <button
               type="button"
               onClick={handleMarkAllAsRead}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-helios-text-primary-light dark:text-helios-text-primary-dark transition"
+              className="h-8 inline-flex items-center gap-1.5 px-3 text-xs font-medium rounded-md bg-secondary hover:bg-secondary/80 text-foreground border border-border transition-colors"
             >
               <CheckCheck className="w-3.5 h-3.5" />
               <span>Mark all as read</span>
@@ -100,7 +100,7 @@ export const ClientNotifications: React.FC = () => {
             type="button"
             onClick={fetchNotifications}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5 transition"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-border text-foreground hover:bg-black/5 dark:hover:bg-white/5 transition"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -126,21 +126,21 @@ export const ClientNotifications: React.FC = () => {
       )}
 
       {/* Notifications List */}
-      <div className="p-6 rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-xs">
+      <div className="p-6 rounded-xl bg-card border border-border shadow-xs">
         {loading && (
-          <div className="p-8 text-center text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
-            <Loader2 className="w-6 h-6 animate-spin mx-auto text-helios-accent-blue mb-2" />
+          <div className="p-8 text-center text-muted-foreground">
+            <Loader2 className="w-6 h-6 animate-spin mx-auto text-chart-1 mb-2" />
             <p className="text-xs">Loading notifications...</p>
           </div>
         )}
 
         {!loading && !error && notifications.length === 0 && (
-          <div className="p-8 text-center border border-dashed border-helios-border-light dark:border-helios-border-dark rounded-xl">
+          <div className="p-8 text-center border border-dashed border-border rounded-xl">
             <Bell className="w-8 h-8 mx-auto text-gray-400 mb-2" />
-            <p className="text-xs font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+            <p className="text-xs font-semibold text-foreground">
               No notifications yet.
             </p>
-            <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-1">
+            <p className="text-xs text-muted-foreground mt-1">
               You will receive alerts here when batches complete, need confirmation, or encounter errors.
             </p>
           </div>
@@ -154,7 +154,7 @@ export const ClientNotifications: React.FC = () => {
                 onClick={() => !n.is_read && handleMarkAsRead(n.notification_id)}
                 className={`p-4 rounded-xl border transition cursor-pointer flex items-start gap-3 ${
                   n.is_read
-                    ? 'border-helios-border-light dark:border-helios-border-dark bg-transparent opacity-75'
+                    ? 'border-border bg-transparent opacity-75'
                     : 'border-blue-200 dark:border-blue-800 bg-blue-50/40 dark:bg-blue-950/20'
                 }`}
               >
@@ -163,14 +163,14 @@ export const ClientNotifications: React.FC = () => {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between text-xs mb-1">
-                    <span className="font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark capitalize">
+                    <span className="font-bold text-foreground capitalize">
                       {n.type.replace(/_/g, ' ')}
                     </span>
                     <span className="text-[11px] text-gray-400">
                       {n.created_at ? formatDateTimeIN(n.created_at) : ''}
                     </span>
                   </div>
-                  <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                  <p className="text-xs text-muted-foreground">
                     {n.message}
                   </p>
                 </div>
@@ -184,7 +184,7 @@ export const ClientNotifications: React.FC = () => {
 
         {/* Pagination */}
         {!loading && !error && total > 0 && (
-          <div className="mt-4 pt-4 border-t border-helios-border-light dark:border-helios-border-dark flex items-center justify-between">
+          <div className="mt-4 pt-4 border-t border-border flex items-center justify-between">
             <Pagination
               currentPage={currentPage}
               totalItems={total}

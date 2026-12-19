@@ -24,8 +24,8 @@ export const LoadingSkeleton: React.FC<LoadingSkeletonProps> = ({
   height,
 }) => {
   const baseStyle: React.CSSProperties = {
-    width: width,
-    height: height,
+    width,
+    height,
   };
 
   const renderSingle = (index: number) => {
@@ -35,8 +35,8 @@ export const LoadingSkeleton: React.FC<LoadingSkeletonProps> = ({
           <div
             key={index}
             style={baseStyle}
-            className={`rounded-full bg-neutral-200 dark:bg-neutral-800/80 animate-pulse ${
-              !width && !height ? 'w-10 h-10' : ''
+            className={`rounded-full bg-secondary animate-pulse ${
+              !width && !height ? 'w-9 h-9' : ''
             } ${className}`}
           />
         );
@@ -46,31 +46,31 @@ export const LoadingSkeleton: React.FC<LoadingSkeletonProps> = ({
           <div
             key={index}
             style={baseStyle}
-            className={`p-5 rounded-card bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-sm space-y-4 ${className}`}
+            className={`p-4 rounded-lg bg-card border border-border space-y-3 ${className}`}
           >
             <div className="flex items-center justify-between">
-              <div className="h-4 w-32 bg-neutral-200 dark:bg-neutral-800 animate-pulse rounded" />
-              <div className="h-6 w-6 rounded-full bg-neutral-200 dark:bg-neutral-800 animate-pulse" />
+              <div className="h-3.5 w-28 bg-secondary animate-pulse rounded-sm" />
+              <div className="h-4 w-4 rounded-sm bg-secondary animate-pulse" />
             </div>
-            <div className="h-8 w-24 bg-neutral-200 dark:bg-neutral-800 animate-pulse rounded" />
-            <div className="h-3 w-48 bg-neutral-200 dark:bg-neutral-800/60 animate-pulse rounded" />
+            <div className="h-7 w-24 bg-secondary animate-pulse rounded-sm" />
+            <div className="h-3 w-40 bg-secondary/70 animate-pulse rounded-sm" />
           </div>
         );
 
       case 'table-row':
         return (
-          <tr key={index} className={`border-b border-helios-border-light dark:border-helios-border-dark ${className}`}>
+          <tr key={index} className={`border-b border-border ${className}`}>
             <td className="py-3 px-4">
-              <div className="h-4 w-24 bg-neutral-200 dark:bg-neutral-800 animate-pulse rounded" />
+              <div className="h-3.5 w-24 bg-secondary animate-pulse rounded-sm" />
             </td>
             <td className="py-3 px-4">
-              <div className="h-4 w-36 bg-neutral-200 dark:bg-neutral-800 animate-pulse rounded" />
+              <div className="h-3.5 w-36 bg-secondary animate-pulse rounded-sm" />
             </td>
             <td className="py-3 px-4">
-              <div className="h-4 w-20 bg-neutral-200 dark:bg-neutral-800 animate-pulse rounded" />
+              <div className="h-3.5 w-20 bg-secondary animate-pulse rounded-sm" />
             </td>
             <td className="py-3 px-4 text-right">
-              <div className="h-4 w-16 bg-neutral-200 dark:bg-neutral-800 animate-pulse rounded ml-auto" />
+              <div className="h-3.5 w-16 bg-secondary animate-pulse rounded-sm ml-auto" />
             </td>
           </tr>
         );
@@ -80,15 +80,15 @@ export const LoadingSkeleton: React.FC<LoadingSkeletonProps> = ({
           <div
             key={index}
             style={baseStyle}
-            className={`p-5 rounded-card bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark space-y-4 ${className}`}
+            className={`p-4 rounded-lg bg-card border border-border space-y-4 ${className}`}
           >
-            <div className="h-4 w-40 bg-neutral-200 dark:bg-neutral-800 animate-pulse rounded" />
-            <div className="h-48 w-full flex items-end gap-3 pt-6">
+            <div className="h-4 w-40 bg-secondary animate-pulse rounded-sm" />
+            <div className="h-48 w-full flex items-end gap-2.5 pt-4">
               {[40, 75, 55, 90, 65, 80, 45, 95].map((pct, barIdx) => (
                 <div
                   key={barIdx}
                   style={{ height: `${pct}%` }}
-                  className="flex-1 bg-neutral-200 dark:bg-neutral-800/60 animate-pulse rounded-t"
+                  className="flex-1 bg-secondary/80 animate-pulse rounded-t-sm"
                 />
               ))}
             </div>
@@ -100,7 +100,7 @@ export const LoadingSkeleton: React.FC<LoadingSkeletonProps> = ({
           <div
             key={index}
             style={baseStyle}
-            className={`rounded-control bg-neutral-200 dark:bg-neutral-800 animate-pulse ${
+            className={`rounded-md bg-secondary animate-pulse ${
               !height ? 'h-24' : ''
             } ${className}`}
           />
@@ -112,7 +112,7 @@ export const LoadingSkeleton: React.FC<LoadingSkeletonProps> = ({
           <div
             key={index}
             style={baseStyle}
-            className={`h-4 bg-neutral-200 dark:bg-neutral-800 animate-pulse rounded ${
+            className={`h-3.5 bg-secondary animate-pulse rounded-sm ${
               !width ? 'w-full' : ''
             } ${className}`}
           />
@@ -124,9 +124,5 @@ export const LoadingSkeleton: React.FC<LoadingSkeletonProps> = ({
     return renderSingle(0);
   }
 
-  return (
-    <>
-      {Array.from({ length: count }, (_, idx) => renderSingle(idx))}
-    </>
-  );
+  return <>{Array.from({ length: count }, (_, idx) => renderSingle(idx))}</>;
 };

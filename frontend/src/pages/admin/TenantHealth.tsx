@@ -162,11 +162,11 @@ export const TenantHealth: React.FC = () => {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark flex items-center gap-2">
-            <Activity className="w-6 h-6 text-helios-accent-blue" />
+          <h2 className="text-xl font-bold text-foreground flex items-center gap-2">
+            <Activity className="w-6 h-6 text-chart-1" />
             <span>Organization Health & SLA Oversight</span>
           </h2>
-          <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-1">
+          <p className="text-xs text-muted-foreground mt-1">
             Proactive health scoring based on latest pipeline completions, SLA breach thresholds, and delivery delays.
           </p>
         </div>
@@ -175,17 +175,17 @@ export const TenantHealth: React.FC = () => {
           <button
             onClick={() => fetchHealth(true)}
             disabled={isLoading || isRefreshing}
-            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-card border border-border text-foreground hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
           >
             <RefreshCw
-              className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-helios-accent-blue' : ''}`}
+              className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-chart-1' : ''}`}
             />
             <span>Refresh Health</span>
           </button>
 
           <Link
             to="/admin/oversight/compare"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-helios-accent-blue text-white hover:bg-helios-accent-blue/90 shadow-sm transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-accent text-accent-foreground hover:bg-accent/90 shadow-sm transition-colors"
           >
             <BarChart3 className="w-3.5 h-3.5" />
             <span>Compare Organizations</span>
@@ -203,13 +203,13 @@ export const TenantHealth: React.FC = () => {
       {/* KPI Summary Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {/* Total Tenants */}
-        <div className="p-4 rounded-card bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-sm">
+        <div className="p-4 rounded-xl bg-card border border-border shadow-sm">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-slate-500">Total Monitored</span>
             <Building2 className="w-4 h-4 text-slate-400" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-black text-helios-text-primary-light dark:text-helios-text-primary-dark">
+            <span className="text-2xl font-black text-foreground">
               {healthData?.total_tenants ?? '—'}
             </span>
             <span className="text-xs text-slate-400 font-medium">organizations</span>
@@ -219,10 +219,10 @@ export const TenantHealth: React.FC = () => {
         {/* Good Status */}
         <div
           onClick={() => setStatusFilter(statusFilter === 'good' ? 'all' : 'good')}
-          className={`p-4 rounded-card bg-helios-card-light dark:bg-helios-card-dark border transition-all cursor-pointer ${
+          className={`p-4 rounded-xl bg-card border transition-all cursor-pointer ${
             statusFilter === 'good'
               ? 'border-emerald-500 ring-2 ring-emerald-500/20 shadow-md'
-              : 'border-helios-border-light dark:border-helios-border-dark hover:border-emerald-500/50'
+              : 'border-border hover:border-emerald-500/50'
           }`}
         >
           <div className="flex items-center justify-between">
@@ -242,10 +242,10 @@ export const TenantHealth: React.FC = () => {
           onClick={() =>
             setStatusFilter(statusFilter === 'needs_attention' ? 'all' : 'needs_attention')
           }
-          className={`p-4 rounded-card bg-helios-card-light dark:bg-helios-card-dark border transition-all cursor-pointer ${
+          className={`p-4 rounded-xl bg-card border transition-all cursor-pointer ${
             statusFilter === 'needs_attention'
               ? 'border-amber-500 ring-2 ring-amber-500/20 shadow-md'
-              : 'border-helios-border-light dark:border-helios-border-dark hover:border-amber-500/50'
+              : 'border-border hover:border-amber-500/50'
           }`}
         >
           <div className="flex items-center justify-between">
@@ -265,10 +265,10 @@ export const TenantHealth: React.FC = () => {
           onClick={() =>
             setStatusFilter(statusFilter === 'critical' ? 'all' : 'critical')
           }
-          className={`p-4 rounded-card bg-helios-card-light dark:bg-helios-card-dark border transition-all cursor-pointer ${
+          className={`p-4 rounded-xl bg-card border transition-all cursor-pointer ${
             statusFilter === 'critical'
               ? 'border-rose-500 ring-2 ring-rose-500/20 shadow-md'
-              : 'border-helios-border-light dark:border-helios-border-dark hover:border-rose-500/50'
+              : 'border-border hover:border-rose-500/50'
           }`}
         >
           <div className="flex items-center justify-between">
@@ -285,7 +285,7 @@ export const TenantHealth: React.FC = () => {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="p-4 rounded-card bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="p-4 rounded-xl bg-card border border-border flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="relative w-full sm:w-80">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
@@ -293,7 +293,7 @@ export const TenantHealth: React.FC = () => {
             placeholder="Search organization name, slug, or ID..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-black/5 dark:bg-white/5 border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+            className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-black/5 dark:bg-white/5 border border-border text-foreground placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-ring/20"
           />
         </div>
 
@@ -312,8 +312,8 @@ export const TenantHealth: React.FC = () => {
               onClick={() => setStatusFilter(tab.key)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
                 statusFilter === tab.key
-                  ? 'bg-helios-accent-blue text-white shadow-sm'
-                  : 'bg-black/5 dark:bg-white/5 text-slate-500 hover:text-helios-text-primary-light dark:hover:text-helios-text-primary-dark'
+                  ? 'bg-accent text-accent-foreground shadow-sm'
+                  : 'bg-black/5 dark:bg-white/5 text-slate-500 hover:text-foreground'
               }`}
             >
               {tab.label}
@@ -323,16 +323,16 @@ export const TenantHealth: React.FC = () => {
       </div>
 
       {/* Main Table */}
-      <div className="rounded-card bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-sm overflow-hidden">
+      <div className="rounded-xl bg-card border border-border shadow-sm overflow-hidden">
         {isLoading ? (
           <div className="p-12 text-center">
-            <RefreshCw className="w-8 h-8 animate-spin mx-auto text-helios-accent-blue mb-3" />
+            <RefreshCw className="w-8 h-8 animate-spin mx-auto text-chart-1 mb-3" />
             <p className="text-xs text-slate-500 font-medium">Evaluating organization SLA & pipeline metrics...</p>
           </div>
         ) : filteredTenants.length === 0 ? (
           <div className="p-12 text-center">
             <Building2 className="w-10 h-10 mx-auto text-slate-400 mb-2 opacity-60" />
-            <p className="text-sm font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+            <p className="text-sm font-semibold text-foreground">
               No organizations match your search criteria
             </p>
             <p className="text-xs text-slate-400 mt-1">
@@ -343,7 +343,7 @@ export const TenantHealth: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-helios-border-light dark:border-helios-border-dark bg-black/[0.02] dark:bg-white/[0.02] text-slate-400 uppercase font-semibold text-[11px] tracking-wider">
+                <tr className="border-b border-border bg-black/[0.02] dark:bg-white/[0.02] text-slate-400 uppercase font-semibold text-[11px] tracking-wider">
                   <th className="py-3 px-4">Organization</th>
                   <th className="py-3 px-4">Tier</th>
                   <th className="py-3 px-4">Health Status</th>
@@ -354,7 +354,7 @@ export const TenantHealth: React.FC = () => {
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-helios-border-light dark:divide-helios-border-dark">
+              <tbody className="divide-y divide-border">
                 {filteredTenants.map((t) => (
                   <tr
                     key={t.tenant_id}
@@ -363,11 +363,11 @@ export const TenantHealth: React.FC = () => {
                     {/* Organization */}
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-lg bg-helios-accent-blue/10 flex items-center justify-center flex-shrink-0 text-helios-accent-blue font-bold text-xs">
+                        <div className="w-8 h-8 rounded-lg bg-chart-1/10 flex items-center justify-center flex-shrink-0 text-chart-1 font-bold text-xs">
                           {(t.tenant_name || 'T').charAt(0).toUpperCase()}
                         </div>
                         <div>
-                          <div className="font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                          <div className="font-bold text-foreground">
                             {t.tenant_name || `Organization #${t.tenant_id}`}
                           </div>
                           <div className="text-[11px] text-slate-400 font-mono">
@@ -379,7 +379,7 @@ export const TenantHealth: React.FC = () => {
 
                     {/* Tier */}
                     <td className="py-3.5 px-4">
-                      <span className="inline-flex px-2 py-0.5 rounded text-[11px] font-semibold uppercase bg-black/5 dark:bg-white/5 text-slate-600 dark:text-slate-300 border border-helios-border-light dark:border-helios-border-dark">
+                      <span className="inline-flex px-2 py-0.5 rounded text-[11px] font-semibold uppercase bg-black/5 dark:bg-white/5 text-slate-600 dark:text-slate-300 border border-border">
                         {t.tier || 'starter'}
                       </span>
                     </td>
@@ -413,7 +413,7 @@ export const TenantHealth: React.FC = () => {
                                 ? 'text-rose-600 dark:text-rose-400 font-bold'
                                 : (t.late_delivery_rate_pct ?? 0) >= 10
                                 ? 'text-amber-600 dark:text-amber-400 font-semibold'
-                                : 'text-helios-text-primary-light dark:text-helios-text-primary-dark'
+                                : 'text-foreground'
                             }`}
                           >
                             {(t.late_delivery_rate_pct ?? 0).toFixed(1)}%
@@ -453,7 +453,7 @@ export const TenantHealth: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => setSelectedTenantIssues(t)}
-                              className="text-[10px] text-helios-accent-blue hover:underline font-semibold"
+                              className="text-[10px] text-chart-1 hover:underline font-semibold"
                             >
                               +{(t.issues ?? []).length - 1} more issue{(t.issues ?? []).length > 2 ? 's' : ''}
                             </button>
@@ -468,7 +468,7 @@ export const TenantHealth: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => navigate(`/admin/oversight/dashboard/${t.tenant_id}`)}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-helios-accent-blue/10 hover:bg-helios-accent-blue/20 text-helios-accent-blue border border-helios-accent-blue/20 transition-colors"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-chart-1/10 hover:bg-chart-1/20 text-chart-1 border border-accent/20 transition-colors"
                           title="View-As organization dashboard"
                         >
                           <Eye className="w-3.5 h-3.5" />
@@ -487,11 +487,11 @@ export const TenantHealth: React.FC = () => {
       {/* Issues Detail Modal */}
       {selectedTenantIssues && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fadeIn">
-          <div className="w-full max-w-md p-6 rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-2xl space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-helios-border-light dark:border-helios-border-dark">
+          <div className="w-full max-w-md p-6 rounded-xl bg-card border border-border shadow-2xl space-y-4">
+            <div className="flex items-center justify-between pb-2 border-b border-border">
               <div className="flex items-center gap-2">
                 <AlertCircle className="w-5 h-5 text-amber-500" />
-                <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                <h3 className="text-sm font-bold text-foreground">
                   Health Diagnostic: {selectedTenantIssues.tenant_name}
                 </h3>
               </div>
@@ -537,7 +537,7 @@ export const TenantHealth: React.FC = () => {
                   setSelectedTenantIssues(null);
                   navigate(`/admin/oversight/dashboard/${id}`);
                 }}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-helios-accent-blue text-white"
+                className="px-4 py-2 rounded-xl text-xs font-semibold bg-accent text-accent-foreground"
               >
                 Open Dashboard
               </button>

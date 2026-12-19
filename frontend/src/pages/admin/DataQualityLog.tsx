@@ -152,12 +152,12 @@ export const DataQualityLog: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-helios-border-light dark:border-helios-border-dark">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-border">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-helios-text-primary-light dark:text-helios-text-primary-dark">
+          <h1 className="text-xl font-bold tracking-tight text-foreground">
             Data Quality & Rejection Audit Log
           </h1>
-          <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-0.5">
+          <p className="text-xs text-muted-foreground mt-0.5">
             Audit trail of rejected records, null threshold breaches, and schema inconsistencies quarantined during Bronze to Silver ingestion.
           </p>
         </div>
@@ -166,9 +166,9 @@ export const DataQualityLog: React.FC = () => {
           type="button"
           onClick={loadData}
           disabled={isLoading}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-card border border-border text-foreground hover:bg-black/5 dark:hover:bg-white/5 transition-colors self-start sm:self-auto"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-helios-accent-blue' : ''}`} />
+          <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-chart-1' : ''}`} />
           <span>Refresh</span>
         </button>
       </div>
@@ -182,7 +182,7 @@ export const DataQualityLog: React.FC = () => {
             placeholder="Search by Batch ID, table name, or rejection reason..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+            className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-card border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
           />
         </div>
 
@@ -208,7 +208,7 @@ export const DataQualityLog: React.FC = () => {
               <select
                 value={selectedTenant}
                 onChange={(e) => setSelectedTenant(e.target.value)}
-                className="px-3 py-1.5 text-xs rounded-xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+                className="px-3 py-1.5 text-xs rounded-xl bg-card border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
               >
                 {tenants.length === 0 ? (
                   <option value="">No organizations are assigned to you yet. Contact your admin.</option>
@@ -230,7 +230,7 @@ export const DataQualityLog: React.FC = () => {
       </div>
 
       {/* Data Quality Log Table */}
-      <div className="rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-sm overflow-hidden">
+      <div className="rounded-xl bg-card border border-border shadow-sm overflow-hidden">
         {isLoading ? (
           <div className="p-8 space-y-4 animate-pulse">
             <div className="h-5 w-48 bg-slate-200 dark:bg-slate-800 rounded" />
@@ -242,7 +242,7 @@ export const DataQualityLog: React.FC = () => {
             <div className="w-12 h-12 mx-auto rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center">
               <AlertTriangle className="w-6 h-6" />
             </div>
-            <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+            <h3 className="text-sm font-bold text-foreground">
               Failed to Load Data Quality Logs
             </h3>
             <p className="text-xs text-rose-600 dark:text-rose-400 max-w-sm mx-auto">
@@ -251,7 +251,7 @@ export const DataQualityLog: React.FC = () => {
             <button
               type="button"
               onClick={loadData}
-              className="px-4 py-2 text-xs font-semibold rounded-control bg-helios-accent-blue text-white hover:bg-blue-600 transition-colors"
+              className="px-4 py-2 text-xs font-semibold rounded-lg bg-accent text-accent-foreground hover:opacity-90 transition-colors"
             >
               Retry
             </button>
@@ -261,10 +261,10 @@ export const DataQualityLog: React.FC = () => {
             <div className="w-12 h-12 mx-auto rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
               <CheckCircle2 className="w-6 h-6" />
             </div>
-            <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+            <h3 className="text-sm font-bold text-foreground">
               No Data Quality Violations
             </h3>
-            <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark max-w-sm mx-auto">
+            <p className="text-xs text-muted-foreground max-w-sm mx-auto">
               All processed rows for the selected organization filter meet strict Medallion lakehouse quality thresholds.
             </p>
           </div>
@@ -273,7 +273,7 @@ export const DataQualityLog: React.FC = () => {
             <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-helios-border-light dark:border-helios-border-dark text-slate-400 bg-black/[0.02] dark:bg-white/[0.02]">
+                <tr className="border-b border-border text-slate-400 bg-black/[0.02] dark:bg-white/[0.02]">
                   <th className="py-3 px-4 font-semibold">Batch ID</th>
                   <th className="py-3 px-4 font-semibold">Organization</th>
                   <th className="py-3 px-4 font-semibold">Table Name</th>
@@ -283,14 +283,14 @@ export const DataQualityLog: React.FC = () => {
                   <th className="py-3 px-4 font-semibold text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-helios-border-light dark:divide-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark">
+              <tbody className="divide-y divide-border text-foreground">
                 {filteredLogs.map((log) => (
                   <tr
                     key={log.id}
                     onClick={() => setSelectedLog(log)}
                     className="hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
                   >
-                    <td className="py-3.5 px-4 font-mono font-bold text-helios-accent-blue whitespace-nowrap">
+                    <td className="py-3.5 px-4 font-mono font-bold text-chart-1 whitespace-nowrap">
                       {log.batch_id}
                     </td>
                     <td className="py-3.5 px-4 font-medium whitespace-nowrap">
@@ -350,14 +350,14 @@ export const DataQualityLog: React.FC = () => {
       {/* Detail Modal for Selected Rejection */}
       {selectedLog && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fadeIn">
-          <div className="w-full max-w-lg p-6 rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-2xl space-y-4">
+          <div className="w-full max-w-lg p-6 rounded-xl bg-card border border-border shadow-2xl space-y-4">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-lg bg-rose-500/10 text-rose-500 flex items-center justify-center">
                   <AlertTriangle className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                  <h3 className="text-sm font-bold text-foreground">
                     Rejection Audit Detail
                   </h3>
                   <p className="text-[11px] text-slate-400">Batch {selectedLog.batch_id}</p>
@@ -380,7 +380,7 @@ export const DataQualityLog: React.FC = () => {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-400">Delta Table:</span>
-                  <span className="font-mono font-semibold text-helios-accent-blue">{selectedLog.table_name}</span>
+                  <span className="font-mono font-semibold text-chart-1">{selectedLog.table_name}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-400">Timestamp:</span>
@@ -419,7 +419,7 @@ export const DataQualityLog: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSelectedLog(null)}
-                className="px-4 py-2 text-xs font-semibold rounded-xl bg-helios-accent-blue text-white hover:bg-blue-600 transition-colors"
+                className="px-4 py-2 text-xs font-semibold rounded-xl bg-accent text-accent-foreground hover:opacity-90 transition-colors"
               >
                 Close Audit Detail
               </button>

@@ -31,7 +31,6 @@ export const Pagination: React.FC<PaginationProps> = React.memo(({
   const startItem = totalItems === 0 ? 0 : (currentPage - 1) * pageSize + 1;
   const endItem = Math.min(totalItems, currentPage * pageSize);
 
-  // Calculate page numbers to display
   const getPageNumbers = () => {
     const pages: (number | 'ellipsis')[] = [];
     if (totalPages <= 5) {
@@ -58,85 +57,79 @@ export const Pagination: React.FC<PaginationProps> = React.memo(({
 
   return (
     <div
-      className={`px-4 py-3 flex items-center justify-between border-t border-helios-border-light dark:border-helios-border-dark bg-black/[0.01] dark:bg-white/[0.01] text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark ${className}`}
+      className={`px-4 py-2.5 flex items-center justify-between border-t border-border bg-card text-xs text-muted-foreground ${className}`}
     >
       <div className="flex-1 flex justify-between sm:hidden">
         <button
           type="button"
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage <= 1}
-          className="relative inline-flex items-center px-3 py-1.5 rounded-lg border border-helios-border-light dark:border-helios-border-dark bg-helios-card-light dark:bg-helios-card-dark text-helios-text-primary-light dark:text-helios-text-primary-dark font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+          className="inline-flex items-center px-3 py-1.5 rounded-md border border-border bg-card text-foreground font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:bg-secondary transition-colors"
         >
           Previous
         </button>
-        <span className="self-center font-medium">
+        <span className="self-center font-medium tabular-nums">
           {currentPage} / {totalPages}
         </span>
         <button
           type="button"
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage >= totalPages}
-          className="relative inline-flex items-center px-3 py-1.5 rounded-lg border border-helios-border-light dark:border-helios-border-dark bg-helios-card-light dark:bg-helios-card-dark text-helios-text-primary-light dark:text-helios-text-primary-dark font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+          className="inline-flex items-center px-3 py-1.5 rounded-md border border-border bg-card text-foreground font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:bg-secondary transition-colors"
         >
           Next
         </button>
       </div>
 
       <div className="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
-        <div>
-          <p className="text-xs">
-            Showing <span className="font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark">{startItem}</span> to{' '}
-            <span className="font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark">{endItem}</span> of{' '}
-            <span className="font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark">{totalItems}</span> results
-          </p>
-        </div>
-        <div>
-          <nav className="relative z-0 inline-flex items-center gap-1 rounded-md shadow-2xs" aria-label="Pagination">
-            <button
-              type="button"
-              onClick={() => onPageChange(currentPage - 1)}
-              disabled={currentPage <= 1}
-              className="relative inline-flex items-center p-1.5 rounded-lg border border-helios-border-light dark:border-helios-border-dark bg-helios-card-light dark:bg-helios-card-dark text-helios-text-secondary-light dark:text-helios-text-secondary-dark hover:bg-black/5 dark:hover:bg-white/5 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-              aria-label="Previous page"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
+        <p className="text-xs tabular-nums">
+          Showing <span className="font-medium text-foreground">{startItem}</span> to{' '}
+          <span className="font-medium text-foreground">{endItem}</span> of{' '}
+          <span className="font-medium text-foreground">{totalItems}</span> results
+        </p>
 
-            {getPageNumbers().map((page, idx) =>
-              page === 'ellipsis' ? (
-                <span
-                  key={`ellipsis-${idx}`}
-                  className="px-2 py-1 text-slate-400 dark:text-slate-500"
-                >
-                  …
-                </span>
-              ) : (
-                <button
-                  key={page}
-                  type="button"
-                  onClick={() => onPageChange(page)}
-                  className={`min-w-[28px] h-7 px-2 flex items-center justify-center rounded-lg text-xs font-semibold transition-colors ${
-                    currentPage === page
-                      ? 'bg-helios-accent-blue text-white shadow-2xs'
-                      : 'border border-helios-border-light dark:border-helios-border-dark bg-helios-card-light dark:bg-helios-card-dark text-helios-text-primary-light dark:text-helios-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5'
-                  }`}
-                >
-                  {page}
-                </button>
-              )
-            )}
+        <nav className="inline-flex items-center gap-1" aria-label="Pagination">
+          <button
+            type="button"
+            onClick={() => onPageChange(currentPage - 1)}
+            disabled={currentPage <= 1}
+            className="inline-flex items-center justify-center w-7 h-7 rounded-md border border-border bg-card text-muted-foreground hover:text-foreground hover:bg-secondary disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            aria-label="Previous page"
+          >
+            <ChevronLeft className="h-3.5 w-3.5" />
+          </button>
 
-            <button
-              type="button"
-              onClick={() => onPageChange(currentPage + 1)}
-              disabled={currentPage >= totalPages}
-              className="relative inline-flex items-center p-1.5 rounded-lg border border-helios-border-light dark:border-helios-border-dark bg-helios-card-light dark:bg-helios-card-dark text-helios-text-secondary-light dark:text-helios-text-secondary-dark hover:bg-black/5 dark:hover:bg-white/5 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-              aria-label="Next page"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </nav>
-        </div>
+          {getPageNumbers().map((page, idx) =>
+            page === 'ellipsis' ? (
+              <span key={`ellipsis-${idx}`} className="px-1.5 text-muted-foreground">
+                …
+              </span>
+            ) : (
+              <button
+                key={page}
+                type="button"
+                onClick={() => onPageChange(page)}
+                className={`min-w-[28px] h-7 px-2 flex items-center justify-center rounded-md text-xs font-medium tabular-nums transition-colors ${
+                  currentPage === page
+                    ? 'bg-accent text-accent-foreground'
+                    : 'border border-border bg-card text-foreground hover:bg-secondary'
+                }`}
+              >
+                {page}
+              </button>
+            )
+          )}
+
+          <button
+            type="button"
+            onClick={() => onPageChange(currentPage + 1)}
+            disabled={currentPage >= totalPages}
+            className="inline-flex items-center justify-center w-7 h-7 rounded-md border border-border bg-card text-muted-foreground hover:text-foreground hover:bg-secondary disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            aria-label="Next page"
+          >
+            <ChevronRight className="h-3.5 w-3.5" />
+          </button>
+        </nav>
       </div>
     </div>
   );

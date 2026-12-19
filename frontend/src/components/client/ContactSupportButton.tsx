@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   MessageSquarePlus,
   X,
@@ -41,6 +41,17 @@ export const ContactSupportButton: React.FC<ContactSupportButtonProps> = ({
     }
   };
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !sending) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, sending]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!message.trim()) {
@@ -62,8 +73,9 @@ export const ContactSupportButton: React.FC<ContactSupportButtonProps> = ({
       setTimeout(() => {
         setToast({ show: false, text: '' });
       }, 5000);
-    } catch (err: any) {
-      setError(err?.message || 'Failed to dispatch message. Please try again.');
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Failed to dispatch message. Please try again.';
+      setError(msg);
     } finally {
       setSending(false);
     }
@@ -71,47 +83,45 @@ export const ContactSupportButton: React.FC<ContactSupportButtonProps> = ({
 
   return (
     <>
-      {/* Trigger Button */}
       {variant === 'navbar' ? (
         <button
           type="button"
           onClick={handleOpen}
-          className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-control border border-helios-border-light dark:border-helios-border-dark bg-helios-card-light dark:bg-helios-card-dark text-helios-text-primary-light dark:text-helios-text-primary-dark hover:bg-helios-bg-light dark:hover:bg-helios-bg-dark transition shadow-xs ${className}`}
+          className={`h-8 inline-flex items-center gap-1.5 px-2.5 text-xs font-medium rounded-md border border-border bg-card text-foreground hover:bg-secondary transition-colors ${className}`}
           title="Message your assigned support specialist"
         >
-          <MessageSquarePlus className="w-3.5 h-3.5 text-helios-accent-blue" />
-          <span className="hidden sm:inline">Contact Support</span>
+          <MessageSquarePlus className="w-3.5 h-3.5 text-accent" />
+          <span className="hidden sm:inline">Support</span>
         </button>
       ) : (
         <button
           type="button"
           onClick={handleOpen}
-          className={`inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium rounded-lg text-white bg-blue-600 hover:bg-blue-700 transition shadow-sm ${className}`}
+          className={`h-9 inline-flex items-center gap-2 px-3.5 text-xs font-medium rounded-md bg-accent text-accent-foreground hover:bg-accent/90 transition-colors ${className}`}
         >
-          <MessageSquarePlus className="w-4 h-4" />
+          <MessageSquarePlus className="w-3.5 h-3.5" />
           <span>Contact / Request Update</span>
         </button>
       )}
 
-      {/* Modal Dialog */}
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-[1px]">
           <div
-            className="w-full max-w-lg bg-helios-card-light dark:bg-helios-card-dark rounded-2xl shadow-xl border border-gray-200 dark:border-gray-800 overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+            className="w-full max-w-lg bg-popover text-popover-foreground rounded-lg border border-border shadow-xl overflow-hidden"
             role="dialog"
             aria-modal="true"
+            aria-labelledby="contact-support-title"
           >
-            {/* Header */}
-            <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between">
+            <div className="px-5 py-4 border-b border-border flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400">
-                  <HelpCircle className="w-5 h-5" />
+                <div className="p-1.5 rounded-md bg-accent/10 text-accent">
+                  <HelpCircle className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-base font-semibold text-gray-900 dark:text-white">
+                  <h3 id="contact-support-title" className="text-sm font-semibold text-foreground">
                     Contact Assigned Support
                   </h3>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">
+                  <p className="text-xs text-muted-foreground">
                     Direct inquiry routed to your organization's Helios specialist.
                   </p>
                 </div>
@@ -120,55 +130,58 @@ export const ContactSupportButton: React.FC<ContactSupportButtonProps> = ({
                 type="button"
                 onClick={handleClose}
                 disabled={sending}
-                className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition"
+                aria-label="Close dialog"
+                className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Form */}
-            <form onSubmit={handleSubmit} className="p-6 space-y-4">
+            <form onSubmit={handleSubmit} className="p-5 space-y-4">
               {error && (
-                <div className="p-3 rounded-lg bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 flex items-center gap-2 text-red-700 dark:text-red-300 text-xs">
+                <div className="p-3 rounded-md bg-destructive/10 border border-destructive/30 flex items-center gap-2 text-destructive text-xs">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{error}</span>
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5 uppercase tracking-wider">
+                <label
+                  htmlFor="contact-support-message"
+                  className="block text-xs font-medium text-foreground mb-1.5"
+                >
                   Message / Update Inquiry
                 </label>
                 <textarea
+                  id="contact-support-message"
                   rows={5}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Describe your inquiry, request pipeline status verification, or ask a question regarding your recent data submissions..."
                   disabled={sending}
-                  className="w-full p-3 text-sm rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                  className="w-full p-3 text-xs rounded-md border border-border bg-input text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/20 focus:border-accent resize-none"
                   autoFocus
                 />
-                <p className="text-[11px] text-gray-400 mt-1">
-                  Your inquiry is strictly routed to your assigned team member without exposing internal pipeline logs.
+                <p className="text-[11px] text-muted-foreground mt-1.5">
+                  Your inquiry is routed to your assigned team member without exposing internal pipeline logs.
                 </p>
               </div>
 
-              {/* Actions */}
-              <div className="flex items-center justify-end gap-3 pt-2">
+              <div className="flex items-center justify-end gap-2 pt-1">
                 <button
                   type="button"
                   onClick={handleClose}
                   disabled={sending}
-                  className="px-4 py-2 text-sm font-medium rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+                  className="h-8 px-3 text-xs font-medium rounded-md border border-border bg-card text-foreground hover:bg-secondary transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={sending || !message.trim()}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 transition shadow-sm"
+                  className="h-8 inline-flex items-center gap-1.5 px-3.5 text-xs font-medium rounded-md bg-accent text-accent-foreground hover:bg-accent/90 disabled:opacity-50 transition-colors"
                 >
-                  <Send className={`w-4 h-4 ${sending ? 'animate-pulse' : ''}`} />
+                  <Send className={`w-3.5 h-3.5 ${sending ? 'animate-pulse' : ''}`} />
                   <span>{sending ? 'Sending...' : 'Send Message'}</span>
                 </button>
               </div>
@@ -177,20 +190,20 @@ export const ContactSupportButton: React.FC<ContactSupportButtonProps> = ({
         </div>
       )}
 
-      {/* Confirmation Toast */}
       {toast.show && (
-        <div className="fixed bottom-6 right-6 z-50 max-w-md p-4 rounded-xl bg-gray-900 text-white dark:bg-gray-800 dark:border dark:border-gray-700 shadow-2xl flex items-start gap-3 animate-in slide-in-from-bottom-5 duration-200">
-          <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-          <div className="flex-1 text-sm font-medium">
-            <div className="font-semibold text-white">Message Sent</div>
-            <div className="text-gray-300 text-xs mt-0.5">{toast.text}</div>
+        <div className="fixed bottom-4 right-4 z-50 max-w-sm p-3.5 rounded-lg bg-popover text-popover-foreground border border-border shadow-lg flex items-start gap-2.5">
+          <CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" />
+          <div className="flex-1 text-xs">
+            <div className="font-semibold text-foreground">Message Sent</div>
+            <div className="text-muted-foreground mt-0.5">{toast.text}</div>
           </div>
           <button
             type="button"
             onClick={() => setToast({ show: false, text: '' })}
-            className="text-gray-400 hover:text-white transition"
+            aria-label="Dismiss notification"
+            className="text-muted-foreground hover:text-foreground transition-colors"
           >
-            <X className="w-4 h-4" />
+            <X className="w-3.5 h-3.5" />
           </button>
         </div>
       )}

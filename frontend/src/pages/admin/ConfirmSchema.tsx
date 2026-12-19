@@ -248,7 +248,7 @@ export const ConfirmSchema: React.FC = () => {
         <div className="w-12 h-12 mx-auto rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center">
           <AlertTriangle className="w-6 h-6" />
         </div>
-        <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+        <h3 className="text-sm font-bold text-foreground">
           Failed to load schema preview
         </h3>
         <p className="text-xs text-rose-600 dark:text-rose-400">
@@ -258,7 +258,7 @@ export const ConfirmSchema: React.FC = () => {
           <button
             type="button"
             onClick={loadBatchDetails}
-            className="px-4 py-2 text-xs font-semibold rounded-control bg-helios-accent-blue text-white hover:bg-blue-600 transition-colors"
+            className="px-4 py-2 text-xs font-semibold rounded-lg bg-accent text-accent-foreground hover:opacity-90 transition-colors"
           >
             Retry
           </button>
@@ -270,17 +270,17 @@ export const ConfirmSchema: React.FC = () => {
   if (successResult) {
     return (
       <div className="max-w-2xl mx-auto py-12 text-center space-y-6">
-        <div className="w-16 h-16 mx-auto rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
+        <div className="w-16 h-16 mx-auto rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
           <CheckCircle2 className="w-8 h-8" />
         </div>
         <div className="space-y-2">
-          <h2 className="text-xl font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+          <h2 className="text-xl font-bold text-foreground">
             Schema Confirmed & Silver Stage Triggered
           </h2>
-          <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark max-w-md mx-auto">
-            Batch <strong className="font-mono text-helios-accent-blue">{batchId}</strong> has been confirmed. The Databricks Silver cleaning job has been initiated with run ID:
+          <p className="text-xs text-muted-foreground max-w-md mx-auto">
+            Batch <strong className="font-mono text-chart-1">{batchId}</strong> has been confirmed. The Databricks Silver cleaning job has been initiated with run ID:
           </p>
-          <div className="inline-block px-3 py-1 font-mono text-xs font-bold rounded-lg bg-black/5 dark:bg-white/5 border border-helios-border-light dark:border-helios-border-dark">
+          <div className="inline-block px-3 py-1 font-mono text-xs font-bold rounded-lg bg-black/5 dark:bg-white/5 border border-border">
             {successResult.runId}
           </div>
         </div>
@@ -289,14 +289,14 @@ export const ConfirmSchema: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate(`${basePath}/pipeline-health`)}
-            className="px-4 py-2 text-xs font-bold rounded-xl bg-helios-accent-blue hover:bg-blue-600 text-white transition-colors"
+            className="px-4 py-2 text-xs font-bold rounded-xl bg-accent hover:opacity-90 text-accent-foreground transition-colors"
           >
             Track in Pipeline Health
           </button>
           <button
             type="button"
             onClick={() => navigate(`${basePath}/uploads`)}
-            className="px-4 py-2 text-xs font-semibold rounded-xl border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+            className="px-4 py-2 text-xs font-semibold rounded-xl border border-border text-foreground hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
           >
             Return to Pending Uploads
           </button>
@@ -308,14 +308,14 @@ export const ConfirmSchema: React.FC = () => {
   if (rejectSuccess) {
     return (
       <div className="max-w-2xl mx-auto py-12 text-center space-y-6">
-        <div className="w-16 h-16 mx-auto rounded-2xl bg-rose-500/10 text-rose-500 flex items-center justify-center">
+        <div className="w-16 h-16 mx-auto rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center">
           <XCircle className="w-8 h-8" />
         </div>
         <div className="space-y-2">
-          <h2 className="text-xl font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+          <h2 className="text-xl font-bold text-foreground">
             Batch Rejected
           </h2>
-          <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark max-w-md mx-auto">
+          <p className="text-xs text-muted-foreground max-w-md mx-auto">
             Batch <strong className="font-mono text-rose-500">{batchId}</strong> has been rejected. The submitter has been notified and raw Bronze rows have been preserved for auditing.
           </p>
         </div>
@@ -324,7 +324,7 @@ export const ConfirmSchema: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate(`${basePath}/uploads`)}
-            className="px-4 py-2 text-xs font-bold rounded-xl bg-helios-accent-blue hover:bg-blue-600 text-white transition-colors"
+            className="px-4 py-2 text-xs font-bold rounded-xl bg-accent hover:opacity-90 text-accent-foreground transition-colors"
           >
             Return to Pending Uploads
           </button>
@@ -337,11 +337,11 @@ export const ConfirmSchema: React.FC = () => {
 
     <div className="max-w-6xl mx-auto space-y-6">
       {/* Top Breadcrumb & Navigation */}
-      <div className="flex items-center justify-between pb-3 border-b border-helios-border-light dark:border-helios-border-dark">
+      <div className="flex items-center justify-between pb-3 border-b border-border">
         <button
           type="button"
           onClick={() => navigate(`${basePath}/uploads`)}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-helios-text-primary-light dark:hover:text-helios-text-primary-dark transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-foreground transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Pending Approvals</span>
@@ -361,12 +361,12 @@ export const ConfirmSchema: React.FC = () => {
       </div>
 
       {/* Batch Overview Banner */}
-      <div className="p-6 rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-sm grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div className="p-6 rounded-xl bg-card border border-border shadow-sm grid grid-cols-1 md:grid-cols-4 gap-4">
         <div>
           <span className="text-[11px] text-slate-400 uppercase font-semibold tracking-wider">
             Batch ID
           </span>
-          <div className="text-sm font-mono font-bold text-helios-accent-blue mt-1">
+          <div className="text-sm font-mono font-bold text-chart-1 mt-1">
             {preview?.batch_id || batchId}
           </div>
           <div className="text-xs text-slate-400 mt-0.5">
@@ -378,7 +378,7 @@ export const ConfirmSchema: React.FC = () => {
           <span className="text-[11px] text-slate-400 uppercase font-semibold tracking-wider">
             Detected Template
           </span>
-          <div className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark mt-1">
+          <div className="text-sm font-bold text-foreground mt-1">
             {preview?.inferred_template || 'Generic Dataset'}
           </div>
           <div className="text-[11px] text-emerald-600 dark:text-emerald-400 mt-0.5 flex items-center gap-1">
@@ -392,7 +392,7 @@ export const ConfirmSchema: React.FC = () => {
             Confidence Score
           </span>
           <div className="flex items-center gap-2 mt-1">
-            <span className="text-sm font-mono font-bold text-helios-accent-teal">
+            <span className="text-sm font-mono font-bold text-accent">
               {Math.round(((preview?.confidence_score ?? 0) <= 1 ? (preview?.confidence_score ?? 0) * 100 : (preview?.confidence_score ?? 0)))}%
             </span>
             {unmappedRequiredFields.length > 0 ? (
@@ -421,7 +421,7 @@ export const ConfirmSchema: React.FC = () => {
               type="text"
               value={silverTable}
               onChange={(e) => setSilverTable(e.target.value)}
-              className="w-full px-2.5 py-1 text-xs font-mono font-semibold rounded-lg bg-black/5 dark:bg-white/5 border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+              className="w-full px-2.5 py-1 text-xs font-mono font-semibold rounded-lg bg-black/5 dark:bg-white/5 border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
             />
           </div>
         </div>
@@ -462,11 +462,11 @@ export const ConfirmSchema: React.FC = () => {
       )}
 
       {/* Column Mappings Table */}
-      <div className="rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-sm overflow-hidden">
-        <div className="p-4 border-b border-helios-border-light dark:border-helios-border-dark flex items-center justify-between">
+      <div className="rounded-xl bg-card border border-border shadow-sm overflow-hidden">
+        <div className="p-4 border-b border-border flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Table className="w-4 h-4 text-helios-accent-blue" />
-            <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+            <Table className="w-4 h-4 text-chart-1" />
+            <h3 className="text-sm font-bold text-foreground">
               Inferred Column Schema & Target Mapping
             </h3>
           </div>
@@ -478,7 +478,7 @@ export const ConfirmSchema: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-helios-border-light dark:border-helios-border-dark text-slate-400 bg-black/[0.02] dark:bg-white/[0.02]">
+              <tr className="border-b border-border text-slate-400 bg-black/[0.02] dark:bg-white/[0.02]">
                 <th className="py-2.5 px-4 font-semibold">Source Column (Bronze)</th>
                 <th className="py-2.5 px-4 font-semibold">Inferred Type</th>
                 <th className="py-2.5 px-4 font-semibold">Similarity</th>
@@ -486,7 +486,7 @@ export const ConfirmSchema: React.FC = () => {
                 <th className="py-2.5 px-4 font-semibold">Target Silver Field</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-helios-border-light dark:divide-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark">
+            <tbody className="divide-y divide-border text-foreground">
               {(preview?.column_mappings || []).map((col) => {
                 const currentTarget = columnOverrides[col.source_column] || '__ignore__';
                 const isUnmapped = !currentTarget || currentTarget === '__ignore__';
@@ -510,7 +510,7 @@ export const ConfirmSchema: React.FC = () => {
                         )}
                       </div>
                     </td>
-                    <td className="py-3 px-4 font-mono text-helios-accent-blue text-[11px]">
+                    <td className="py-3 px-4 font-mono text-chart-1 text-[11px]">
                       {col.inferred_type}
                     </td>
                     <td className="py-3 px-4">
@@ -535,10 +535,10 @@ export const ConfirmSchema: React.FC = () => {
                       <select
                         value={currentTarget}
                         onChange={(e) => handleTargetChange(col.source_column, e.target.value)}
-                        className={`w-60 px-2.5 py-1.5 text-xs font-mono font-medium rounded-lg border focus:outline-none focus:ring-1 focus:ring-helios-accent-blue cursor-pointer ${
+                        className={`w-60 px-2.5 py-1.5 text-xs font-mono font-medium rounded-lg border focus:outline-none focus:ring-1 focus:ring-ring/20 cursor-pointer ${
                           isUnmapped
                             ? 'bg-amber-500/10 dark:bg-amber-950/40 border-amber-500/40 text-amber-800 dark:text-amber-200'
-                            : 'bg-black/5 dark:bg-white/5 border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark'
+                            : 'bg-black/5 dark:bg-white/5 border-border text-foreground'
                         }`}
                       >
                         <option value="__ignore__">Ignore this column</option>
@@ -561,7 +561,7 @@ export const ConfirmSchema: React.FC = () => {
       <div className="space-y-4">
         {/* Data Completeness Indicator Banner */}
         {isCompletenessLoading ? (
-          <div className="p-4 rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-sm flex items-center gap-3 animate-pulse">
+          <div className="p-4 rounded-xl bg-card border border-border shadow-sm flex items-center gap-3 animate-pulse">
             <div className="w-10 h-10 rounded-xl bg-slate-200 dark:bg-slate-800" />
             <div className="space-y-2 flex-1">
               <div className="h-3 w-40 bg-slate-200 dark:bg-slate-800 rounded" />
@@ -576,7 +576,7 @@ export const ConfirmSchema: React.FC = () => {
             </span>
           </div>
         ) : completeness ? (
-          <div className="p-4 rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="p-4 rounded-xl bg-card border border-border shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div
                 className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-xs font-mono shrink-0 ${
@@ -606,7 +606,7 @@ export const ConfirmSchema: React.FC = () => {
                     {completeness.completeness_percentage}% Quality
                   </span>
                 </div>
-                <div className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark mt-0.5">
+                <div className="text-sm font-bold text-foreground mt-0.5">
                   <span>{completeness.completeness_percentage}% of rows accepted</span>
                   <span className="mx-2 text-slate-300 dark:text-slate-600">—</span>
                   <span className={completeness.rejected_rows > 0 ? 'text-rose-500 dark:text-rose-400' : 'text-slate-400'}>
@@ -620,7 +620,7 @@ export const ConfirmSchema: React.FC = () => {
               <div className="text-xs text-slate-400 text-right hidden sm:block">
                 <div>
                   Total Ingested:{' '}
-                  <span className="font-mono font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                  <span className="font-mono font-semibold text-foreground">
                     {completeness.total_rows.toLocaleString()}
                   </span>
                 </div>
@@ -651,7 +651,7 @@ export const ConfirmSchema: React.FC = () => {
 
         {/* Expandable Rejection Reasons Panel from Data Quality Log */}
         {showRejections && (
-          <div className="rounded-2xl bg-rose-500/5 dark:bg-rose-500/10 border border-rose-500/20 p-4 space-y-3 transition-all animate-fadeIn">
+          <div className="rounded-xl bg-rose-500/5 dark:bg-rose-500/10 border border-rose-500/20 p-4 space-y-3 transition-all animate-fadeIn">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 text-rose-500" />
@@ -708,9 +708,9 @@ export const ConfirmSchema: React.FC = () => {
 
         {/* Sample Bronze Rows Preview Table */}
         {preview?.sample_rows && preview.sample_rows.length > 0 && (
-          <div className="rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-sm overflow-hidden">
-            <div className="p-4 border-b border-helios-border-light dark:border-helios-border-dark flex items-center justify-between">
-              <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark flex items-center gap-2">
+          <div className="rounded-xl bg-card border border-border shadow-sm overflow-hidden">
+            <div className="p-4 border-b border-border flex items-center justify-between">
+              <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
                 <Info className="w-4 h-4 text-slate-400" />
                 <span>Bronze Sample Rows Preview</span>
               </h3>
@@ -720,7 +720,7 @@ export const ConfirmSchema: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs font-mono">
                 <thead>
-                  <tr className="border-b border-helios-border-light dark:border-helios-border-dark text-slate-400 bg-black/[0.02] dark:bg-white/[0.02]">
+                  <tr className="border-b border-border text-slate-400 bg-black/[0.02] dark:bg-white/[0.02]">
                     {Object.keys(preview.sample_rows[0]).map((key) => (
                       <th key={key} className="py-2 px-3 font-semibold text-[11px] whitespace-nowrap">
                         {key}
@@ -728,7 +728,7 @@ export const ConfirmSchema: React.FC = () => {
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-helios-border-light dark:divide-helios-border-dark text-slate-600 dark:text-slate-300">
+                <tbody className="divide-y divide-border text-slate-600 dark:text-slate-300">
                   {preview.sample_rows.map((row, idx) => (
                     <tr key={idx} className="hover:bg-black/5 dark:hover:bg-white/5">
                       {Object.values(row).map((val: any, colIdx) => (
@@ -746,7 +746,7 @@ export const ConfirmSchema: React.FC = () => {
       </div>
 
       {/* Confirmation Action Section with Internal Notes */}
-      <div className="p-6 rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-sm space-y-4">
+      <div className="p-6 rounded-xl bg-card border border-border shadow-sm space-y-4">
         <div>
           {/* Read-only Previous Internal Note Context */}
           {preview?.internal_notes && (
@@ -755,7 +755,7 @@ export const ConfirmSchema: React.FC = () => {
                 <FileText className="w-3.5 h-3.5" />
                 <span>Previous Internal Note</span>
               </div>
-              <p className="text-xs text-helios-text-primary-light dark:text-helios-text-primary-dark whitespace-pre-wrap leading-relaxed font-sans">
+              <p className="text-xs text-foreground whitespace-pre-wrap leading-relaxed font-sans">
                 {preview.internal_notes}
               </p>
             </div>
@@ -769,7 +769,7 @@ export const ConfirmSchema: React.FC = () => {
             placeholder="Add internal notes, reviewer observations, or instructions for other team members and admins..."
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            className="w-full px-3 py-2 text-xs rounded-xl bg-black/5 dark:bg-white/5 border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue resize-y"
+            className="w-full px-3 py-2 text-xs rounded-xl bg-black/5 dark:bg-white/5 border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20 resize-y"
           />
         </div>
 
@@ -812,7 +812,7 @@ export const ConfirmSchema: React.FC = () => {
                   ? `Required fields [${unmappedRequiredFields.join(', ')}] not mapped`
                   : undefined
               }
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold bg-helios-accent-blue hover:bg-blue-600 text-white shadow-md transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold bg-accent hover:opacity-90 text-accent-foreground shadow-md transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
               {isConfirming ? (
                 <>
@@ -833,11 +833,11 @@ export const ConfirmSchema: React.FC = () => {
       {/* Reject Modal Dialog */}
       {isRejectOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="w-full max-w-md bg-helios-card-light dark:bg-helios-card-dark rounded-2xl shadow-2xl border border-rose-500/30 overflow-hidden">
-            <div className="px-6 py-4 border-b border-helios-border-light dark:border-helios-border-dark flex items-center justify-between bg-rose-500/5">
+          <div className="w-full max-w-md bg-card rounded-xl shadow-2xl border border-rose-500/30 overflow-hidden">
+            <div className="px-6 py-4 border-b border-border flex items-center justify-between bg-rose-500/5">
               <div className="flex items-center gap-2">
                 <XCircle className="w-5 h-5 text-rose-500" />
-                <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                <h3 className="text-sm font-bold text-foreground">
                   Reject Batch
                 </h3>
               </div>
@@ -861,7 +861,7 @@ export const ConfirmSchema: React.FC = () => {
                   value={rejectReason}
                   onChange={(e) => setRejectReason(e.target.value)}
                   placeholder="Provide the reason for rejection (e.g., Unreadable header format, corrupted file structure, mismatched organization data)..."
-                  className="w-full p-3 text-xs rounded-xl bg-black/5 dark:bg-white/5 border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-rose-500 resize-none font-sans"
+                  className="w-full p-3 text-xs rounded-xl bg-black/5 dark:bg-white/5 border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-rose-500 resize-none font-sans"
                   required
                   autoFocus
                 />
@@ -878,7 +878,7 @@ export const ConfirmSchema: React.FC = () => {
                   type="button"
                   onClick={() => setIsRejectOpen(false)}
                   disabled={isRejecting}
-                  className="px-4 py-2 text-xs font-semibold rounded-xl border border-helios-border-light dark:border-helios-border-dark text-slate-400 hover:text-slate-200"
+                  className="px-4 py-2 text-xs font-semibold rounded-xl border border-border text-slate-400 hover:text-slate-200"
                 >
                   Cancel
                 </button>

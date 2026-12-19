@@ -87,14 +87,14 @@ export const PipelineSection: React.FC<PipelineSectionProps> = React.memo(({
   return (
     <div
       id={`section-${id}`}
-      className={`rounded-xl overflow-hidden bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-sm transition-all ${headerBorder}`}
+      className={`rounded-xl overflow-hidden bg-card border border-border transition-all ${headerBorder}`}
     >
       {/* Section Header */}
-      <div className="p-4 sm:px-5 sm:py-3.5 border-b border-helios-border-light dark:border-helios-border-dark flex items-center justify-between gap-3 bg-black/[0.01] dark:bg-white/[0.01]">
+      <div className="p-4 sm:px-5 sm:py-3.5 border-b border-border flex items-center justify-between gap-3 bg-black/[0.01] dark:bg-white/[0.01]">
         <div className="flex items-center gap-2.5">
           <div className="flex-shrink-0">{icon}</div>
           <div>
-            <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark flex items-center gap-2">
+            <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
               <span>{title}</span>
               <span
                 className={`text-xs px-2 py-0.5 rounded-full font-mono font-semibold border ${badgeClasses}`}
@@ -103,7 +103,7 @@ export const PipelineSection: React.FC<PipelineSectionProps> = React.memo(({
               </span>
             </h3>
             {subtitle && (
-              <p className="text-[11px] text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-0.5">
+              <p className="text-[11px] text-muted-foreground mt-0.5">
                 {subtitle}
               </p>
             )}
@@ -140,10 +140,10 @@ export const PipelineSection: React.FC<PipelineSectionProps> = React.memo(({
               </div>
             )}
           </div>
-          <h4 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+          <h4 className="text-sm font-bold text-foreground">
             {searchQuery ? `No matching runs in ${title}` : emptyTitle}
           </h4>
-          <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-1 max-w-md mx-auto leading-relaxed">
+          <p className="text-xs text-muted-foreground mt-1 max-w-md mx-auto leading-relaxed">
             {searchQuery
               ? `No runs matched "${searchQuery}" in this section.`
               : emptyDescription}
@@ -153,7 +153,7 @@ export const PipelineSection: React.FC<PipelineSectionProps> = React.memo(({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-helios-border-light dark:border-helios-border-dark bg-black/[0.02] dark:bg-white/[0.02] text-helios-text-secondary-light dark:text-helios-text-secondary-dark uppercase tracking-wider text-[11px]">
+              <tr className="border-b border-border bg-black/[0.02] dark:bg-white/[0.02] text-muted-foreground uppercase tracking-wider text-[11px]">
                 <th className="py-2.5 px-4 font-semibold">Organization</th>
                 <th className="py-2.5 px-4 font-semibold">Source</th>
                 <th className="py-2.5 px-4 font-semibold">Current / Stopped Stage</th>
@@ -162,7 +162,7 @@ export const PipelineSection: React.FC<PipelineSectionProps> = React.memo(({
                 <th className="py-2.5 px-4 font-semibold text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-helios-border-light dark:divide-helios-border-dark">
+            <tbody className="divide-y divide-border">
               {runs
                 .slice((currentPage - 1) * pageSize, currentPage * pageSize)
                 .map((run) => {
@@ -177,8 +177,8 @@ export const PipelineSection: React.FC<PipelineSectionProps> = React.memo(({
                       isFailed ? 'bg-rose-500/[0.02]' : ''
                     }`}
                   >
-                    <td className="py-3 px-4 font-medium text-helios-text-primary-light dark:text-helios-text-primary-dark">
-                      <div className="font-semibold text-xs text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                    <td className="py-3 px-4 font-medium text-foreground">
+                      <div className="font-semibold text-xs text-foreground">
                         {run.tenant || run.tenant_name || `Organization #${run.tenant_id}`}
                       </div>
                       <div className="font-mono text-[10px] text-slate-400 truncate max-w-[150px]">
@@ -220,12 +220,12 @@ export const PipelineSection: React.FC<PipelineSectionProps> = React.memo(({
                     </td>
 
                     <td className="py-3 px-4">
-                      <span className="font-mono text-[11px] text-helios-text-secondary-light dark:text-helios-text-secondary-dark capitalize">
+                      <span className="font-mono text-[11px] text-muted-foreground capitalize">
                         {run.status.replace(/_/g, ' ')}
                       </span>
                     </td>
 
-                    <td className="py-3 px-4 text-helios-text-secondary-light dark:text-helios-text-secondary-dark text-[11px]">
+                    <td className="py-3 px-4 text-muted-foreground text-[11px]">
                       {run.started_at
                         ? new Date(run.started_at).toLocaleString([], {
                             month: 'short',

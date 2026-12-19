@@ -10,10 +10,10 @@ import {
   Cell,
 } from 'recharts';
 import { RevenueByCategoryResponse } from '@/types/dashboard';
-import { useTheme } from '@/hooks/useTheme';
 import { Tag } from 'lucide-react';
 import { formatINR, formatINRCompact, formatCountIN } from '@/utils/currency';
 import { unwrapItems } from '@/utils/unwrapList';
+import { CHART_AXIS_TICK, CHART_SERIES_PALETTE, CHART_TOOLTIP_STYLE } from './chartTheme';
 
 interface CategoryRevenueWidgetProps {
   data: RevenueByCategoryResponse | null;
@@ -21,36 +21,17 @@ interface CategoryRevenueWidgetProps {
   className?: string;
 }
 
-const CATEGORY_COLORS = [
-  '#6366F1', // Indigo
-  '#3B82F6', // Blue
-  '#06B6D4', // Cyan
-  '#10B981', // Emerald
-  '#F59E0B', // Amber
-  '#EC4899', // Pink
-  '#8B5CF6', // Purple
-  '#14B8A6', // Teal
-];
-
 export const CategoryRevenueWidget: React.FC<CategoryRevenueWidgetProps> = React.memo(({
   data,
   isLoading = false,
   className = '',
 }) => {
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
-
-  const gridColor = isDark ? '#262626' : '#E5E7EB';
-  const textColor = isDark ? '#A3A3A3' : '#6B7280';
-  const tooltipBg = isDark ? '#161616' : '#FFFFFF';
-  const tooltipBorder = isDark ? '#262626' : '#E5E7EB';
-
   if (isLoading) {
     return (
-      <div className={`p-6 rounded-card bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark animate-pulse ${className}`}>
-        <div className="h-5 w-48 bg-slate-200 dark:bg-slate-800 rounded mb-2" />
-        <div className="h-3 w-64 bg-slate-200 dark:bg-slate-800 rounded mb-6" />
-        <div className="h-64 w-full bg-slate-100 dark:bg-slate-900 rounded" />
+      <div className={`p-5 rounded-lg bg-card border border-border animate-pulse ${className}`}>
+        <div className="h-4 w-44 bg-secondary rounded-sm mb-2" />
+        <div className="h-3 w-56 bg-secondary/70 rounded-sm mb-5" />
+        <div className="h-64 w-full bg-secondary/50 rounded-md" />
       </div>
     );
   }
@@ -71,32 +52,31 @@ export const CategoryRevenueWidget: React.FC<CategoryRevenueWidgetProps> = React
   );
 
   return (
-    <div className={`p-6 rounded-card bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-sm flex flex-col justify-between ${className}`}>
+    <div className={`bg-card border border-border rounded-lg p-5 flex flex-col justify-between ${className}`}>
       <div>
-        <div className="flex items-center justify-between mb-1">
-          <div className="flex items-center gap-2">
-            <Tag className="w-5 h-5 text-indigo-500" />
-            <h3 className="text-base font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+        <div className="flex items-center justify-between mb-4">
+          <div>
+            <h3 className="text-base font-semibold text-foreground">
               Revenue by Product Category
             </h3>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              Distribution by catalog category
+            </p>
           </div>
           {data?.total_revenue !== undefined && hasData && (
-            <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+            <span className="text-xs font-medium px-2 py-0.5 rounded-sm bg-accent/10 text-accent border border-accent/20 tabular-nums">
               Total: {formatINRCompact(data.total_revenue)}
             </span>
           )}
         </div>
-        <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark mb-4">
-          Net revenue aggregated by catalog category in <code className="font-mono text-helios-accent-blue">gold.fact_orders</code> joined with <code className="font-mono text-helios-accent-blue">dim_product</code>
-        </p>
 
         {!hasData ? (
-          <div className="h-64 flex flex-col items-center justify-center border-2 border-dashed border-helios-border-light dark:border-helios-border-dark rounded-xl text-center p-6">
-            <Tag className="w-8 h-8 text-slate-400 mb-2" />
-            <h4 className="text-xs font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+          <div className="h-64 flex flex-col items-center justify-center border border-dashed border-border rounded-md text-center p-6">
+            <Tag className="w-7 h-7 text-muted-foreground mb-2" />
+            <h4 className="text-sm font-semibold text-foreground">
               No category revenue recorded
             </h4>
-            <p className="text-[11px] text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-1">
+            <p className="text-xs text-muted-foreground mt-1">
               Sales transactions mapped to catalog categories will appear here.
             </p>
           </div>
@@ -106,13 +86,12 @@ export const CategoryRevenueWidget: React.FC<CategoryRevenueWidgetProps> = React
               <BarChart
                 layout="vertical"
                 data={chartItems}
-                margin={{ top: 5, right: 20, left: 10, bottom: 5 }}
+                margin={{ top: 5, right: 16, left: 8, bottom: 5 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke={gridColor} horizontal={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" horizontal={false} />
                 <XAxis
                   type="number"
-                  stroke={textColor}
-                  fontSize={11}
+                  tick={CHART_AXIS_TICK}
                   tickLine={false}
                   axisLine={false}
                   tickFormatter={(v) => formatINRCompact(v)}
@@ -120,29 +99,21 @@ export const CategoryRevenueWidget: React.FC<CategoryRevenueWidgetProps> = React
                 <YAxis
                   type="category"
                   dataKey="name"
-                  stroke={textColor}
-                  fontSize={11}
+                  tick={CHART_AXIS_TICK}
                   tickLine={false}
                   axisLine={false}
                   width={110}
                 />
                 <Tooltip
-                  contentStyle={{
-                    backgroundColor: tooltipBg,
-                    borderColor: tooltipBorder,
-                    borderRadius: '10px',
-                    color: isDark ? '#F5F5F5' : '#111827',
-                    fontSize: '12px',
-                    boxShadow: '0 8px 24px rgba(0,0,0,0.2)',
-                  }}
-                  formatter={(val: any, _name: string, props: any) => [
-                    `${formatINR(Number(val))} (${props.payload.percentage}% • ${formatCountIN(props.payload.orderCount)} orders)`,
-                    props.payload.fullName,
+                  contentStyle={CHART_TOOLTIP_STYLE}
+                  formatter={(val: unknown, _name: string, props: { payload?: { percentage?: number; orderCount?: number; fullName?: string } }) => [
+                    `${formatINR(Number(val))} (${props.payload?.percentage || 0}% • ${formatCountIN(props.payload?.orderCount || 0)} orders)`,
+                    props.payload?.fullName || '',
                   ]}
                 />
-                <Bar dataKey="revenue" radius={[0, 4, 4, 0]}>
+                <Bar dataKey="revenue" radius={[0, 3, 3, 0]}>
                   {chartItems.map((_entry, index) => (
-                    <Cell key={`cell-${index}`} fill={CATEGORY_COLORS[index % CATEGORY_COLORS.length]} />
+                    <Cell key={`cell-${index}`} fill={CHART_SERIES_PALETTE[index % CHART_SERIES_PALETTE.length]} />
                   ))}
                 </Bar>
               </BarChart>
@@ -151,24 +122,23 @@ export const CategoryRevenueWidget: React.FC<CategoryRevenueWidgetProps> = React
         )}
       </div>
 
-      {/* Quick Category Summary Breakdown */}
       {hasData && (
-        <div className="mt-4 pt-3 border-t border-helios-border-light dark:border-helios-border-dark space-y-1.5 text-xs">
+        <div className="mt-4 pt-3 border-t border-border space-y-1.5 text-xs">
           {categories.slice(0, 3).map((item, idx) => (
             <div key={item.category} className="flex items-center justify-between text-[11px]">
               <div className="flex items-center gap-2 truncate">
                 <span
-                  className="w-2.5 h-2.5 rounded-full shrink-0"
-                  style={{ backgroundColor: CATEGORY_COLORS[idx % CATEGORY_COLORS.length] }}
+                  className="w-2 h-2 rounded-full shrink-0"
+                  style={{ backgroundColor: CHART_SERIES_PALETTE[idx % CHART_SERIES_PALETTE.length] }}
                 />
-                <span className="font-medium text-helios-text-primary-light dark:text-helios-text-primary-dark truncate">
+                <span className="font-medium text-foreground truncate">
                   {item.category}
                 </span>
                 <span className="text-slate-400 text-[10px]">
                   ({item.percentage}%)
                 </span>
               </div>
-              <span className="font-mono font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark ml-2">
+              <span className="font-mono font-bold text-foreground ml-2">
                 {formatINR(item.revenue)}
               </span>
             </div>

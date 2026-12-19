@@ -79,7 +79,7 @@ export const AdminHistory: React.FC = () => {
       case 'db_connection':
         return <Database className="w-4 h-4 text-emerald-500" />;
       default:
-        return <UploadCloud className="w-4 h-4 text-helios-accent-blue" />;
+        return <UploadCloud className="w-4 h-4 text-chart-1" />;
     }
   };
 
@@ -95,10 +95,10 @@ export const AdminHistory: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-helios-text-primary-light dark:text-helios-text-primary-dark">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
             System Submission History
           </h1>
-          <p className="text-xs sm:text-sm text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-1">
+          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
             Global audit log of all data transmissions and pipeline executions across all organizations.
           </p>
         </div>
@@ -106,15 +106,15 @@ export const AdminHistory: React.FC = () => {
           type="button"
           onClick={fetchHistory}
           disabled={loading}
-          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors disabled:opacity-50 self-start sm:self-auto shadow-xs"
+          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg bg-card border border-border text-foreground hover:bg-black/5 dark:hover:bg-white/5 transition-colors disabled:opacity-50 self-start sm:self-auto shadow-xs"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-helios-accent-blue' : ''}`} />
+          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-chart-1' : ''}`} />
           <span>Refresh</span>
         </button>
       </div>
 
       {/* Filter Toolbar */}
-      <div className="bg-helios-card-light dark:bg-helios-card-dark p-4 rounded-xl shadow-sm border border-helios-border-light dark:border-helios-border-dark flex flex-col md:flex-row gap-4 justify-between items-center">
+      <div className="bg-card p-4 rounded-xl shadow-sm border border-border flex flex-col md:flex-row gap-4 justify-between items-center">
         <form onSubmit={handleSearchSubmit} className="relative w-full md:w-80">
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
@@ -122,20 +122,20 @@ export const AdminHistory: React.FC = () => {
             placeholder="Search organization name or ID..."
             value={tenantFilter}
             onChange={(e) => setTenantFilter(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 text-xs rounded-lg border border-helios-border-light dark:border-helios-border-dark bg-helios-bg-light dark:bg-helios-bg-dark text-helios-text-primary-light dark:text-helios-text-primary-dark placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+            className="w-full pl-9 pr-4 py-2 text-xs rounded-lg border border-border bg-background text-foreground placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-ring/20"
           />
         </form>
 
         <div className="flex flex-wrap items-center gap-3 w-full md:w-auto justify-between md:justify-end">
           <div className="flex items-center gap-2">
             <Filter className="w-4 h-4 text-slate-400" />
-            <span className="text-xs font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark uppercase tracking-wider">
+            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
               Status:
             </span>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-3 py-1.5 text-xs rounded-lg border border-helios-border-light dark:border-helios-border-dark bg-helios-bg-light dark:bg-helios-bg-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+              className="px-3 py-1.5 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
             >
               <option value="all">All Statuses</option>
               <option value="success">Success</option>
@@ -164,12 +164,12 @@ export const AdminHistory: React.FC = () => {
       )}
 
       {/* Table Container */}
-      <div className="bg-helios-card-light dark:bg-helios-card-dark rounded-xl shadow-sm border border-helios-border-light dark:border-helios-border-dark overflow-hidden">
+      <div className="bg-card rounded-xl shadow-sm border border-border overflow-hidden">
         {loading ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[920px]">
               <thead>
-                <tr className="border-b border-helios-border-light dark:border-helios-border-dark bg-black/[0.02] dark:bg-white/[0.02] text-xs uppercase tracking-wider text-helios-text-secondary-light dark:text-helios-text-secondary-dark font-semibold">
+                <tr className="border-b border-border bg-black/[0.02] dark:bg-white/[0.02] text-xs uppercase tracking-wider text-muted-foreground font-semibold">
                   <th className="py-3.5 px-6">Organization</th>
                   <th className="py-3.5 px-6">Source</th>
                   <th className="py-3.5 px-6">Stage</th>
@@ -179,7 +179,7 @@ export const AdminHistory: React.FC = () => {
                   <th className="py-3.5 px-6 text-right">Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-helios-border-light dark:divide-helios-border-dark">
+              <tbody className="divide-y divide-border">
                 {[1, 2, 3, 4, 5].map((i) => (
                   <tr key={i} className="animate-pulse">
                     <td className="py-4 px-6">
@@ -211,13 +211,13 @@ export const AdminHistory: React.FC = () => {
           </div>
         ) : history.length === 0 ? (
           <div className="p-16 text-center">
-            <div className="w-12 h-12 rounded-2xl bg-black/5 dark:bg-white/5 flex items-center justify-center mx-auto mb-3 text-slate-400">
+            <div className="w-12 h-12 rounded-xl bg-black/5 dark:bg-white/5 flex items-center justify-center mx-auto mb-3 text-slate-400">
               <Inbox className="w-6 h-6" />
             </div>
-            <h3 className="text-base font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+            <h3 className="text-base font-semibold text-foreground">
               No submissions yet
             </h3>
-            <p className="text-sm text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-1 max-w-sm mx-auto">
+            <p className="text-sm text-muted-foreground mt-1 max-w-sm mx-auto">
               Global organization data submissions will appear here.
             </p>
           </div>
@@ -226,7 +226,7 @@ export const AdminHistory: React.FC = () => {
             <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[920px]">
               <thead>
-                <tr className="border-b border-helios-border-light dark:border-helios-border-dark bg-black/[0.02] dark:bg-white/[0.02] text-xs uppercase tracking-wider text-helios-text-secondary-light dark:text-helios-text-secondary-dark font-semibold">
+                <tr className="border-b border-border bg-black/[0.02] dark:bg-white/[0.02] text-xs uppercase tracking-wider text-muted-foreground font-semibold">
                   <th className="py-3.5 px-6">Organization</th>
                   <th className="py-3.5 px-6">Source</th>
                   <th className="py-3.5 px-6">Stage</th>
@@ -236,7 +236,7 @@ export const AdminHistory: React.FC = () => {
                   <th className="py-3.5 px-6 text-right">Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-helios-border-light dark:divide-helios-border-dark text-sm">
+              <tbody className="divide-y divide-border text-sm">
                 {history.map((item) => {
                   const isExpanded = expandedRows.has(item.batch_id);
                   const hasError = Boolean(item.error_message);
@@ -251,19 +251,19 @@ export const AdminHistory: React.FC = () => {
                             : 'hover:bg-black/[0.01] dark:hover:bg-white/[0.01]'
                         }`}
                       >
-                        <td className="py-4 px-6 font-medium text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                        <td className="py-4 px-6 font-medium text-foreground">
                           <div>{item.tenant}</div>
-                          <div className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark font-normal">
+                          <div className="text-xs text-muted-foreground font-normal">
                             Organization #{item.tenant_id}
                           </div>
                         </td>
-                        <td className="py-4 px-6 text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                        <td className="py-4 px-6 text-muted-foreground">
                           <div className="inline-flex items-center gap-1.5 text-xs">
                             {renderSourceIcon(item.source_type)}
                             <span>{formatSourceLabel(item.source_type)}</span>
                           </div>
                         </td>
-                        <td className="py-4 px-6 text-helios-text-secondary-light dark:text-helios-text-secondary-dark font-mono text-xs">
+                        <td className="py-4 px-6 text-muted-foreground font-mono text-xs">
                           {item.stage || '—'}
                         </td>
                         <td className="py-4 px-6">
@@ -279,7 +279,7 @@ export const AdminHistory: React.FC = () => {
                             <span className="text-xs text-slate-400">N/A</span>
                           )}
                         </td>
-                        <td className="py-4 px-6 text-helios-text-secondary-light dark:text-helios-text-secondary-dark text-xs whitespace-nowrap">
+                        <td className="py-4 px-6 text-muted-foreground text-xs whitespace-nowrap">
                           {formatDateTimeIN(item.timestamp)}
                         </td>
                         <td className="py-4 px-6 text-right whitespace-nowrap">
@@ -310,7 +310,7 @@ export const AdminHistory: React.FC = () => {
                                 <AlertCircle className="w-4 h-4 text-rose-500" />
                                 Failure Diagnostics & Error Trace
                               </div>
-                              <pre className="mt-2 p-3 bg-helios-card-light dark:bg-neutral-900 border border-rose-500/20 rounded-lg text-xs font-mono text-rose-700 dark:text-rose-300 whitespace-pre-wrap break-all overflow-x-auto leading-relaxed">
+                              <pre className="mt-2 p-3 bg-card border border-destructive/20 rounded-lg text-xs font-mono text-destructive whitespace-pre-wrap break-all overflow-x-auto leading-relaxed">
                                 {item.error_message}
                               </pre>
                             </div>

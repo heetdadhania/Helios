@@ -24,10 +24,10 @@ const CustomerSegmentWidget = React.lazy(() => import('@/components/dashboard/Cu
 const MonthlyRevenueWidget = React.lazy(() => import('@/components/dashboard/MonthlyRevenueWidget'));
 
 const ChartCardSkeleton: React.FC = () => (
-  <div className="p-6 rounded-card bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark animate-pulse">
-    <div className="h-5 w-48 bg-slate-200 dark:bg-slate-800 rounded mb-2" />
-    <div className="h-3 w-64 bg-slate-200 dark:bg-slate-800 rounded mb-6" />
-    <div className="h-64 w-full bg-slate-100 dark:bg-slate-900 rounded" />
+  <div className="p-5 rounded-lg bg-card border border-border animate-pulse">
+    <div className="h-4 w-44 bg-secondary rounded-sm mb-2" />
+    <div className="h-3 w-60 bg-secondary/70 rounded-sm mb-5" />
+    <div className="h-64 w-full bg-secondary/50 rounded-md" />
   </div>
 );
 
@@ -283,10 +283,10 @@ export const Dashboard: React.FC = () => {
     if (normStatus.includes('fail') || normStatus.includes('error')) {
       return (
         <span
-          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-destructive/10 text-destructive border border-destructive/20"
           title={statusObj.status}
         >
-          <AlertCircle className="w-3.5 h-3.5 text-rose-500" />
+          <AlertCircle className="w-3.5 h-3.5" />
           <span>Status: Action Required — Check file</span>
         </span>
       );
@@ -295,10 +295,10 @@ export const Dashboard: React.FC = () => {
     if (normStatus.includes('process') || normStatus.includes('sync')) {
       return (
         <span
-          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-accent/10 text-accent border border-accent/20"
           title={statusObj.status}
         >
-          <Loader2 className="w-3.5 h-3.5 text-blue-500 animate-spin" />
+          <Loader2 className="w-3.5 h-3.5 animate-spin" />
           <span>Status: Synchronizing Data...</span>
         </span>
       );
@@ -306,10 +306,10 @@ export const Dashboard: React.FC = () => {
 
     return (
       <span
-        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
+        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-success/10 text-success border border-success/20"
         title="All source data is up to date"
       >
-        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+        <span className="w-1.5 h-1.5 rounded-full bg-success" />
         <span>Status: Ready</span>
       </span>
     );
@@ -318,22 +318,22 @@ export const Dashboard: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Top Header & Action Row */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-helios-border-light dark:border-helios-border-dark">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-border">
         <div>
-          <div className="flex items-center gap-2.5">
-            <h1 className="text-xl font-bold tracking-tight text-helios-text-primary-light dark:text-helios-text-primary-dark">
-              Store Performance & Analytics
-            </h1>
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <h2 className="text-2xl font-semibold tracking-tight text-foreground">
+              Store Performance &amp; Analytics
+            </h2>
             {renderSimplifiedStatusBadge()}
           </div>
           <div className="flex items-center gap-2 mt-1 flex-wrap">
-            <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
-              Gold-layer dimensional metrics scoped to <strong>{user?.name || 'Your Store'}</strong>. Updated automatically with live ingestion.
+            <p className="text-xs text-muted-foreground">
+              Gold-layer dimensional metrics scoped to <strong className="text-foreground font-medium">{user?.name || 'Your Store'}</strong>. Updated automatically with live ingestion.
             </p>
             {formattedDataAsOf && (
               <>
-                <span className="text-slate-400 dark:text-slate-600 text-xs">•</span>
-                <span className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark font-medium">
+                <span className="text-muted-foreground text-xs">•</span>
+                <span className="text-xs text-muted-foreground font-medium">
                   Data as of {formattedDataAsOf}
                 </span>
               </>
@@ -342,15 +342,15 @@ export const Dashboard: React.FC = () => {
         </div>
 
         {/* Action Controls: Refresh + Export */}
-        <div className="flex items-center gap-2.5 self-start md:self-auto">
+        <div className="flex items-center gap-2 self-start md:self-auto">
           <button
             type="button"
             onClick={() => loadDashboardData(days, true)}
             disabled={isAnyLoading || isRefreshing}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors disabled:opacity-50"
+            className="h-8 inline-flex items-center gap-1.5 px-3 text-xs font-medium rounded-md bg-card border border-border text-foreground hover:bg-secondary transition-colors disabled:opacity-50"
             title="Refresh dashboard metrics"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-helios-accent-blue' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-accent' : ''}`} />
             <span>{isRefreshing ? 'Syncing...' : 'Refresh'}</span>
           </button>
 
@@ -361,14 +361,15 @@ export const Dashboard: React.FC = () => {
 
       {/* Global Error Banner */}
       {error && (
-        <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-700 dark:text-rose-300 text-xs flex items-center justify-between">
+        <div className="p-3.5 rounded-lg bg-destructive/10 border border-destructive/30 text-destructive text-xs flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-rose-500 flex-shrink-0" />
+            <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
           </div>
           <button
+            type="button"
             onClick={() => loadDashboardData(days, false)}
-            className="font-bold underline ml-4 hover:opacity-80"
+            className="font-semibold underline ml-4 hover:opacity-80"
           >
             Retry
           </button>
@@ -377,19 +378,19 @@ export const Dashboard: React.FC = () => {
 
       {/* Empty State Banner (if data_as_of is null or tenant has no data) */}
       {!isAnyLoading && (dataAsOf === null || !hasAnyData) && (
-        <div className="p-8 rounded-2xl border-2 border-dashed border-helios-border-light dark:border-helios-border-dark bg-helios-card-light dark:bg-helios-card-dark text-center space-y-4 shadow-sm animate-fadeIn">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-helios-accent-blue/10 flex items-center justify-center text-helios-accent-blue">
-            <Database className="w-7 h-7" />
+        <div className="p-8 rounded-lg border border-dashed border-border bg-card text-center space-y-3">
+          <div className="w-11 h-11 mx-auto rounded-lg bg-accent/10 flex items-center justify-center text-accent">
+            <Database className="w-5 h-5" />
           </div>
           <div className="max-w-md mx-auto">
-            <h3 className="text-base font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+            <h3 className="text-sm font-semibold text-foreground">
               No data yet for this organization.
             </h3>
-            <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-1.5 leading-relaxed">
+            <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
               Your organization does not have any processed sales or order records yet. Your assigned operations team will upload and process data batches for you.
             </p>
           </div>
-          <div className="pt-2 flex justify-center">
+          <div className="pt-1 flex justify-center">
             <ContactSupportButton variant="button" />
           </div>
         </div>

@@ -97,7 +97,7 @@ export const FlagForAdminButton: React.FC<FlagForAdminButtonProps> = ({
           <button
             type="button"
             onClick={handleOpen}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-md border border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 transition-colors shadow-xs ${className}`}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md border border-destructive/30 bg-destructive/10 text-destructive hover:bg-destructive/20 transition-colors ${className}`}
             title="Escalate issue directly to an Administrator"
           >
             <Flag className="w-3 h-3 text-rose-500 fill-current" />
@@ -121,7 +121,7 @@ export const FlagForAdminButton: React.FC<FlagForAdminButtonProps> = ({
           <button
             type="button"
             onClick={handleOpen}
-            className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-bold rounded-lg border border-helios-border-light dark:border-helios-border-dark bg-white dark:bg-neutral-800 text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 transition shadow-xs ${className}`}
+            className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg border border-border bg-secondary text-destructive hover:bg-destructive/10 transition-colors ${className}`}
             title="Escalate issue directly to an Administrator"
           >
             <Flag className="w-3.5 h-3.5 text-rose-500 fill-current" />
@@ -134,7 +134,7 @@ export const FlagForAdminButton: React.FC<FlagForAdminButtonProps> = ({
           <button
             type="button"
             onClick={handleOpen}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-lg border border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 transition shadow-xs ${className}`}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-destructive/40 bg-destructive/10 text-destructive hover:bg-destructive/20 transition-colors ${className}`}
             title="Escalate issue directly to an Administrator"
           >
             <AlertTriangle className="w-3.5 h-3.5 text-rose-500" />
@@ -151,15 +151,15 @@ export const FlagForAdminButton: React.FC<FlagForAdminButtonProps> = ({
       {/* Escalation Modal Dialog */}
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="w-full max-w-lg bg-white dark:bg-neutral-900 rounded-2xl shadow-2xl border border-rose-500/30 overflow-hidden animate-in zoom-in-95 duration-150">
+          <div className="w-full max-w-lg bg-card rounded-xl border border-destructive/30 overflow-hidden animate-in fade-in duration-200">
             {/* Modal Header */}
-            <div className="px-6 py-4 border-b border-helios-border-light dark:border-helios-border-dark flex items-center justify-between bg-rose-500/5">
+            <div className="px-6 py-4 border-b border-border flex items-center justify-between bg-rose-500/5">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-lg bg-rose-500/10 flex items-center justify-center text-rose-500">
                   <ShieldAlert className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                  <h3 className="text-sm font-bold text-foreground">
                     Flag for Admin Escalation
                   </h3>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -181,7 +181,7 @@ export const FlagForAdminButton: React.FC<FlagForAdminButtonProps> = ({
             {/* Context Badge Row */}
             <div className="px-6 pt-4 pb-1 flex flex-wrap items-center gap-2 text-xs">
               <span className="font-semibold text-slate-500 dark:text-slate-400">Target Context:</span>
-              <span className="font-semibold px-2 py-0.5 rounded bg-black/5 dark:bg-white/5 text-helios-text-primary-light dark:text-helios-text-primary-dark">
+              <span className="font-semibold px-2 py-0.5 rounded bg-black/5 dark:bg-white/5 text-foreground">
                 {tenantName || `Organization #${tenantId}`}
               </span>
               {batchId && (
@@ -196,7 +196,7 @@ export const FlagForAdminButton: React.FC<FlagForAdminButtonProps> = ({
               <div>
                 <label
                   htmlFor="admin-flag-reason"
-                  className="block text-xs font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark mb-1.5"
+                  className="block text-xs font-semibold text-foreground mb-1.5"
                 >
                   Escalation Reason & Notes *
                 </label>
@@ -206,7 +206,7 @@ export const FlagForAdminButton: React.FC<FlagForAdminButtonProps> = ({
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Detail the issue requiring Admin intervention (e.g. unknown data format, unresolvable quality rejections, upstream API failure, Databricks cluster timeout)..."
-                  className="w-full text-xs p-3 rounded-xl border border-helios-border-light dark:border-helios-border-dark bg-white dark:bg-neutral-800 text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-2 focus:ring-rose-500 resize-none font-sans"
+                  className="w-full text-xs p-3 rounded-xl border border-border bg-white dark:bg-neutral-800 text-foreground focus:outline-none focus:ring-2 focus:ring-rose-500 resize-none font-sans"
                   required
                   autoFocus
                 />
@@ -229,14 +229,14 @@ export const FlagForAdminButton: React.FC<FlagForAdminButtonProps> = ({
                   type="button"
                   onClick={handleClose}
                   disabled={sending}
-                  className="px-4 py-2 text-xs font-semibold rounded-lg border border-helios-border-light dark:border-helios-border-dark text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 transition"
+                  className="px-4 py-2 text-xs font-semibold rounded-lg border border-border text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 transition"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={sending || !message.trim()}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-lg text-white bg-rose-600 hover:bg-rose-700 disabled:opacity-50 transition shadow-sm"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg bg-destructive text-destructive-foreground hover:bg-destructive/90 disabled:opacity-50 transition-colors"
                 >
                   {sending ? (
                     <>
@@ -258,7 +258,7 @@ export const FlagForAdminButton: React.FC<FlagForAdminButtonProps> = ({
 
       {/* Confirmation Toast */}
       {toast.show && (
-        <div className="fixed bottom-6 right-6 z-50 p-4 rounded-xl bg-slate-900 dark:bg-neutral-800 text-white shadow-xl border border-slate-700 dark:border-neutral-700 flex items-center gap-2.5 text-xs font-semibold animate-in fade-in slide-in-from-bottom-2 duration-200">
+        <div className="fixed bottom-6 right-6 z-50 p-4 rounded-xl bg-card text-foreground border border-border flex items-center gap-2.5 text-xs font-medium animate-in fade-in slide-in-from-bottom-4 duration-200">
           <CheckCircle2 className="w-4 h-4 text-emerald-400 dark:text-emerald-400 shrink-0" />
           <span>{toast.text}</span>
         </div>

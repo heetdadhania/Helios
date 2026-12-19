@@ -13,9 +13,9 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ allowedRoles }) 
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-helios-bg-light dark:bg-helios-bg-dark">
-        <div className="w-8 h-8 rounded-full border-2 border-helios-accent-blue border-t-transparent animate-spin mb-3" />
-        <span className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-background">
+        <div className="w-8 h-8 rounded-full border-2 border-accent border-t-transparent animate-spin mb-3" />
+        <span className="text-xs text-muted-foreground">
           Validating session...
         </span>
       </div>

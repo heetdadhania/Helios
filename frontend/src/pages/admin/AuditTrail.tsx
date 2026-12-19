@@ -148,12 +148,12 @@ export const AuditTrail: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <Shield className="w-6 h-6 text-helios-accent-blue" />
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-helios-text-primary-light dark:text-helios-text-primary-dark">
+            <Shield className="w-6 h-6 text-chart-1" />
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
               System Audit Trail
             </h1>
           </div>
-          <p className="text-xs sm:text-sm text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-1">
+          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
             Immutable administrative and operational audit records across authentication, organizations, workflows, and pipelines.
           </p>
         </div>
@@ -163,17 +163,17 @@ export const AuditTrail: React.FC = () => {
             type="button"
             onClick={handleExport}
             disabled={isExporting}
-            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors disabled:opacity-50 shadow-xs"
+            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg bg-card border border-border text-foreground hover:bg-black/5 dark:hover:bg-white/5 transition-colors disabled:opacity-50 shadow-xs"
             title="Download unified system audit and event log CSV"
           >
-            <Download className="w-3.5 h-3.5 text-helios-accent-blue" />
+            <Download className="w-3.5 h-3.5 text-chart-1" />
             <span>{isExporting ? 'Exporting...' : 'Export Audit Log'}</span>
           </button>
           <button
             type="button"
             onClick={refetch}
             disabled={isLoading}
-            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors disabled:opacity-50 shadow-xs"
+            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg bg-card border border-border text-foreground hover:bg-black/5 dark:hover:bg-white/5 transition-colors disabled:opacity-50 shadow-xs"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -188,7 +188,7 @@ export const AuditTrail: React.FC = () => {
       )}
 
       {/* Filter Controls Bar */}
-      <div className="p-4 rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+      <div className="p-4 rounded-xl bg-card border border-border shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
         {/* Date Range Start */}
         <div>
           <label className="block text-[11px] font-medium text-slate-500 mb-1">Start Date</label>
@@ -198,7 +198,7 @@ export const AuditTrail: React.FC = () => {
               type="date"
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-black/[0.02] dark:bg-white/[0.02] border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-black/[0.02] dark:bg-white/[0.02] border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
             />
           </div>
         </div>
@@ -212,7 +212,7 @@ export const AuditTrail: React.FC = () => {
               type="date"
               value={endDate}
               onChange={(e) => setEndDate(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-black/[0.02] dark:bg-white/[0.02] border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-black/[0.02] dark:bg-white/[0.02] border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
             />
           </div>
         </div>
@@ -227,7 +227,7 @@ export const AuditTrail: React.FC = () => {
               placeholder="Filter by actor..."
               value={actorQuery}
               onChange={(e) => setActorQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-black/[0.02] dark:bg-white/[0.02] border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-black/[0.02] dark:bg-white/[0.02] border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
             />
           </div>
         </div>
@@ -240,7 +240,7 @@ export const AuditTrail: React.FC = () => {
             <select
               value={actionFilter}
               onChange={(e) => setActionFilter(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-black/[0.02] dark:bg-white/[0.02] border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-black/[0.02] dark:bg-white/[0.02] border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
             >
               <option value="all">All Actions</option>
               <option value="upload">Upload</option>
@@ -275,7 +275,7 @@ export const AuditTrail: React.FC = () => {
             <select
               value={organizationFilter}
               onChange={(e) => setOrganizationFilter(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-black/[0.02] dark:bg-white/[0.02] border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-black/[0.02] dark:bg-white/[0.02] border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
             >
               <option value="all">All Organizations</option>
               {tenants.map((t) => (
@@ -291,13 +291,13 @@ export const AuditTrail: React.FC = () => {
       {/* Audit Meta & Sort Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
         <div className="text-xs text-slate-500">
-          Total: <span className="font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark">{total}</span> immutable audit events
+          Total: <span className="font-semibold text-foreground">{total}</span> immutable audit events
         </div>
         <SortControl options={AUDIT_SORT_OPTIONS} defaultSortOrder="desc" />
       </div>
 
       {/* Main Table Container */}
-      <div className="rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-sm overflow-hidden">
+      <div className="rounded-xl bg-card border border-border shadow-sm overflow-hidden">
         {isLoading ? (
           <div className="p-8 space-y-4 animate-pulse">
             <div className="h-5 w-48 bg-slate-200 dark:bg-slate-800 rounded" />
@@ -310,14 +310,14 @@ export const AuditTrail: React.FC = () => {
             <div className="w-12 h-12 mx-auto rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center">
               <AlertTriangle className="w-6 h-6" />
             </div>
-            <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+            <h3 className="text-sm font-bold text-foreground">
               Failed to Load Audit Trail
             </h3>
             <p className="text-xs text-rose-600 dark:text-rose-400 max-w-sm mx-auto">{error}</p>
             <button
               type="button"
               onClick={refetch}
-              className="px-4 py-2 text-xs font-semibold rounded-control bg-helios-accent-blue text-white hover:bg-blue-600 transition-colors"
+              className="px-4 py-2 text-xs font-semibold rounded-lg bg-accent text-accent-foreground hover:opacity-90 transition-colors"
             >
               Retry
             </button>
@@ -327,10 +327,10 @@ export const AuditTrail: React.FC = () => {
             <div className="w-12 h-12 mx-auto rounded-xl bg-slate-500/10 text-slate-400 flex items-center justify-center">
               <Shield className="w-6 h-6" />
             </div>
-            <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+            <h3 className="text-sm font-bold text-foreground">
               No Audit Records Found
             </h3>
-            <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark max-w-sm mx-auto">
+            <p className="text-xs text-muted-foreground max-w-sm mx-auto">
               No security or operational events match the selected criteria.
             </p>
           </div>
@@ -339,7 +339,7 @@ export const AuditTrail: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-helios-border-light dark:border-helios-border-dark text-slate-400 bg-black/[0.02] dark:bg-white/[0.02]">
+                  <tr className="border-b border-border text-slate-400 bg-black/[0.02] dark:bg-white/[0.02]">
                     <th className="py-3 px-4 font-semibold">Timestamp</th>
                     <th className="py-3 px-4 font-semibold">Actor</th>
                     <th className="py-3 px-4 font-semibold">Action</th>
@@ -349,7 +349,7 @@ export const AuditTrail: React.FC = () => {
                     <th className="py-3 px-4 font-semibold text-right">Details</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-helios-border-light dark:divide-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                <tbody className="divide-y divide-border text-foreground">
                   {auditLogs.map((item) => (
                     <tr
                       key={item.audit_id}
@@ -399,7 +399,7 @@ export const AuditTrail: React.FC = () => {
                       {/* Batch ID */}
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         {item.batch_id ? (
-                          <span className="font-mono text-[11px] text-helios-accent-blue truncate max-w-[120px] inline-block" title={item.batch_id}>
+                          <span className="font-mono text-[11px] text-chart-1 truncate max-w-[120px] inline-block" title={item.batch_id}>
                             {item.batch_id.slice(0, 8)}...
                           </span>
                         ) : (
@@ -420,7 +420,7 @@ export const AuditTrail: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setSelectedAuditItem(item)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-black/5 dark:bg-white/5 border border-helios-border-light dark:border-helios-border-dark text-helios-accent-blue hover:bg-black/10 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-black/5 dark:bg-white/5 border border-border text-chart-1 hover:bg-black/10 dark:hover:bg-white/10 transition-colors cursor-pointer"
                           >
                             <FileText className="w-3 h-3" />
                             <span>Payload</span>
@@ -448,11 +448,11 @@ export const AuditTrail: React.FC = () => {
       {/* Structured Details JSON Inspection Modal */}
       {selectedAuditItem && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-helios-border-light dark:border-helios-border-dark pb-3">
+          <div className="bg-card border border-border rounded-xl max-w-xl w-full p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-border pb-3">
               <div className="flex items-center gap-2">
-                <FileText className="w-5 h-5 text-helios-accent-blue" />
-                <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                <FileText className="w-5 h-5 text-chart-1" />
+                <h3 className="text-sm font-bold text-foreground">
                   Audit Event Details #{selectedAuditItem.audit_id}
                 </h3>
               </div>
@@ -466,7 +466,7 @@ export const AuditTrail: React.FC = () => {
             </div>
 
             <div className="space-y-2 text-xs">
-              <div className="grid grid-cols-2 gap-2 p-3 bg-black/[0.02] dark:bg-white/[0.02] rounded-xl border border-helios-border-light dark:border-helios-border-dark font-mono text-[11px]">
+              <div className="grid grid-cols-2 gap-2 p-3 bg-black/[0.02] dark:bg-white/[0.02] rounded-xl border border-border font-mono text-[11px]">
                 <div>
                   <span className="text-slate-400">Action: </span>
                   <span className="font-semibold">{selectedAuditItem.action}</span>
@@ -486,7 +486,7 @@ export const AuditTrail: React.FC = () => {
                 {selectedAuditItem.batch_id && (
                   <div className="col-span-2">
                     <span className="text-slate-400">Batch ID: </span>
-                    <span className="text-helios-accent-blue">{selectedAuditItem.batch_id}</span>
+                    <span className="text-chart-1">{selectedAuditItem.batch_id}</span>
                   </div>
                 )}
                 {selectedAuditItem.reason && (
@@ -504,13 +504,13 @@ export const AuditTrail: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleCopyJson(selectedAuditItem.details_json || '')}
-                      className="inline-flex items-center gap-1 text-[11px] text-helios-accent-blue hover:underline"
+                      className="inline-flex items-center gap-1 text-[11px] text-chart-1 hover:underline"
                     >
                       {copied ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
                       <span>{copied ? 'Copied' : 'Copy JSON'}</span>
                     </button>
                   </div>
-                  <pre className="p-3 bg-black/5 dark:bg-white/5 rounded-xl border border-helios-border-light dark:border-helios-border-dark font-mono text-[11px] text-slate-800 dark:text-slate-200 overflow-x-auto max-h-60">
+                  <pre className="p-3 bg-black/5 dark:bg-white/5 rounded-xl border border-border font-mono text-[11px] text-slate-800 dark:text-slate-200 overflow-x-auto max-h-60">
                     {(() => {
                       try {
                         return JSON.stringify(JSON.parse(selectedAuditItem.details_json), null, 2);
@@ -527,7 +527,7 @@ export const AuditTrail: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSelectedAuditItem(null)}
-                className="px-4 py-2 text-xs font-semibold rounded-lg bg-black/5 dark:bg-white/5 border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark hover:bg-black/10 dark:hover:bg-white/10 transition-colors"
+                className="px-4 py-2 text-xs font-semibold rounded-lg bg-black/5 dark:bg-white/5 border border-border text-foreground hover:bg-black/10 dark:hover:bg-white/10 transition-colors"
               >
                 Close
               </button>

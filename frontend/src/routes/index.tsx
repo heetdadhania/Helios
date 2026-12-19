@@ -38,8 +38,8 @@ const ChangePassword = lazy(() => import('@/pages/auth/ChangePassword').then((m)
 const Profile = lazy(() => import('@/pages/profile/Profile').then((m) => ({ default: m.Profile })));
 
 const RouteLoadingIndicator: React.FC = () => (
-  <div className="min-h-[50vh] flex flex-col items-center justify-center p-8 text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
-    <Loader2 className="w-8 h-8 animate-spin text-helios-accent-blue mb-3" />
+  <div className="min-h-[50vh] flex flex-col items-center justify-center p-8 text-muted-foreground">
+    <Loader2 className="w-8 h-8 animate-spin text-accent mb-3" />
     <span className="text-xs font-medium">Loading view...</span>
   </div>
 );

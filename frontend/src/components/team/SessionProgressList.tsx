@@ -43,24 +43,24 @@ export const SessionProgressList: React.FC<SessionProgressListProps> = ({
 }) => {
   return (
     <div
-      className={`rounded-card bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark p-5 shadow-sm space-y-4 ${className}`}
+      className={`rounded-xl bg-card border border-border p-5 space-y-4 ${className}`}
     >
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-helios-border-light dark:border-helios-border-dark">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-helios-accent-teal/10 flex items-center justify-center text-helios-accent-teal">
+          <div className="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center text-accent">
             <Layers className="w-4 h-4" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-helios-text-primary-light dark:text-helios-text-primary-dark">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
                 {title}
               </h3>
-              <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-helios-accent-teal/10 text-helios-accent-teal border border-helios-accent-teal/20">
+              <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-accent/10 text-accent border border-accent/20">
                 {items.length} {items.length === 1 ? 'batch' : 'batches'}
               </span>
             </div>
-            <p className="text-[11px] text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+            <p className="text-[11px] text-muted-foreground">
               {description}
             </p>
           </div>
@@ -83,7 +83,7 @@ export const SessionProgressList: React.FC<SessionProgressListProps> = ({
               type="button"
               id="bulk-entry-done-btn"
               onClick={onDone}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control text-xs font-bold bg-helios-accent-blue hover:bg-blue-600 text-white shadow-sm transition-all hover:translate-x-0.5"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-accent hover:bg-accent/90 text-accent-foreground transition-all hover:translate-x-0.5"
             >
               <span>{doneButtonLabel}</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -94,12 +94,12 @@ export const SessionProgressList: React.FC<SessionProgressListProps> = ({
 
       {/* Item List or Empty State */}
       {items.length === 0 ? (
-        <div className="text-center py-7 px-4 border border-dashed border-helios-border-light dark:border-helios-border-dark rounded-control">
+        <div className="text-center py-7 px-4 border border-dashed border-border rounded-lg">
           <Clock className="w-8 h-8 text-slate-400 dark:text-slate-600 mx-auto mb-2 opacity-60" />
-          <p className="text-xs font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+          <p className="text-xs font-semibold text-foreground">
             No submissions in this session yet
           </p>
-          <p className="text-[11px] text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-1 max-w-sm mx-auto">
+          <p className="text-[11px] text-muted-foreground mt-1 max-w-sm mx-auto">
             Select an organization and submit ingestion above. Each completed submission will register
             here while resetting the form for the next organization.
           </p>
@@ -109,7 +109,7 @@ export const SessionProgressList: React.FC<SessionProgressListProps> = ({
           {items.map((item, idx) => (
             <div
               key={item.id || idx}
-              className="p-3 rounded-control bg-white dark:bg-neutral-900 border border-helios-border-light dark:border-helios-border-dark flex items-start justify-between gap-3 text-xs transition-colors hover:border-helios-accent-teal/40"
+              className="p-3 rounded-lg bg-background border border-border flex items-start justify-between gap-3 text-xs transition-colors hover:border-accent/50"
             >
               <div className="flex items-start gap-2.5 min-w-0">
                 <div className="w-6 h-6 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
@@ -117,7 +117,7 @@ export const SessionProgressList: React.FC<SessionProgressListProps> = ({
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark truncate">
+                    <span className="font-bold text-foreground truncate">
                       {item.tenantName}
                     </span>
                     {item.tenantId && (
@@ -127,7 +127,7 @@ export const SessionProgressList: React.FC<SessionProgressListProps> = ({
                     )}
                   </div>
                   {item.details && (
-                    <div className="text-[11px] text-helios-text-secondary-light dark:text-helios-text-secondary-dark truncate mt-0.5 flex items-center gap-1">
+                    <div className="text-[11px] text-muted-foreground truncate mt-0.5 flex items-center gap-1">
                       {item.type === 'database' ? (
                         <Database className="w-3 h-3 text-blue-500 shrink-0" />
                       ) : (
@@ -160,16 +160,16 @@ export const SessionProgressList: React.FC<SessionProgressListProps> = ({
 
       {/* Footer Guidance */}
       {items.length > 0 && (
-        <div className="pt-2 border-t border-helios-border-light dark:border-helios-border-dark flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+        <div className="pt-2 border-t border-border flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
           <span className="flex items-center gap-1">
-            <Sparkles className="w-3 h-3 text-helios-accent-teal shrink-0" />
+            <Sparkles className="w-3 h-3 text-accent shrink-0" />
             <span>Ready for the next organization submission.</span>
           </span>
           {onDone && (
             <button
               type="button"
               onClick={onDone}
-              className="text-xs font-semibold text-helios-accent-blue hover:underline"
+              className="text-xs font-semibold text-accent hover:text-accent/80 hover:underline"
             >
               Finish Session →
             </button>

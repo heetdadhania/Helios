@@ -297,17 +297,17 @@ export const TeamMembers: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-helios-border-light dark:border-helios-border-dark">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-border">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-xl font-bold tracking-tight text-helios-text-primary-light dark:text-helios-text-primary-dark">
+            <h1 className="text-xl font-bold tracking-tight text-foreground">
               Helios Operations Team & Roles
             </h1>
             <span className="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide uppercase bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
               Admin Exclusive
             </span>
           </div>
-          <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-0.5">
+          <p className="text-xs text-muted-foreground mt-0.5">
             Register team accounts, generate temporary credentials, and configure organization assignments.
           </p>
         </div>
@@ -317,9 +317,9 @@ export const TeamMembers: React.FC = () => {
             type="button"
             onClick={loadData}
             disabled={isLoading}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-card border border-border text-foreground hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-helios-accent-blue' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-chart-1' : ''}`} />
             <span>Refresh</span>
           </button>
 
@@ -327,7 +327,7 @@ export const TeamMembers: React.FC = () => {
           <button
             type="button"
             onClick={handleOpenAddModal}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold rounded-xl bg-helios-accent-blue hover:bg-blue-600 text-white shadow-sm transition-all"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold rounded-xl bg-accent hover:opacity-90 text-accent-foreground shadow-sm transition-all"
           >
             <UserPlus className="w-4 h-4" />
             <span>Add Team Member</span>
@@ -344,19 +344,19 @@ export const TeamMembers: React.FC = () => {
             placeholder="Search by name, email, phone, badge, or role..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+            className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-card border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
           />
         </div>
         <div className="flex items-center gap-3">
           <SortControl options={TEAM_MEMBER_SORT_OPTIONS} />
           <div className="text-xs text-slate-400 whitespace-nowrap">
-            Total: <span className="font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark">{searchQuery ? filteredMembers.length : total}</span> staff
+            Total: <span className="font-semibold text-foreground">{searchQuery ? filteredMembers.length : total}</span> staff
           </div>
         </div>
       </div>
 
       {/* Team Table */}
-      <div className="rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-sm overflow-hidden">
+      <div className="rounded-xl bg-card border border-border shadow-sm overflow-hidden">
         {isLoading ? (
           <div className="p-8 space-y-4 animate-pulse">
             <div className="h-5 w-48 bg-slate-200 dark:bg-slate-800 rounded" />
@@ -368,7 +368,7 @@ export const TeamMembers: React.FC = () => {
             <div className="w-12 h-12 mx-auto rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center">
               <AlertCircle className="w-6 h-6" />
             </div>
-            <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+            <h3 className="text-sm font-bold text-foreground">
               Failed to Load Team Members
             </h3>
             <p className="text-xs text-rose-600 dark:text-rose-400 max-w-sm mx-auto">
@@ -377,7 +377,7 @@ export const TeamMembers: React.FC = () => {
             <button
               type="button"
               onClick={loadData}
-              className="px-4 py-2 text-xs font-semibold rounded-control bg-helios-accent-blue text-white hover:bg-blue-600 transition-colors"
+              className="px-4 py-2 text-xs font-semibold rounded-lg bg-accent text-accent-foreground hover:opacity-90 transition-colors"
             >
               Retry
             </button>
@@ -387,10 +387,10 @@ export const TeamMembers: React.FC = () => {
             <div className="w-12 h-12 mx-auto rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center">
               <Users className="w-6 h-6" />
             </div>
-            <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+            <h3 className="text-sm font-bold text-foreground">
               No Team Members Found
             </h3>
-            <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark max-w-sm mx-auto">
+            <p className="text-xs text-muted-foreground max-w-sm mx-auto">
               Add operations team accounts to delegate data ingestion review and pipeline monitoring.
             </p>
           </div>
@@ -398,7 +398,7 @@ export const TeamMembers: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-helios-border-light dark:border-helios-border-dark text-slate-400 bg-black/[0.02] dark:bg-white/[0.02]">
+                <tr className="border-b border-border text-slate-400 bg-black/[0.02] dark:bg-white/[0.02]">
                   <th className="py-3 px-4 font-semibold">User Details</th>
                   <th className="py-3 px-4 font-semibold">Role & Title</th>
                   <th className="py-3 px-4 font-semibold">Assigned Organizations Scope</th>
@@ -406,7 +406,7 @@ export const TeamMembers: React.FC = () => {
                   <th className="py-3 px-4 font-semibold text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-helios-border-light dark:divide-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark">
+              <tbody className="divide-y divide-border text-foreground">
                 {filteredMembers.map((member) => {
                   const assignedList = member.tenant_ids || member.assigned_tenants || [];
                   const isTogglingThis = String(togglingUserId) === String(member.user_id);
@@ -416,14 +416,14 @@ export const TeamMembers: React.FC = () => {
                       {/* User Info */}
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-helios-accent-blue to-helios-accent-teal text-white flex items-center justify-center font-bold text-xs shrink-0">
+                          <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-chart-1 to-accent text-white flex items-center justify-center font-bold text-xs shrink-0">
                             {member.name.substring(0, 2).toUpperCase()}
                           </div>
                           <div>
                             <div className="font-bold flex items-center gap-1.5">
                               <span>{member.name}</span>
                               {member.staff_id && (
-                                <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-black/5 dark:bg-white/5 text-slate-400 border border-helios-border-light dark:border-helios-border-dark">
+                                <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-black/5 dark:bg-white/5 text-slate-400 border border-border">
                                   {member.staff_id}
                                 </span>
                               )}
@@ -465,7 +465,7 @@ export const TeamMembers: React.FC = () => {
                       {/* Assigned Organizations */}
                       <td className="py-3.5 px-4">
                         {member.role === 'admin' ? (
-                          <span className="text-[11px] font-semibold text-helios-accent-teal">
+                          <span className="text-[11px] font-semibold text-accent">
                             All Organizations (Unrestricted Access)
                           </span>
                         ) : assignedList.length > 0 ? (
@@ -473,7 +473,7 @@ export const TeamMembers: React.FC = () => {
                             {assignedList.map((tId) => (
                               <span
                                 key={String(tId)}
-                                className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-black/5 dark:bg-white/5 border border-helios-border-light dark:border-helios-border-dark text-slate-300"
+                                className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-black/5 dark:bg-white/5 border border-border text-slate-300"
                               >
                                 {getTenantName(tId)}
                               </span>
@@ -509,10 +509,10 @@ export const TeamMembers: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => handleOpenEditAssignments(member)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-card border border-border text-foreground hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
                               title="Edit Assigned Organizations"
                             >
-                              <Edit2 className="w-3 h-3 text-helios-accent-blue" />
+                              <Edit2 className="w-3 h-3 text-chart-1" />
                               <span>Assignments</span>
                             </button>
                           )}
@@ -555,7 +555,7 @@ export const TeamMembers: React.FC = () => {
 
         {/* Pagination */}
         {!isLoading && total > 0 && (
-          <div className="p-4 border-t border-helios-border-light dark:border-helios-border-dark flex items-center justify-between">
+          <div className="p-4 border-t border-border flex items-center justify-between">
             <Pagination
               currentPage={currentPage}
               totalItems={total}
@@ -571,18 +571,18 @@ export const TeamMembers: React.FC = () => {
       {/* ========================================================================= */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-          <div className="w-full max-w-xl max-h-[90vh] overflow-y-auto p-6 rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-2xl space-y-5">
+          <div className="w-full max-w-xl max-h-[90vh] overflow-y-auto p-6 rounded-xl bg-card border border-border shadow-2xl space-y-5">
             {/* Modal Header */}
-            <div className="flex items-center justify-between pb-3 border-b border-helios-border-light dark:border-helios-border-dark">
+            <div className="flex items-center justify-between pb-3 border-b border-border">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-helios-accent-blue/15 flex items-center justify-center text-helios-accent-blue">
+                <div className="w-8 h-8 rounded-xl bg-chart-1/15 flex items-center justify-center text-chart-1">
                   <UserPlus className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                  <h3 className="text-sm font-bold text-foreground">
                     Register New Team Member
                   </h3>
-                  <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                  <p className="text-xs text-muted-foreground">
                     Server will generate a high-entropy temporary password.
                   </p>
                 </div>
@@ -608,8 +608,8 @@ export const TeamMembers: React.FC = () => {
               
               {/* SECTION 1: Personal (Full Name, Email, Phone) */}
               <div className="space-y-3">
-                <div className="flex items-center gap-2 font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark border-b border-helios-border-light/60 dark:border-helios-border-dark/60 pb-1.5">
-                  <User className="w-3.5 h-3.5 text-helios-accent-blue" />
+                <div className="flex items-center gap-2 font-bold text-foreground border-b border-border/60 pb-1.5">
+                  <User className="w-3.5 h-3.5 text-chart-1" />
                   <span>1. Personal Information</span>
                 </div>
 
@@ -622,8 +622,8 @@ export const TeamMembers: React.FC = () => {
                       type="text"
                       placeholder="e.g. Sarah Connor"
                       {...register('name')}
-                      className={`w-full px-3 py-2 rounded-xl bg-black/5 dark:bg-white/5 border text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue ${
-                        errors.name ? 'border-rose-500 focus:ring-rose-500' : 'border-helios-border-light dark:border-helios-border-dark'
+                      className={`w-full px-3 py-2 rounded-xl bg-black/5 dark:bg-white/5 border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20 ${
+                        errors.name ? 'border-rose-500 focus:ring-rose-500' : 'border-border'
                       }`}
                     />
                     {errors.name && (
@@ -639,8 +639,8 @@ export const TeamMembers: React.FC = () => {
                       type="email"
                       placeholder="e.g. sarah@helios.io"
                       {...register('email')}
-                      className={`w-full px-3 py-2 rounded-xl bg-black/5 dark:bg-white/5 border text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue ${
-                        errors.email ? 'border-rose-500 focus:ring-rose-500' : 'border-helios-border-light dark:border-helios-border-dark'
+                      className={`w-full px-3 py-2 rounded-xl bg-black/5 dark:bg-white/5 border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20 ${
+                        errors.email ? 'border-rose-500 focus:ring-rose-500' : 'border-border'
                       }`}
                     />
                     {errors.email && (
@@ -656,8 +656,8 @@ export const TeamMembers: React.FC = () => {
                       type="text"
                       placeholder="e.g. +1 (555) 234-5678"
                       {...register('phone_number')}
-                      className={`w-full px-3 py-2 rounded-xl bg-black/5 dark:bg-white/5 border text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue ${
-                        errors.phone_number ? 'border-rose-500 focus:ring-rose-500' : 'border-helios-border-light dark:border-helios-border-dark'
+                      className={`w-full px-3 py-2 rounded-xl bg-black/5 dark:bg-white/5 border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20 ${
+                        errors.phone_number ? 'border-rose-500 focus:ring-rose-500' : 'border-border'
                       }`}
                     />
                     {errors.phone_number && (
@@ -669,8 +669,8 @@ export const TeamMembers: React.FC = () => {
 
               {/* SECTION 2: Account (Role dropdown: Team Member or Admin) */}
               <div className="space-y-3">
-                <div className="flex items-center gap-2 font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark border-b border-helios-border-light/60 dark:border-helios-border-dark/60 pb-1.5">
-                  <Shield className="w-3.5 h-3.5 text-helios-accent-blue" />
+                <div className="flex items-center gap-2 font-bold text-foreground border-b border-border/60 pb-1.5">
+                  <Shield className="w-3.5 h-3.5 text-chart-1" />
                   <span>2. Account & Permissions</span>
                 </div>
 
@@ -680,7 +680,7 @@ export const TeamMembers: React.FC = () => {
                   </label>
                   <select
                     {...register('role')}
-                    className="w-full px-3 py-2 rounded-xl bg-black/5 dark:bg-white/5 border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+                    className="w-full px-3 py-2 rounded-xl bg-black/5 dark:bg-white/5 border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
                   >
                     <option value="team_member">Team Member (Scoped to assigned organizations)</option>
                     <option value="admin">Admin (Full administrative & organization access)</option>
@@ -693,8 +693,8 @@ export const TeamMembers: React.FC = () => {
 
               {/* SECTION 3: Work (Staff ID optional, Designation optional) */}
               <div className="space-y-3">
-                <div className="flex items-center gap-2 font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark border-b border-helios-border-light/60 dark:border-helios-border-dark/60 pb-1.5">
-                  <Briefcase className="w-3.5 h-3.5 text-helios-accent-blue" />
+                <div className="flex items-center gap-2 font-bold text-foreground border-b border-border/60 pb-1.5">
+                  <Briefcase className="w-3.5 h-3.5 text-chart-1" />
                   <span>3. Work Profile (Optional)</span>
                 </div>
 
@@ -707,7 +707,7 @@ export const TeamMembers: React.FC = () => {
                       type="text"
                       placeholder="e.g. EMP-1049"
                       {...register('staff_id')}
-                      className="w-full px-3 py-2 rounded-xl bg-black/5 dark:bg-white/5 border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+                      className="w-full px-3 py-2 rounded-xl bg-black/5 dark:bg-white/5 border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
                     />
                   </div>
 
@@ -719,7 +719,7 @@ export const TeamMembers: React.FC = () => {
                       type="text"
                       placeholder="e.g. Lead Pipeline Engineer"
                       {...register('designation')}
-                      className="w-full px-3 py-2 rounded-xl bg-black/5 dark:bg-white/5 border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+                      className="w-full px-3 py-2 rounded-xl bg-black/5 dark:bg-white/5 border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-ring/20"
                     />
                   </div>
                 </div>
@@ -727,13 +727,13 @@ export const TeamMembers: React.FC = () => {
 
               {/* SECTION 4: Assignment (multi-select of tenants, optional) */}
               <div className="space-y-3">
-                <div className="flex items-center gap-2 font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark border-b border-helios-border-light/60 dark:border-helios-border-dark/60 pb-1.5">
-                  <Building2 className="w-3.5 h-3.5 text-helios-accent-blue" />
+                <div className="flex items-center gap-2 font-bold text-foreground border-b border-border/60 pb-1.5">
+                  <Building2 className="w-3.5 h-3.5 text-chart-1" />
                   <span>4. Organization Scope Assignments</span>
                 </div>
 
                 {selectedRole === 'admin' ? (
-                  <p className="text-[11px] text-helios-accent-teal italic">
+                  <p className="text-[11px] text-accent italic">
                     Administrators possess automatic platform-wide visibility across all customer organizations.
                   </p>
                 ) : (
@@ -741,7 +741,7 @@ export const TeamMembers: React.FC = () => {
                     <label className="block font-semibold text-slate-400 mb-1.5">
                       Select Organizations <span className="font-normal text-slate-500">(Optional)</span>
                     </label>
-                    <div className="space-y-1.5 max-h-40 overflow-y-auto p-2 rounded-xl bg-black/5 dark:bg-white/5 border border-helios-border-light dark:border-helios-border-dark">
+                    <div className="space-y-1.5 max-h-40 overflow-y-auto p-2 rounded-xl bg-black/5 dark:bg-white/5 border border-border">
                       {tenants.map((t) => {
                         const tidNum = Number(t.tenant_id);
                         const isChecked = selectedTenantIds.includes(tidNum);
@@ -751,7 +751,7 @@ export const TeamMembers: React.FC = () => {
                             key={t.tenant_id}
                             className={`flex items-center justify-between p-2 rounded-lg cursor-pointer transition-colors ${
                               isChecked
-                                ? 'bg-helios-accent-blue/15 border border-helios-accent-blue/30 text-helios-text-primary-light dark:text-helios-text-primary-dark'
+                                ? 'bg-chart-1/15 border border-accent/30 text-foreground'
                                 : 'hover:bg-black/5 dark:hover:bg-white/5 text-slate-400'
                             }`}
                           >
@@ -769,9 +769,9 @@ export const TeamMembers: React.FC = () => {
                                     setValue('tenant_ids', [...selectedTenantIds, tidNum]);
                                   }
                                 }}
-                                className="rounded text-helios-accent-blue focus:ring-0"
+                                className="rounded text-chart-1 focus:ring-0"
                               />
-                              <span className="font-semibold text-xs text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                              <span className="font-semibold text-xs text-foreground">
                                 {t.business_name || t.name}
                               </span>
                             </div>
@@ -787,19 +787,19 @@ export const TeamMembers: React.FC = () => {
               </div>
 
               {/* Form Action Buttons */}
-              <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-helios-border-light dark:border-helios-border-dark">
+              <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-border">
                 <button
                   type="button"
                   onClick={handleCloseAddModal}
                   disabled={isSubmitting}
-                  className="px-4 py-2 text-xs font-semibold rounded-xl border border-helios-border-light dark:border-helios-border-dark text-slate-400 hover:text-white transition-colors disabled:opacity-50"
+                  className="px-4 py-2 text-xs font-semibold rounded-xl border border-border text-slate-400 hover:text-white transition-colors disabled:opacity-50"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex items-center gap-2 px-5 py-2 text-xs font-bold rounded-xl bg-helios-accent-blue hover:bg-blue-600 text-white transition-all disabled:opacity-50 shadow-sm"
+                  className="inline-flex items-center gap-2 px-5 py-2 text-xs font-bold rounded-xl bg-accent hover:opacity-90 text-accent-foreground transition-all disabled:opacity-50 shadow-sm"
                 >
                   {isSubmitting ? (
                     <>
@@ -821,31 +821,31 @@ export const TeamMembers: React.FC = () => {
       {/* ========================================================================= */}
       {createdMemberResult && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-          <div className="w-full max-w-md p-6 rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-2xl space-y-4">
+          <div className="w-full max-w-md p-6 rounded-xl bg-card border border-border shadow-2xl space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-500">
                 <Check className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                <h3 className="text-sm font-bold text-foreground">
                   Team Member Registered Successfully
                 </h3>
-                <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                <p className="text-xs text-muted-foreground">
                   Temporary credentials generated for first login.
                 </p>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-black/5 dark:bg-white/5 border border-helios-border-light dark:border-helios-border-dark space-y-2 text-xs">
+            <div className="p-3.5 rounded-xl bg-black/5 dark:bg-white/5 border border-border space-y-2 text-xs">
               <div className="flex justify-between items-center text-slate-400">
                 <span>Member:</span>
-                <span className="font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                <span className="font-semibold text-foreground">
                   {createdMemberResult.name} ({createdMemberResult.role})
                 </span>
               </div>
               <div className="flex justify-between items-center text-slate-400">
                 <span>Login Email:</span>
-                <span className="font-mono text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                <span className="font-mono text-foreground">
                   {createdMemberResult.email}
                 </span>
               </div>
@@ -853,17 +853,17 @@ export const TeamMembers: React.FC = () => {
 
             {/* Temporary Password Field with Copy Button */}
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+              <label className="block text-xs font-semibold text-foreground">
                 Temporary Password
               </label>
               <div className="flex items-center gap-2">
-                <div className="flex-1 px-3 py-2.5 rounded-xl bg-black/5 dark:bg-white/5 border border-helios-border-light dark:border-helios-border-dark font-mono text-xs text-helios-text-primary-light dark:text-helios-text-primary-dark select-all">
+                <div className="flex-1 px-3 py-2.5 rounded-xl bg-black/5 dark:bg-white/5 border border-border font-mono text-xs text-foreground select-all">
                   {createdMemberResult.temporary_password || '********'}
                 </div>
                 <button
                   type="button"
                   onClick={handleCopyPassword}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-bold rounded-xl bg-helios-accent-blue hover:bg-blue-600 text-white transition-all shadow-sm flex-shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-bold rounded-xl bg-accent hover:opacity-90 text-accent-foreground transition-all shadow-sm flex-shrink-0"
                 >
                   {hasCopiedPassword ? (
                     <>
@@ -893,7 +893,7 @@ export const TeamMembers: React.FC = () => {
               <button
                 type="button"
                 onClick={handleDismissSuccessDialog}
-                className="w-full py-2.5 text-xs font-bold rounded-xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+                className="w-full py-2.5 text-xs font-bold rounded-xl bg-card border border-border text-foreground hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
               >
                 Done
               </button>
@@ -907,10 +907,10 @@ export const TeamMembers: React.FC = () => {
       {/* ========================================================================= */}
       {showEditAssignmentsModal && editingMember && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-          <div className="w-full max-w-md p-6 rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-2xl space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-helios-border-light dark:border-helios-border-dark">
+          <div className="w-full max-w-md p-6 rounded-xl bg-card border border-border shadow-2xl space-y-4">
+            <div className="flex items-center justify-between pb-2 border-b border-border">
               <div>
-                <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                <h3 className="text-sm font-bold text-foreground">
                   Edit Organization Assignments
                 </h3>
                 <p className="text-xs text-slate-400">
@@ -948,12 +948,12 @@ export const TeamMembers: React.FC = () => {
                     }}
                     className={`flex items-center justify-between p-3 rounded-xl border cursor-pointer transition-colors ${
                       isAssigned
-                        ? 'bg-helios-accent-blue/10 border-helios-accent-blue text-helios-text-primary-light dark:text-helios-text-primary-dark'
-                        : 'bg-black/5 dark:bg-white/5 border-helios-border-light dark:border-helios-border-dark text-slate-400 hover:border-slate-500'
+                        ? 'bg-chart-1/10 border-accent text-foreground'
+                        : 'bg-black/5 dark:bg-white/5 border-border text-slate-400 hover:border-slate-500'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
-                      <Building2 className="w-4 h-4 text-helios-accent-blue" />
+                      <Building2 className="w-4 h-4 text-chart-1" />
                       <div>
                         <div className="font-semibold text-xs">
                           {t.business_name || t.name}
@@ -964,7 +964,7 @@ export const TeamMembers: React.FC = () => {
                       </div>
                     </div>
                     {isAssigned ? (
-                      <CheckCircle2 className="w-4 h-4 text-helios-accent-blue shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-chart-1 shrink-0" />
                     ) : (
                       <span className="text-[10px] font-semibold text-slate-500">Unassigned</span>
                     )}
@@ -973,7 +973,7 @@ export const TeamMembers: React.FC = () => {
               })}
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-helios-border-light dark:border-helios-border-dark">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-border">
               <button
                 type="button"
                 onClick={() => {
@@ -981,7 +981,7 @@ export const TeamMembers: React.FC = () => {
                   setEditingMember(null);
                 }}
                 disabled={isSavingAssignments}
-                className="px-4 py-2 text-xs font-semibold rounded-xl border border-helios-border-light dark:border-helios-border-dark text-slate-400 hover:text-white transition-colors"
+                className="px-4 py-2 text-xs font-semibold rounded-xl border border-border text-slate-400 hover:text-white transition-colors"
               >
                 Cancel
               </button>
@@ -989,7 +989,7 @@ export const TeamMembers: React.FC = () => {
                 type="button"
                 onClick={handleSaveAssignments}
                 disabled={isSavingAssignments}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-xl bg-helios-accent-blue text-white hover:bg-blue-600 transition-colors disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-xl bg-accent text-accent-foreground hover:opacity-90 transition-colors disabled:opacity-50"
               >
                 {isSavingAssignments ? (
                   <>

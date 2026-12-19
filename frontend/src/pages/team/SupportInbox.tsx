@@ -109,7 +109,7 @@ export const SupportInbox: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-3 flex-wrap">
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-helios-text-primary-light dark:text-helios-text-primary-dark">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
               Support & Escalations Inbox
             </h1>
             {flaggedCount > 0 && (
@@ -125,7 +125,7 @@ export const SupportInbox: React.FC = () => {
               </span>
             )}
           </div>
-          <p className="text-xs sm:text-sm text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-1">
+          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
             Unified inbox for client status inquiries and Team Member flagged escalations.
           </p>
         </div>
@@ -133,23 +133,23 @@ export const SupportInbox: React.FC = () => {
           type="button"
           onClick={fetchMessages}
           disabled={loading}
-          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors disabled:opacity-50 self-start sm:self-auto shadow-xs"
+          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg bg-card border border-border text-foreground hover:bg-black/5 dark:hover:bg-white/5 transition-colors disabled:opacity-50 self-start sm:self-auto shadow-xs"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-helios-accent-blue' : ''}`} />
+          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-chart-1' : ''}`} />
           <span>Refresh Inbox</span>
         </button>
       </div>
 
       {/* Filter Toolbar */}
-      <div className="bg-helios-card-light dark:bg-helios-card-dark p-4 rounded-xl shadow-sm border border-helios-border-light dark:border-helios-border-dark flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-card p-4 rounded-xl shadow-sm border border-border flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-4">
           {/* Status Filter Tabs */}
           <div className="flex items-center gap-2">
             <Filter className="w-4 h-4 text-slate-400" />
-            <span className="text-xs font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark uppercase tracking-wider">
+            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
               Status:
             </span>
-            <div className="inline-flex rounded-lg p-0.5 bg-black/5 dark:bg-white/5 border border-helios-border-light dark:border-helios-border-dark">
+            <div className="inline-flex rounded-lg p-0.5 bg-black/5 dark:bg-white/5 border border-border">
               {(['all', 'open', 'resolved'] as const).map((tab) => (
                 <button
                   key={tab}
@@ -157,8 +157,8 @@ export const SupportInbox: React.FC = () => {
                   onClick={() => setStatusFilter(tab)}
                   className={`px-3 py-1.5 text-xs font-semibold rounded-md capitalize transition ${
                     statusFilter === tab
-                      ? 'bg-helios-card-light dark:bg-helios-card-dark text-helios-text-primary-light dark:text-helios-text-primary-dark shadow-xs'
-                      : 'text-helios-text-secondary-light dark:text-helios-text-secondary-dark hover:text-helios-text-primary-light dark:hover:text-helios-text-primary-dark'
+                      ? 'bg-card text-foreground shadow-xs'
+                      : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
                   {tab}
@@ -169,17 +169,17 @@ export const SupportInbox: React.FC = () => {
 
           {/* Source Filter Tabs */}
           <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold text-helios-text-secondary-light dark:text-helios-text-secondary-dark uppercase tracking-wider">
+            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
               Source:
             </span>
-            <div className="inline-flex rounded-lg p-0.5 bg-black/5 dark:bg-white/5 border border-helios-border-light dark:border-helios-border-dark">
+            <div className="inline-flex rounded-lg p-0.5 bg-black/5 dark:bg-white/5 border border-border">
               <button
                 type="button"
                 onClick={() => setSourceFilter('all')}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-md transition ${
                   sourceFilter === 'all'
-                    ? 'bg-helios-card-light dark:bg-helios-card-dark text-helios-text-primary-light dark:text-helios-text-primary-dark shadow-xs'
-                    : 'text-helios-text-secondary-light dark:text-helios-text-secondary-dark hover:text-helios-text-primary-light dark:hover:text-helios-text-primary-dark'
+                    ? 'bg-card text-foreground shadow-xs'
+                    : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
                 All Sources
@@ -201,8 +201,8 @@ export const SupportInbox: React.FC = () => {
                 onClick={() => setSourceFilter('smb')}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-md transition ${
                   sourceFilter === 'smb'
-                    ? 'bg-helios-card-light dark:bg-helios-card-dark text-helios-text-primary-light dark:text-helios-text-primary-dark shadow-xs'
-                    : 'text-helios-text-secondary-light dark:text-helios-text-secondary-dark hover:text-helios-text-primary-light dark:hover:text-helios-text-primary-dark'
+                    ? 'bg-card text-foreground shadow-xs'
+                    : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
                 Organization Inquiries
@@ -213,7 +213,7 @@ export const SupportInbox: React.FC = () => {
 
         <div className="flex flex-wrap items-center gap-3">
           <SortControl options={SUPPORT_SORT_OPTIONS} defaultSortOrder="desc" />
-          <div className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark font-medium whitespace-nowrap">
+          <div className="text-xs text-muted-foreground font-medium whitespace-nowrap">
             Showing {displayedMessages.length} message{displayedMessages.length === 1 ? '' : 's'}
           </div>
         </div>
@@ -243,7 +243,7 @@ export const SupportInbox: React.FC = () => {
           {[1, 2, 3].map((i) => (
             <div
               key={i}
-              className="p-5 rounded-xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-sm animate-pulse space-y-4"
+              className="p-5 rounded-xl bg-card border border-border shadow-sm animate-pulse space-y-4"
             >
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                 <div className="space-y-3 flex-1">
@@ -266,22 +266,22 @@ export const SupportInbox: React.FC = () => {
         </div>
       ) : displayError && messages.length === 0 ? (
         /* Dedicated Error State if initial fetch fails */
-        <div className="p-12 rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-rose-500/20 text-center space-y-4 shadow-sm">
-          <div className="w-12 h-12 rounded-2xl bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto">
+        <div className="p-12 rounded-xl bg-card border border-rose-500/20 text-center space-y-4 shadow-sm">
+          <div className="w-12 h-12 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto">
             <AlertCircle className="w-6 h-6" />
           </div>
           <div className="max-w-md mx-auto space-y-1">
-            <h3 className="text-base font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+            <h3 className="text-base font-bold text-foreground">
               Failed to load support inquiries
             </h3>
-            <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+            <p className="text-xs text-muted-foreground">
               {displayError}
             </p>
           </div>
           <button
             type="button"
             onClick={fetchMessages}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-helios-accent-blue text-white hover:bg-blue-600 transition shadow-sm"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-accent text-accent-foreground hover:opacity-90 transition shadow-sm"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Try Again</span>
@@ -289,18 +289,18 @@ export const SupportInbox: React.FC = () => {
         </div>
       ) : displayedMessages.length === 0 ? (
         /* Empty State */
-        <div className="p-16 text-center bg-helios-card-light dark:bg-helios-card-dark rounded-xl border border-helios-border-light dark:border-helios-border-dark shadow-sm">
-          <div className="w-12 h-12 rounded-2xl bg-black/5 dark:bg-white/5 flex items-center justify-center mx-auto mb-3 text-slate-400">
+        <div className="p-16 text-center bg-card rounded-xl border border-border shadow-sm">
+          <div className="w-12 h-12 rounded-xl bg-black/5 dark:bg-white/5 flex items-center justify-center mx-auto mb-3 text-slate-400">
             <Inbox className="w-6 h-6" />
           </div>
-          <h3 className="text-base font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+          <h3 className="text-base font-semibold text-foreground">
             {sourceFilter === 'flagged'
               ? 'No flagged escalations found'
               : statusFilter !== 'all'
               ? `No messages currently marked as '${statusFilter}'`
               : 'Your inbox is clear!'}
           </h3>
-          <p className="text-sm text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-1 max-w-sm mx-auto">
+          <p className="text-sm text-muted-foreground mt-1 max-w-sm mx-auto">
             {sourceFilter === 'flagged'
               ? 'Team Member flagged operational escalations will appear here.'
               : statusFilter !== 'all'
@@ -314,7 +314,7 @@ export const SupportInbox: React.FC = () => {
                 setStatusFilter('all');
                 setSourceFilter('all');
               }}
-              className="mt-4 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5 transition"
+              className="mt-4 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-border text-foreground hover:bg-black/5 dark:hover:bg-white/5 transition"
             >
               <span>Reset Filters</span>
             </button>
@@ -331,14 +331,14 @@ export const SupportInbox: React.FC = () => {
             return (
               <div
                 key={item.message_id}
-                className={`p-5 rounded-xl bg-helios-card-light dark:bg-helios-card-dark border transition-all duration-150 shadow-xs ${
+                className={`p-5 rounded-xl bg-card border transition-all duration-150 shadow-xs ${
                   isFlagged
                     ? isOpen
                       ? 'border-l-4 border-l-rose-500 border-rose-500/30 bg-rose-500/[0.02] dark:bg-rose-950/10 shadow-sm'
-                      : 'border-l-4 border-l-rose-400/50 border-helios-border-light dark:border-helios-border-dark opacity-80 hover:opacity-100'
+                      : 'border-l-4 border-l-rose-400/50 border-border opacity-80 hover:opacity-100'
                     : isOpen
-                    ? 'border-l-4 border-l-blue-500 border-helios-border-light dark:border-helios-border-dark'
-                    : 'border-l-4 border-l-emerald-500/50 border-helios-border-light dark:border-helios-border-dark opacity-80 hover:opacity-100'
+                    ? 'border-l-4 border-l-blue-500 border-border'
+                    : 'border-l-4 border-l-emerald-500/50 border-border opacity-80 hover:opacity-100'
                 }`}
               >
                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
@@ -358,7 +358,7 @@ export const SupportInbox: React.FC = () => {
                       )}
 
                       {/* Organization Tag */}
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-black/5 dark:bg-white/5 border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-black/5 dark:bg-white/5 border border-border text-foreground">
                         <Building2 className="w-3.5 h-3.5 text-slate-400" />
                         <span>{item.tenant_name || `Organization #${item.tenant_id}`}</span>
                       </span>
@@ -372,7 +372,7 @@ export const SupportInbox: React.FC = () => {
                       )}
 
                       {/* Sender Info */}
-                      <span className="inline-flex items-center gap-1 text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+                      <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
                         <User className="w-3.5 h-3.5 text-slate-400" />
                         {isFlagged ? (
                           <span className="font-semibold text-rose-600 dark:text-rose-400">
@@ -417,15 +417,15 @@ export const SupportInbox: React.FC = () => {
                     <div
                       className={`p-4 rounded-xl border text-xs sm:text-sm whitespace-pre-wrap leading-relaxed ${
                         isFlagged
-                          ? 'bg-rose-500/[0.04] dark:bg-rose-950/20 border-rose-500/20 text-helios-text-primary-light dark:text-helios-text-primary-dark font-sans'
-                          : 'bg-black/[0.02] dark:bg-white/[0.02] border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark'
+                          ? 'bg-rose-500/[0.04] dark:bg-rose-950/20 border-rose-500/20 text-foreground font-sans'
+                          : 'bg-black/[0.02] dark:bg-white/[0.02] border-border text-foreground'
                       }`}
                     >
                       {item.message}
                     </div>
 
                     {/* Timestamps */}
-                    <div className="text-[11px] text-helios-text-secondary-light dark:text-helios-text-secondary-dark flex flex-wrap items-center gap-4 pt-0.5">
+                    <div className="text-[11px] text-muted-foreground flex flex-wrap items-center gap-4 pt-0.5">
                       <span>Submitted: {formatDateTimeIN(item.created_at)}</span>
                       {item.resolved_at && (
                         <span className="text-emerald-600 dark:text-emerald-400 font-medium">
@@ -470,7 +470,7 @@ export const SupportInbox: React.FC = () => {
 
       {/* Pagination */}
       {!loading && total > 0 && (
-        <div className="p-4 rounded-xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark flex items-center justify-between">
+        <div className="p-4 rounded-xl bg-card border border-border flex items-center justify-between">
           <Pagination
             currentPage={currentPage}
             totalItems={total}

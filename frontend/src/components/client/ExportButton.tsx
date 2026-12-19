@@ -82,13 +82,13 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
         type="button"
         disabled={isLoading}
         onClick={() => setIsOpen(!isOpen)}
-        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5 transition-all shadow-sm disabled:opacity-60"
+        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium bg-secondary border border-border text-muted-foreground hover:text-foreground transition-colors duration-200 disabled:opacity-60"
         title="Export dashboard metrics as CSV or PDF"
       >
         {isLoading ? (
-          <Loader2 className="w-3.5 h-3.5 text-helios-accent-blue animate-spin" />
+          <Loader2 className="w-3.5 h-3.5 text-accent animate-spin" />
         ) : (
-          <Download className="w-3.5 h-3.5 text-helios-accent-blue" />
+          <Download className="w-3.5 h-3.5 text-accent" />
         )}
         <span>{isLoading ? `Exporting ${loadingFormat?.toUpperCase()}...` : 'Export'}</span>
         <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
@@ -97,10 +97,10 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
       {/* Floating Status Toast */}
       {feedback && (
         <div
-          className={`absolute right-0 top-full mt-2 z-50 flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium shadow-lg border animate-fadeIn whitespace-nowrap ${
+          className={`absolute right-0 top-full mt-2 z-50 flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium border animate-in fade-in whitespace-nowrap ${
             feedback.type === 'success'
-              ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
-              : 'bg-rose-500/10 border-rose-500/30 text-rose-700 dark:text-rose-300'
+              ? 'bg-success/10 border-success/30 text-success'
+              : 'bg-destructive/10 border-destructive/30 text-destructive'
           }`}
         >
           {feedback.type === 'success' ? (
@@ -114,7 +114,7 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
 
       {/* Dropdown Menu */}
       {isOpen && (
-        <div className="absolute right-0 top-full mt-1.5 w-60 rounded-xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-xl p-2 z-50 animate-fadeIn text-xs">
+        <div className="absolute right-0 top-full mt-1.5 w-60 rounded-xl bg-popover border border-border p-2 z-50 animate-in fade-in text-xs">
           {/* Report Scope Selector */}
           <div className="px-2 py-1.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
             Export View
@@ -131,24 +131,24 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
                 onClick={() => setReportType(option.id)}
                 className={`w-full text-left px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors flex items-center justify-between ${
                   reportType === option.id
-                    ? 'bg-helios-accent-blue/10 text-helios-accent-blue font-semibold'
-                    : 'text-helios-text-primary-light dark:text-helios-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5'
+                    ? 'bg-accent/10 text-accent font-semibold'
+                    : 'text-foreground hover:bg-secondary/50'
                 }`}
               >
                 <span>{option.label}</span>
-                {reportType === option.id && <span className="w-1.5 h-1.5 rounded-full bg-helios-accent-blue" />}
+                {reportType === option.id && <span className="w-1.5 h-1.5 rounded-full bg-accent" />}
               </button>
             ))}
           </div>
 
-          <div className="h-px bg-helios-border-light dark:bg-helios-border-dark my-1" />
+          <div className="h-px bg-border my-1" />
 
           {/* Action Format Buttons */}
           <div className="space-y-1 pt-1">
             <button
               type="button"
               onClick={() => handleTriggerExport('csv')}
-              className="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-helios-text-primary-light dark:text-helios-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-2.5 group"
+              className="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-foreground hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-2.5 group"
             >
               <FileSpreadsheet className="w-4 h-4 text-emerald-500 group-hover:scale-110 transition-transform" />
               <div>
@@ -160,7 +160,7 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
             <button
               type="button"
               onClick={() => handleTriggerExport('pdf')}
-              className="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-helios-text-primary-light dark:text-helios-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-2.5 group"
+              className="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-foreground hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-2.5 group"
             >
               <FileText className="w-4 h-4 text-rose-500 group-hover:scale-110 transition-transform" />
               <div>

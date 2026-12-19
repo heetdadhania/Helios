@@ -324,11 +324,11 @@ export const PipelineHealth: React.FC = () => {
       {/* Top Banner / Title */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark flex items-center gap-2">
-            <Activity className="w-6 h-6 text-helios-accent-blue" />
+          <h2 className="text-xl font-bold text-foreground flex items-center gap-2">
+            <Activity className="w-6 h-6 text-chart-1" />
             <span>Pipeline Health & Recovery</span>
           </h2>
-          <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark mt-1">
+          <p className="text-xs text-muted-foreground mt-1">
             Real-time stage tracking across Bronze, Silver, and Gold pipelines. Repair failed tasks or initiate controlled restarts.
           </p>
         </div>
@@ -336,7 +336,7 @@ export const PipelineHealth: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowExportModal(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-helios-accent-blue text-white hover:bg-helios-accent-blue/90 shadow-sm transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-accent text-accent-foreground hover:bg-accent/90 shadow-sm transition-colors"
           >
             <ArrowDownToLine className="w-3.5 h-3.5" />
             <span>Export Audit Log</span>
@@ -344,9 +344,9 @@ export const PipelineHealth: React.FC = () => {
           <button
             onClick={fetchRuns}
             disabled={isLoading}
-            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg bg-card border border-border text-foreground hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-helios-accent-blue' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-chart-1' : ''}`} />
             <span>Refresh Telemetry</span>
           </button>
         </div>
@@ -374,15 +374,15 @@ export const PipelineHealth: React.FC = () => {
           onClick={() => setSelectedStatus('all')}
           className={`p-4 rounded-xl border transition-all cursor-pointer ${
             selectedStatus === 'all'
-              ? 'border-helios-accent-blue bg-helios-accent-blue/5 shadow-sm'
-              : 'border-helios-border-light dark:border-helios-border-dark bg-helios-card-light dark:bg-helios-card-dark hover:border-slate-400'
+              ? 'border-accent bg-chart-1/5 shadow-sm'
+              : 'border-border bg-card hover:border-slate-400'
           }`}
         >
-          <div className="flex items-center justify-between text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark">
+          <div className="flex items-center justify-between text-xs text-muted-foreground">
             <span>Total Executions</span>
             <Layers className="w-4 h-4 text-slate-400" />
           </div>
-          <div className="text-2xl font-bold mt-1 text-helios-text-primary-light dark:text-helios-text-primary-dark">
+          <div className="text-2xl font-bold mt-1 text-foreground">
             {isLoading ? '...' : metrics.total}
           </div>
         </div>
@@ -392,7 +392,7 @@ export const PipelineHealth: React.FC = () => {
           className={`p-4 rounded-xl border transition-all cursor-pointer ${
             selectedStatus === 'failed'
               ? 'border-rose-500 bg-rose-500/10 shadow-sm'
-              : 'border-rose-500/30 bg-helios-card-light dark:bg-helios-card-dark hover:border-rose-500'
+              : 'border-rose-500/30 bg-card hover:border-rose-500'
           }`}
         >
           <div className="flex items-center justify-between text-xs text-rose-600 dark:text-rose-400 font-semibold">
@@ -409,7 +409,7 @@ export const PipelineHealth: React.FC = () => {
           className={`p-4 rounded-xl border transition-all cursor-pointer ${
             selectedStatus === 'running'
               ? 'border-blue-500 bg-blue-500/10 shadow-sm'
-              : 'border-helios-border-light dark:border-helios-border-dark bg-helios-card-light dark:bg-helios-card-dark hover:border-blue-400'
+              : 'border-border bg-card hover:border-blue-400'
           }`}
         >
           <div className="flex items-center justify-between text-xs text-blue-600 dark:text-blue-400 font-semibold">
@@ -426,7 +426,7 @@ export const PipelineHealth: React.FC = () => {
           className={`p-4 rounded-xl border transition-all cursor-pointer ${
             selectedStatus === 'success'
               ? 'border-emerald-500 bg-emerald-500/10 shadow-sm'
-              : 'border-helios-border-light dark:border-helios-border-dark bg-helios-card-light dark:bg-helios-card-dark hover:border-emerald-400'
+              : 'border-border bg-card hover:border-emerald-400'
           }`}
         >
           <div className="flex items-center justify-between text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
@@ -457,7 +457,7 @@ export const PipelineHealth: React.FC = () => {
       )}
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3 rounded-xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3 rounded-xl bg-card border border-border">
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
           <Filter className="w-4 h-4 text-slate-400 ml-1 mr-1 flex-shrink-0" />
           {[
@@ -475,8 +475,8 @@ export const PipelineHealth: React.FC = () => {
               onClick={() => setSelectedStatus(tab.id)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
                 selectedStatus === tab.id
-                  ? 'bg-helios-accent-blue text-white shadow-sm'
-                  : 'text-helios-text-secondary-light dark:text-helios-text-secondary-dark hover:bg-black/5 dark:hover:bg-white/5'
+                  ? 'bg-accent text-accent-foreground shadow-sm'
+                  : 'text-muted-foreground hover:bg-black/5 dark:hover:bg-white/5'
               }`}
             >
               <span>{tab.label}</span>
@@ -506,7 +506,7 @@ export const PipelineHealth: React.FC = () => {
               placeholder="Search organization, batch ID, or stage..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-black/5 dark:bg-white/5 border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark placeholder-slate-400 focus:outline-none focus:border-helios-accent-blue"
+              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-black/5 dark:bg-white/5 border border-border text-foreground placeholder-slate-400 focus:outline-none focus:border-accent"
             />
           </div>
           <SortControl options={PIPELINE_HEALTH_SORT_OPTIONS} defaultSortOrder="desc" />
@@ -690,14 +690,14 @@ export const PipelineHealth: React.FC = () => {
       {selectedBatchId && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
           <div
-            className="w-full max-w-3xl max-h-[90vh] flex flex-col rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-2xl overflow-hidden"
+            className="w-full max-w-3xl max-h-[90vh] flex flex-col rounded-xl bg-card border border-border shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="p-5 border-b border-helios-border-light dark:border-helios-border-dark flex items-start justify-between bg-black/[0.02] dark:bg-white/[0.02]">
+            <div className="p-5 border-b border-border flex items-start justify-between bg-black/[0.02] dark:bg-white/[0.02]">
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h3 className="text-base font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                  <h3 className="text-base font-bold text-foreground">
                     Run Inspection: {detail?.tenant || detail?.tenant_name || 'Batch Details'}
                   </h3>
                   {detail && (
@@ -740,7 +740,7 @@ export const PipelineHealth: React.FC = () => {
                     ID: {selectedBatchId}
                     <button
                       onClick={() => copyToClipboard(selectedBatchId)}
-                      className="hover:text-helios-accent-blue"
+                      className="hover:text-accent"
                       title="Copy Batch ID"
                     >
                       {copiedBatch ? (
@@ -766,7 +766,7 @@ export const PipelineHealth: React.FC = () => {
             <div className="p-6 overflow-y-auto space-y-6 flex-1 text-xs">
               {isDetailLoading ? (
                 <div className="py-16 text-center text-slate-400">
-                  <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 text-helios-accent-blue" />
+                  <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 text-chart-1" />
                   <span>Loading stage history and audit trace...</span>
                 </div>
               ) : (
@@ -832,11 +832,11 @@ export const PipelineHealth: React.FC = () => {
 
                   {/* Stage-by-Stage History Timeline */}
                   <div>
-                    <h4 className="text-xs font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark uppercase tracking-wider mb-3">
+                    <h4 className="text-xs font-semibold text-foreground uppercase tracking-wider mb-3">
                       Medallion Stage Progression
                     </h4>
                     {detail?.stage_history && detail.stage_history.length > 0 ? (
-                      <div className="relative pl-6 space-y-6 before:content-[''] before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-helios-border-light dark:before:bg-helios-border-dark">
+                      <div className="relative pl-6 space-y-6 before:content-[''] before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-border">
                         {detail.stage_history.map((step, idx) => {
                           const isSuccess = step.status === 'completed' || step.status === 'success';
                           const isFailed = step.status === 'failed';
@@ -846,7 +846,7 @@ export const PipelineHealth: React.FC = () => {
                             <div key={idx} className="relative">
                               {/* Step circle marker */}
                               <div
-                                className={`absolute -left-6 top-0.5 w-4 h-4 rounded-full flex items-center justify-center border-2 bg-helios-card-light dark:bg-helios-card-dark ${
+                                className={`absolute -left-6 top-0.5 w-4 h-4 rounded-full flex items-center justify-center border-2 bg-card ${
                                   isSuccess
                                     ? 'border-emerald-500 text-emerald-500'
                                     : isFailed
@@ -861,9 +861,9 @@ export const PipelineHealth: React.FC = () => {
                                 {isRunning && <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-ping" />}
                               </div>
 
-                              <div className="p-3 rounded-lg bg-black/[0.02] dark:bg-white/[0.02] border border-helios-border-light dark:border-helios-border-dark space-y-1">
+                              <div className="p-3 rounded-lg bg-black/[0.02] dark:bg-white/[0.02] border border-border space-y-1">
                                 <div className="flex items-center justify-between">
-                                  <span className="font-semibold text-helios-text-primary-light dark:text-helios-text-primary-dark capitalize">
+                                  <span className="font-semibold text-foreground capitalize">
                                     {step.stage.replace(/_/g, ' ')}
                                   </span>
                                   <span
@@ -922,14 +922,14 @@ export const PipelineHealth: React.FC = () => {
             </div>
 
             {/* Modal Footer with Actions */}
-            <div className="p-4 border-t border-helios-border-light dark:border-helios-border-dark flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-black/[0.02] dark:bg-white/[0.02]">
+            <div className="p-4 border-t border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-black/[0.02] dark:bg-white/[0.02]">
               <div className="text-[11px] text-slate-400">
                 {detail?.status.toLowerCase() === 'failed' ? (
                   <span>Select recovery action to repair pipeline execution.</span>
                 ) : (
                   <span>
                     Execution state:{' '}
-                    <strong className="text-helios-text-primary-light dark:text-helios-text-primary-dark capitalize">
+                    <strong className="text-foreground capitalize">
                       {detail?.status.replace(/_/g, ' ')}
                     </strong>
                   </span>
@@ -957,7 +957,7 @@ export const PipelineHealth: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSelectedBatchId(null)}
-                  className="px-3.5 py-2 rounded-lg border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark text-xs font-semibold hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+                  className="px-3.5 py-2 rounded-lg border border-border text-foreground text-xs font-semibold hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
                 >
                   Close
                 </button>
@@ -1021,7 +1021,7 @@ export const PipelineHealth: React.FC = () => {
                       type="button"
                       disabled={actionLoading !== null}
                       onClick={handleRetryFailedStage}
-                      className="px-4 py-2 rounded-lg bg-helios-accent-blue text-white hover:bg-blue-600 text-xs font-bold transition-all shadow-md flex items-center gap-1.5 disabled:opacity-50"
+                      className="px-4 py-2 rounded-lg bg-accent text-accent-foreground hover:opacity-90 text-xs font-bold transition-all shadow-md flex items-center gap-1.5 disabled:opacity-50"
                       title="Re-run only the failed stage via Databricks Jobs repair API, reusing clean upstream data"
                     >
                       {actionLoading === 'retry' ? (
@@ -1047,13 +1047,13 @@ export const PipelineHealth: React.FC = () => {
       {/* FULL RESTART CONFIRMATION DIALOG */}
       {showRestartConfirm && detail && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fadeIn">
-          <div className="w-full max-w-md p-6 rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-amber-500/40 shadow-2xl space-y-4">
+          <div className="w-full max-w-md p-6 rounded-xl bg-card border border-amber-500/40 shadow-2xl space-y-4">
             <div className="flex items-center gap-3 text-amber-500">
               <div className="p-2.5 rounded-full bg-amber-500/10 border border-amber-500/20">
                 <AlertTriangle className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                <h3 className="text-sm font-bold text-foreground">
                   Confirm Full Ingestion Restart
                 </h3>
                 <span className="text-[11px] text-amber-600 dark:text-amber-400 font-semibold">
@@ -1062,7 +1062,7 @@ export const PipelineHealth: React.FC = () => {
               </div>
             </div>
 
-            <p className="text-xs text-helios-text-secondary-light dark:text-helios-text-secondary-dark leading-relaxed">
+            <p className="text-xs text-muted-foreground leading-relaxed">
               This action will mark the batch as <strong className="text-amber-500 font-semibold">restart_required</strong> and will <strong>NOT</strong> re-run the existing batch in place.
             </p>
 
@@ -1091,7 +1091,7 @@ export const PipelineHealth: React.FC = () => {
                   }
                 }}
                 disabled={actionLoading !== null}
-                className="px-3.5 py-1.5 rounded-lg border border-helios-border-light dark:border-helios-border-dark text-xs font-semibold text-slate-400 hover:text-slate-200 transition-colors disabled:opacity-50"
+                className="px-3.5 py-1.5 rounded-lg border border-border text-xs font-semibold text-slate-400 hover:text-slate-200 transition-colors disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -1122,11 +1122,11 @@ export const PipelineHealth: React.FC = () => {
       {/* Export Audit Log Modal */}
       {showExportModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fadeIn">
-          <div className="w-full max-w-md p-6 rounded-2xl bg-helios-card-light dark:bg-helios-card-dark border border-helios-border-light dark:border-helios-border-dark shadow-2xl space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-helios-border-light dark:border-helios-border-dark">
+          <div className="w-full max-w-md p-6 rounded-xl bg-card border border-border shadow-2xl space-y-4">
+            <div className="flex items-center justify-between pb-2 border-b border-border">
               <div className="flex items-center gap-2">
-                <FileSpreadsheet className="w-5 h-5 text-helios-accent-blue" />
-                <h3 className="text-sm font-bold text-helios-text-primary-light dark:text-helios-text-primary-dark">
+                <FileSpreadsheet className="w-5 h-5 text-chart-1" />
+                <h3 className="text-sm font-bold text-foreground">
                   Export System ETL Audit Log
                 </h3>
               </div>
@@ -1158,7 +1158,7 @@ export const PipelineHealth: React.FC = () => {
                   type="date"
                   value={exportStartDate}
                   onChange={(e) => setExportStartDate(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark [color-scheme:light] dark:[color-scheme:dark] focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+                  className="w-full px-3 py-2 rounded-xl bg-background border border-border text-foreground [color-scheme:light] dark:[color-scheme:dark] focus:outline-none focus:ring-1 focus:ring-ring/20"
                 />
               </div>
 
@@ -1170,7 +1170,7 @@ export const PipelineHealth: React.FC = () => {
                   type="date"
                   value={exportEndDate}
                   onChange={(e) => setExportEndDate(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-helios-bg-light dark:bg-helios-bg-dark border border-helios-border-light dark:border-helios-border-dark text-helios-text-primary-light dark:text-helios-text-primary-dark [color-scheme:light] dark:[color-scheme:dark] focus:outline-none focus:ring-1 focus:ring-helios-accent-blue"
+                  className="w-full px-3 py-2 rounded-xl bg-background border border-border text-foreground [color-scheme:light] dark:[color-scheme:dark] focus:outline-none focus:ring-1 focus:ring-ring/20"
                 />
               </div>
 
@@ -1185,7 +1185,7 @@ export const PipelineHealth: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isExporting}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-helios-accent-blue text-white disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-accent text-accent-foreground disabled:opacity-50"
                 >
                   {isExporting ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />

@@ -8,41 +8,39 @@ interface HeliosLogoProps {
 }
 
 export const HeliosLogo: React.FC<HeliosLogoProps> = ({
-  size = 32,
+  size = 28,
   showWordmark = true,
   className = '',
 }) => {
   return (
-    <div className={`flex items-center gap-3 select-none ${className}`}>
+    <div className={`flex items-center gap-2.5 select-none ${className}`}>
       <svg
         width={size}
         height={size}
         viewBox="0 0 32 32"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="shrink-0 transition-transform duration-300 hover:rotate-45"
+        className="shrink-0"
+        aria-hidden="true"
       >
         <defs>
-          <linearGradient id="heliosGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#3B82F6" />
-            <stop offset="100%" stopColor="#10B981" />
+          <linearGradient id="heliosSunGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#4388F5" />
+            <stop offset="100%" stopColor="#F3B34B" />
           </linearGradient>
         </defs>
-        {/* Glowing central sphere */}
-        <circle cx="16" cy="16" r="5" fill="url(#heliosGrad)" />
-        {/* Cardinal rays */}
-        <line x1="16" y1="2.5" x2="16" y2="7" stroke="url(#heliosGrad)" strokeWidth="2.5" strokeLinecap="round" />
-        <line x1="16" y1="25" x2="16" y2="29.5" stroke="url(#heliosGrad)" strokeWidth="2.5" strokeLinecap="round" />
-        <line x1="2.5" y1="16" x2="7" y2="16" stroke="url(#heliosGrad)" strokeWidth="2.5" strokeLinecap="round" />
-        <line x1="25" y1="16" x2="29.5" y2="16" stroke="url(#heliosGrad)" strokeWidth="2.5" strokeLinecap="round" />
-        {/* Diagonal rays */}
-        <line x1="6.5" y1="6.5" x2="9.8" y2="9.8" stroke="url(#heliosGrad)" strokeWidth="2" strokeLinecap="round" />
-        <line x1="22.2" y1="22.2" x2="25.5" y2="25.5" stroke="url(#heliosGrad)" strokeWidth="2" strokeLinecap="round" />
-        <line x1="6.5" y1="25.5" x2="9.8" y2="22.2" stroke="url(#heliosGrad)" strokeWidth="2" strokeLinecap="round" />
-        <line x1="22.2" y1="9.8" x2="25.5" y2="6.5" stroke="url(#heliosGrad)" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="16" cy="16" r="5" fill="url(#heliosSunGrad)" />
+        <line x1="16" y1="3" x2="16" y2="7.5" stroke="#4388F5" strokeWidth="2.2" strokeLinecap="round" />
+        <line x1="16" y1="24.5" x2="16" y2="29" stroke="#4388F5" strokeWidth="2.2" strokeLinecap="round" />
+        <line x1="3" y1="16" x2="7.5" y2="16" stroke="#4388F5" strokeWidth="2.2" strokeLinecap="round" />
+        <line x1="24.5" y1="16" x2="29" y2="16" stroke="#4388F5" strokeWidth="2.2" strokeLinecap="round" />
+        <line x1="6.8" y1="6.8" x2="10" y2="10" stroke="#F3B34B" strokeWidth="2" strokeLinecap="round" />
+        <line x1="22" y1="22" x2="25.2" y2="25.2" stroke="#F3B34B" strokeWidth="2" strokeLinecap="round" />
+        <line x1="6.8" y1="25.2" x2="10" y2="22" stroke="#F3B34B" strokeWidth="2" strokeLinecap="round" />
+        <line x1="22" y1="10" x2="25.2" y2="6.8" stroke="#F3B34B" strokeWidth="2" strokeLinecap="round" />
       </svg>
       {showWordmark && (
-        <span className="text-xl font-bold tracking-tight text-helios-text-primary-light dark:text-helios-text-primary-dark">
+        <span className="text-[16px] font-semibold tracking-tight text-foreground">
           Helios
         </span>
       )}
